@@ -1,0 +1,5 @@
+date,symbol,kind,detail
+2026-07-17,069500.KS,calendar_mismatch,XKRX session with no bar in yahoo or naver
+2026-07-17,069500.KS,missing_bar,XKRX session without a Yahoo close
+2026-07-17,114820.KS,calendar_mismatch,XKRX session with no bar in yahoo or naver
+2026-07-17,114820.KS,missing_bar,XKRX session without a Yahoo close

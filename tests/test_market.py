@@ -1,0 +1,150 @@
+import datetime as dt
+import inspect
+from zoneinfo import ZoneInfo
+
+import pandas as pd
+import pytest
+
+from paper import market
+
+PT = ZoneInfo("America/Los_Angeles")
+SYMS = list(market.symbols())
+
+
+def at(y, m, d, hh, mm=0, tz=PT):
+    return dt.datetime(y, m, d, hh, mm, tzinfo=tz)
+
+
+def test_us_bar_is_final_only_after_close_plus_grace():
+    day = dt.date(2026, 12, 2)
+    assert not market.is_final(day, "XNYS", at(2026, 12, 2, 12))
+    assert not market.is_final(day, "XNYS", at(2026, 12, 2, 13, 20))
+    assert market.is_final(day, "XNYS", at(2026, 12, 2, 14))
+
+
+def test_early_close_day_after_thanksgiving():
+    assert market.is_final(dt.date(2026, 11, 27), "XNYS", at(2026, 11, 27, 10, 31))
+
+
+def test_calendars_disagree_on_thanksgiving_and_krx_year_end():
+    assert market.close_of(dt.date(2026, 11, 26), "XNYS") is None
+    assert market.close_of(dt.date(2026, 11, 26), "XKRX") is not None
+    assert market.close_of(dt.date(2026, 12, 31), "XKRX") is None
+
+
+def test_fx_bar_is_final_only_after_the_next_new_york_close():
+    day = dt.date(2026, 12, 1)
+    assert not market.is_final(day, "FX", at(2026, 12, 2, 12, 25))  # 실측: 이 시각에도 12-02 바가 움직였다
+    assert market.is_final(day, "FX", at(2026, 12, 2, 14, 0))
+    assert not market.is_final(dt.date(2026, 12, 2), "FX", at(2026, 12, 2, 14, 0))
+
+
+def test_naver_adjustment_step_recovers_the_114820_distribution():
+    raw = {dt.date(2026, 11, 26): 106980, dt.date(2026, 11, 27): 103875, dt.date(2026, 11, 30): 104030}
+    adjusted = {dt.date(2026, 11, 26): 104060, dt.date(2026, 11, 27): 103875, dt.date(2026, 11, 30): 104030}
+    implied = market.implied_dividends(raw, adjusted)
+    assert list(implied) == [dt.date(2026, 11, 27)]
+    assert implied[dt.date(2026, 11, 27)] == pytest.approx(2920, abs=1)
+    assert abs(implied[dt.date(2026, 11, 27)] - 2921) <= market.DIVIDEND_TOLERANCE * 2921
+
+
+def test_no_step_means_no_implied_distribution():
+    raw = {dt.date(2026, 11, 23): 73770, dt.date(2026, 11, 24): 78660}
+    assert market.implied_dividends(raw, dict(raw)) == {}
+
+
+def test_cache_never_overwrites_and_records_the_conflict(tmp_path):
+    cache = market.Cache(tmp_path)
+    day = dt.date(2026, 12, 1)
+    assert cache.merge("prices", "VOO", {day: 679.33}) == 1
+    assert cache.merge("prices", "VOO", {day: 679.33}) == 0
+    assert cache.merge("prices", "VOO", {day: 680.0}) == 0
+    assert cache.read("prices", "VOO") == {day: 679.33}
+    assert [c.kind for c in cache.checks] == ["prices_changed"]
+
+
+class FakeGate:
+    def call(self, fn, what):
+        return fn()
+
+
+class FakeYF:
+    def __init__(self, closes, dividends):
+        self.closes, self.dividends = closes, dividends
+
+    def download(self, syms, start, end, **kw):
+        idx = sorted({d for s in self.closes.values() for d in s})
+        cols = {}
+        for s in syms:
+            cols[("Close", s)] = [self.closes.get(s, {}).get(d) for d in idx]
+            cols[("Dividends", s)] = [self.dividends.get(s, {}).get(d, 0.0) for d in idx]
+        return pd.DataFrame(cols, index=pd.DatetimeIndex(idx))
+
+
+def fixture_closes():
+    us_days = [dt.date(2026, 11, 25), dt.date(2026, 11, 27), dt.date(2026, 11, 30), dt.date(2026, 12, 1),
+               dt.date(2026, 12, 2)]
+    kr_days = [dt.date(2026, 11, 25), dt.date(2026, 11, 26), dt.date(2026, 11, 27), dt.date(2026, 11, 30),
+               dt.date(2026, 12, 1), dt.date(2026, 12, 2)]
+    closes = {s: {d: 100.0 for d in us_days} for s in SYMS}
+    closes[market.FX] = {d: 1340.0 for d in kr_days}
+    closes["069500.KS"] = {d: 80000.0 for d in kr_days}
+    closes["114820.KS"] = {dt.date(2026, 11, 25): 107025.0, dt.date(2026, 11, 26): 106980.0,
+                           dt.date(2026, 11, 27): 103875.0, dt.date(2026, 11, 30): 104030.0,
+                           dt.date(2026, 12, 1): 103885.0, dt.date(2026, 12, 2): 103710.0}
+    return closes
+
+
+def naver_for(closes):
+    def naver(code, start, end):
+        raw = closes[f"{code}.KS"]
+        if code == "114820":
+            return {d: (v * 104060 / 106980 if d < dt.date(2026, 11, 27) else v) for d, v in raw.items()}
+        return dict(raw)
+    return naver
+
+
+def test_fetch_is_idempotent_and_keeps_only_final_bars(tmp_path):
+    closes = fixture_closes()
+    yf = FakeYF(closes, {"114820.KS": {dt.date(2026, 11, 27): 2921.0}})
+    now = at(2026, 12, 2, 12)  # 미국 장중, 서울은 12-03 05:00
+    cache = market.Cache(tmp_path)
+    first = market.fetch(now, cache=cache, gate=FakeGate(), yf=yf, naver=naver_for(closes), naver_fx=dict)
+    assert first["VOO"]["last"] == dt.date(2026, 12, 1)
+    assert first["114820.KS"]["last"] == dt.date(2026, 12, 2)
+    assert cache.read("dividends", "114820.KS") == {dt.date(2026, 11, 27): 2921.0}
+    assert not [c for c in cache.checks if c.kind == "dividend_mismatch"]
+
+    again = market.Cache(tmp_path)
+    second = market.fetch(now, cache=again, gate=FakeGate(), yf=yf, naver=naver_for(closes), naver_fx=dict)
+    assert all(s["added"] == 0 for s in second.values())
+
+
+def test_missing_yahoo_dividend_is_flagged_by_the_naver_step(tmp_path):
+    closes = fixture_closes()
+    cache = market.Cache(tmp_path)
+    market.fetch(at(2026, 12, 2, 14), cache=cache, gate=FakeGate(), yf=FakeYF(closes, {}), naver=naver_for(closes), naver_fx=dict)
+    kinds = {(c.symbol, c.kind) for c in cache.checks}
+    assert ("114820.KS", "dividend_mismatch") in kinds
+
+
+def test_overrides_win_over_yahoo(tmp_path):
+    cache = market.Cache(tmp_path)
+    cache.merge("dividends", "114820.KS", {dt.date(2026, 11, 27): 2921.0})
+    (tmp_path / "dividend_overrides.yaml").write_text(
+        "overrides:\n  - {symbol: '114820.KS', ex_date: 2026-11-27, amount: 2900, source: test}\n", encoding="utf-8")
+    assert market.load_dividends(cache)["114820.KS"] == {dt.date(2026, 11, 27): 2900.0}
+
+
+def test_ystudio_contract():
+    assert list(inspect.signature(market.sessions.closes).parameters) == ["start", "end", "calendar"]
+    assert list(inspect.signature(market.sessions.close_of).parameters) == ["day", "calendar"]
+    assert list(inspect.signature(market.yahoo.Gate.call).parameters) == ["self", "fn", "what"]
+    assert "state_dir" in inspect.signature(market.yahoo.yfinance).parameters
+
+
+def test_fx_gap_against_naver_reference_is_recorded(tmp_path):
+    cache = market.Cache(tmp_path)
+    cache.merge("prices", market.FX, {dt.date(2026, 12, 1): 1323.98, dt.date(2026, 11, 30): 1400.0})
+    market._cross_check_fx(cache, lambda: {dt.date(2026, 12, 1): 1329.0, dt.date(2026, 11, 30): 1327.0})
+    assert [(c.date, c.kind) for c in cache.checks] == [(dt.date(2026, 11, 30), "fx_gap")]

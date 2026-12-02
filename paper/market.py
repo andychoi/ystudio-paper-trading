@@ -1,0 +1,272 @@
+"""확정 종가·분배금 캐시. 규칙과 근거는 docs/data-sources.md.
+
+캐시는 확정 바만 추가한다. 이미 있는 날짜에 다른 값이 오면 덮지 않고 checks.csv에 남긴다.
+"""
+from __future__ import annotations
+
+import csv
+import datetime as dt
+import os
+import sys
+from dataclasses import dataclass
+from functools import cache
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import pandas as pd
+import yaml
+
+from paper.model import Market, load_holdings
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+YSTUDIO = Path(os.environ.get("YSTUDIO_DIR", Path.home() / "project" / "ystudio"))
+sys.path.insert(0, str(YSTUDIO / "engine"))
+from market import sessions, yahoo  # noqa: E402
+
+FX = "KRW=X"
+HISTORY_START = dt.date(2024, 12, 1)
+REFETCH_DAYS = 10
+GRACE = dt.timedelta(minutes=30)
+SEOUL = ZoneInfo("Asia/Seoul")
+DIVIDEND_TOLERANCE = 0.03  # 네이버 조정 계수 역산은 분배금의 0.03~1.6% 어긋난다(docs/data-sources.md)
+RATIO_JUMP = 1e-4
+FX_FINAL_UTC = dt.time(22, 0)  # Yahoo FX 일봉의 마감 시각을 확인하지 못해 다음 날 뉴욕 장 마감 뒤에 확정한다
+FX_GAP = 0.015
+NAVER_FX = "https://m.stock.naver.com/front-api/marketIndex/prices"
+
+
+@dataclass(frozen=True)
+class Check:
+    date: dt.date
+    symbol: str
+    kind: str
+    detail: str
+
+
+def symbols() -> dict[str, str]:
+    """{심볼: 캘린더}. 환율은 거래소 캘린더 대신 FX 확정 규칙(is_final)을 쓴다."""
+    out = {h.ticker: h.market.value for h in load_holdings().values() if h.market is not Market.ACCRUAL}
+    out[FX] = "FX"
+    return out
+
+
+@cache
+def _closes_in_year(calendar: str, year: int) -> dict[dt.date, dt.datetime]:
+    return sessions.closes(dt.date(year, 1, 1), dt.date(year, 12, 31), calendar)
+
+
+def close_of(day: dt.date, calendar: str) -> dt.datetime | None:
+    return _closes_in_year(calendar, day.year).get(day)
+
+
+def is_final(day: dt.date, calendar: str, now: dt.datetime) -> bool:
+    if calendar == "FX":
+        return now >= dt.datetime.combine(day + dt.timedelta(days=1), FX_FINAL_UTC, dt.timezone.utc)
+    close = close_of(day, calendar)
+    return close is not None and now >= close + GRACE
+
+
+def sessions_between(start: dt.date, end: dt.date, calendar: str) -> list[dt.date]:
+    days = (d for y in range(start.year, end.year + 1) for d in _closes_in_year(calendar, y))
+    return sorted(d for d in days if start <= d <= end)
+
+
+class Cache:
+    def __init__(self, root: Path = DATA):
+        self.root = root
+        self.checks: list[Check] = []
+
+    def _path(self, kind: str, symbol: str) -> Path:
+        return self.root / kind / f"{symbol}.csv"
+
+    def read(self, kind: str, symbol: str) -> dict[dt.date, float]:
+        path = self._path(kind, symbol)
+        if not path.exists():
+            return {}
+        with path.open(encoding="utf-8") as f:
+            return {dt.date.fromisoformat(r["date"]): float(r["value"]) for r in csv.DictReader(f)}
+
+    def merge(self, kind: str, symbol: str, new: dict[dt.date, float]) -> int:
+        """확정 값을 추가한다. 다른 값이 오면 기존 값을 지키고 check를 남긴다. 추가한 행 수를 돌려준다."""
+        old = self.read(kind, symbol)
+        added = {}
+        for day, value in new.items():
+            if day not in old:
+                added[day] = value
+            elif abs(old[day] - value) > 1e-6 * max(1.0, abs(old[day])):
+                self.checks.append(Check(day, symbol, f"{kind}_changed", f"cached {old[day]} source {value}"))
+        if added:
+            merged = {**old, **added}
+            path = self._path(kind, symbol)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = path.with_suffix(".tmp")
+            with tmp.open("w", encoding="utf-8", newline="") as f:
+                w = csv.writer(f)
+                w.writerow(["date", "value"])
+                for day in sorted(merged):
+                    w.writerow([day.isoformat(), _fmt(merged[day])])
+            os.replace(tmp, path)
+        return len(added)
+
+    def last_date(self, symbol: str) -> dt.date | None:
+        rows = self.read("prices", symbol)
+        return max(rows) if rows else None
+
+    def write_checks(self) -> None:
+        if not self.checks:
+            return
+        path = self.root / "checks.csv"
+        seen = set()
+        if path.exists():
+            with path.open(encoding="utf-8") as f:
+                seen = {tuple(r.values()) for r in csv.DictReader(f)}
+        rows = [(c.date.isoformat(), c.symbol, c.kind, c.detail) for c in self.checks]
+        fresh = [r for r in rows if r not in seen]
+        if not fresh:
+            return
+        new_file = not path.exists()
+        with path.open("a", encoding="utf-8", newline="") as f:
+            w = csv.writer(f)
+            if new_file:
+                w.writerow(["date", "symbol", "kind", "detail"])
+            w.writerows(fresh)
+
+
+def _fmt(x: float) -> str:
+    return str(int(x)) if float(x).is_integer() else f"{x:.6f}".rstrip("0").rstrip(".")
+
+
+def _column(frame: pd.DataFrame, field: str, symbol: str) -> dict[dt.date, float]:
+    s = frame[field][symbol].dropna()
+    return {ts.date(): float(v) for ts, v in s.items()}
+
+
+def download_yahoo(syms: list[str], start: dt.date, end: dt.date, gate=None, yf=None) -> pd.DataFrame:
+    yf = yf or yahoo.yfinance()
+    gate = gate or yahoo.Gate()
+    return gate.call(lambda: yf.download(syms, start=start.isoformat(), end=(end + dt.timedelta(days=1)).isoformat(),
+                                         auto_adjust=False, actions=True, progress=False, threads=False),
+                     f"daily closes {','.join(syms)}")
+
+
+def download_naver(code: str, start: dt.date, end: dt.date) -> dict[dt.date, float]:
+    import FinanceDataReader as fdr
+
+    frame = fdr.DataReader(code, start.isoformat(), end.isoformat())
+    return {ts.date(): float(v) for ts, v in frame["Close"].dropna().items()}
+
+
+def download_naver_fx(pages: int = 1) -> dict[dt.date, float]:
+    """네이버의 원/달러 매매기준율(서울 날짜별). 교차 확인에만 쓴다."""
+    import json
+    import urllib.parse
+    import urllib.request
+
+    out = {}
+    for page in range(1, pages + 1):
+        q = urllib.parse.urlencode({"category": "exchange", "reutersCode": "FX_USDKRW", "page": page, "pageSize": 10})
+        req = urllib.request.Request(f"{NAVER_FX}?{q}", headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            for row in json.load(resp)["result"]:
+                out[dt.date.fromisoformat(row["localTradedAt"])] = float(row["closePrice"].replace(",", ""))
+    return out
+
+
+def implied_dividends(raw: dict[dt.date, float], adjusted: dict[dt.date, float]) -> dict[dt.date, float]:
+    """네이버 수정주가와 원시 종가의 비율이 뛰는 날이 분배 기준일이다. 금액 = 전날 원시 종가 × (1 − 비율 변화)."""
+    days = sorted(set(raw) & set(adjusted))
+    out = {}
+    for prev, day in zip(days, days[1:]):
+        r_prev, r_day = adjusted[prev] / raw[prev], adjusted[day] / raw[day]
+        if r_day - r_prev > RATIO_JUMP:
+            out[day] = raw[prev] * (1 - r_prev / r_day)
+    return out
+
+
+def fetch(now: dt.datetime, cache: Cache | None = None, gate=None, yf=None, naver=download_naver,
+          naver_fx=download_naver_fx) -> dict:
+    """확정 종가와 분배금을 캐시에 추가한다. 몇 번을 돌려도 같은 캐시로 수렴한다."""
+    cache = cache or Cache()
+    cal = symbols()
+    today = now.astimezone(SEOUL).date()
+    lasts = [cache.last_date(s) for s in cal]
+    start = HISTORY_START if None in lasts else min(lasts) - dt.timedelta(days=REFETCH_DAYS)
+    frame = download_yahoo(list(cal), start, today, gate=gate, yf=yf)
+
+    summary = {}
+    for sym, calendar in cal.items():
+        closes = {d: v for d, v in _column(frame, "Close", sym).items() if is_final(d, calendar, now)}
+        added = cache.merge("prices", sym, closes)
+        divs = {}
+        if sym != FX:
+            divs = {d: v for d, v in _column(frame, "Dividends", sym).items() if v > 0 and is_final(d, calendar, now)}
+            cache.merge("dividends", sym, divs)
+        summary[sym] = {"added": added, "last": cache.last_date(sym), "source": "yahoo"}
+
+        if calendar == "XKRX":
+            _cross_check_kr(sym, start, today, now, cache, naver)
+        if calendar in ("XNYS", "XKRX"):
+            cached = cache.read("prices", sym)
+            for day in sessions_between(start, today, calendar):
+                if is_final(day, calendar, now) and day not in cached:
+                    cache.checks.append(Check(day, sym, "missing_bar", f"{calendar} session without a Yahoo close"))
+    _cross_check_fx(cache, naver_fx)
+    cache.write_checks()
+    return summary
+
+
+def _cross_check_fx(cache, naver_fx):
+    try:
+        reference = naver_fx()
+    except Exception as e:  # 교차 확인 소스가 죽어도 fetch는 끝까지 간다
+        cache.checks.append(Check(dt.date.today(), FX, "crosscheck_unavailable", f"naver fx: {e}"[:200]))
+        return
+    yahoo_fx = cache.read("prices", FX)
+    for day, ref in reference.items():
+        got = yahoo_fx.get(day)
+        if got is not None and abs(got - ref) / ref > FX_GAP:
+            cache.checks.append(Check(day, FX, "fx_gap", f"yahoo {got} naver 매매기준율 {ref}"))
+
+
+def _cross_check_kr(sym, start, today, now, cache, naver):
+    code = sym.split(".")[0]
+    adjusted = {d: v for d, v in naver(code, start, today).items() if is_final(d, "XKRX", now)}
+    raw = cache.read("prices", sym)
+    if adjusted and raw:
+        last = max(set(adjusted) & set(raw), default=None)
+        if last and adjusted[last] != raw[last]:
+            cache.checks.append(Check(last, sym, "close_mismatch", f"yahoo {raw[last]} naver {adjusted[last]}"))
+    yahoo_divs = cache.read("dividends", sym)
+    implied = implied_dividends(raw, adjusted)
+    for day, amount in implied.items():
+        got = yahoo_divs.get(day)
+        if got is None or abs(got - amount) > DIVIDEND_TOLERANCE * amount:
+            cache.checks.append(Check(day, sym, "dividend_mismatch", f"yahoo {got} naver-implied {amount:.0f}"))
+    for day, got in yahoo_divs.items():
+        if day in adjusted and day not in implied and day > min(adjusted):
+            cache.checks.append(Check(day, sym, "dividend_unconfirmed", f"yahoo {got}, no step in naver adjustment"))
+    for day in sessions_between(start, today, "XKRX"):
+        if is_final(day, "XKRX", now) and day not in raw and day not in adjusted:
+            cache.checks.append(Check(day, sym, "calendar_mismatch", "XKRX session with no bar in yahoo or naver"))
+
+
+def load_overrides(path: Path = DATA / "dividend_overrides.yaml") -> dict[str, dict[dt.date, float]]:
+    if not path.exists():
+        return {}
+    out: dict[str, dict[dt.date, float]] = {}
+    for row in yaml.safe_load(path.read_text(encoding="utf-8")).get("overrides") or []:
+        out.setdefault(row["symbol"], {})[row["ex_date"]] = float(row["amount"])
+    return out
+
+
+def load_prices(cache: Cache | None = None) -> dict[str, dict[dt.date, float]]:
+    cache = cache or Cache()
+    return {s: cache.read("prices", s) for s in symbols()}
+
+
+def load_dividends(cache: Cache | None = None) -> dict[str, dict[dt.date, float]]:
+    """원장에 쓰는 분배금. 오버라이드가 Yahoo보다 우선한다."""
+    cache = cache or Cache()
+    overrides = load_overrides(cache.root / "dividend_overrides.yaml")
+    return {s: {**cache.read("dividends", s), **overrides.get(s, {})} for s in symbols() if s != FX}

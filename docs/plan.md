@@ -20,29 +20,29 @@
 
 **파일.**
 
-- [ ] `pyproject.toml`(uv, Python 3.12+, `yfinance==1.7.0`, `finance-datareader`(교차 확인용), `pandas-market-calendars`, `pyyaml`, `pytest`).
-- [ ] `paper/model.py`(Holding, Allocation 타입). Event 타입은 원장과 함께 P3에서 만든다.
-- [ ] `config/holdings.yaml`의 국고채 3년 행은 티커 114820, `series_ticker: 114260`, 대체 사유 메모를 가진다.
-- [ ] `tools/extract_allocations.py`(ETF 부록 §0 표 파서).
-- [ ] `config/holdings.yaml`, `config/allocations.yaml`(추출 결과, 행마다 출처 문서와 줄 번호), `config/assumptions.yaml`(원 스펙 §1 금액, 세금·비용, 정책, 시작일).
+- [x] `pyproject.toml`(uv, Python 3.12+, `yfinance==1.7.0`, `finance-datareader`(교차 확인용), `pandas-market-calendars`, `pyyaml`, `pytest`).
+- [x] `paper/model.py`(Holding, Allocation 타입). Event 타입은 원장과 함께 P3에서 만든다.
+- [x] `config/holdings.yaml`의 국고채 3년 행은 티커 114820, `series_ticker: 114260`, 대체 사유 메모를 가진다.
+- [x] `tools/extract_allocations.py`(ETF 부록 §0 표 파서).
+- [x] `config/holdings.yaml`, `config/allocations.yaml`(추출 결과, 행마다 출처 문서와 줄 번호), `config/assumptions.yaml`(원 스펙 §1 금액, 세금·비용, 정책, 시작일).
 
 **만든다.**
 
-- [ ] 파서는 5개 ETF 부록의 §0 세 표를 읽어 15개 배분을 낸다. 수기 입력하지 않는다. 문서에 없는 값은 `null`과 메모로 남긴다.
+- [x] 파서는 5개 ETF 부록의 §0 세 표를 읽어 15개 배분을 낸다. 수기 입력하지 않는다. 문서에 없는 값은 `null`과 메모로 남긴다.
 
 **보인다.**
 
-- [ ] `uv run python tools/extract_allocations.py --check`가 "15 allocations, all sum to 100" 한 줄을 출력한다.
+- [x] `uv run python tools/extract_allocations.py --check`가 "15 allocations, all sum to 100" 한 줄을 출력한다.
 
 **검증, 단위.**
 
-- [ ] `tests/test_allocations.py`. 15개 합 100. 40대 보수 QQQI 3%, 원화 무위험 합 25%, 미국 35%(VOO 28 + SCHD 4 + QQQI 3), 한국·글로벌 20%. QQQI 틸트 50대 5/3/2, 60대 8/5/3, 20·30대 없음.
-- [ ] 같은 테스트에서 40대 보수 가중 분배율 약 2.9%, 가중 보수 약 0.06%가 표의 행 값에서 재현된다.
-- [ ] 추출 결과와 커밋된 YAML이 다르면 실패한다. 기준 문서가 바뀌면 바로 드러난다.
+- [x] `tests/test_allocations.py`. 15개 합 100. 40대 보수 QQQI 3%, 원화 무위험 합 25%, 미국 35%(VOO 28 + SCHD 4 + QQQI 3), 한국·글로벌 20%. QQQI 틸트 50대 5/3/2, 60대 8/5/3, 20·30대 없음.
+- [x] 같은 테스트에서 40대 보수 가중 분배율 약 2.9%, 가중 보수 약 0.06%가 표의 행 값에서 재현된다.
+- [x] 추출 결과와 커밋된 YAML이 다르면 실패한다. 기준 문서가 바뀌면 바로 드러난다.
 
 **검증, live.**
 
-- [ ] `~/project/briefing`의 실제 문서로 추출을 돌려 커밋된 YAML과 diff 0.
+- [x] `~/project/briefing`의 실제 문서로 추출을 돌려 커밋된 YAML과 diff 0.
 
 ## 시세·환율·분배금 캐시를 만든다 (P2)
 
@@ -50,34 +50,34 @@
 
 **파일.**
 
-- [ ] `paper/market.py`(ystudio `sessions`, `yahoo.Gate` import 어댑터, 소스별 다운로드, 캐시).
-- [ ] `data/prices/*.csv`(심볼별 원시 종가), `data/dividends/*.csv`, `data/dividend_overrides.yaml`.
-- [ ] `docs/data-sources.md`에 `KRW=X`와 매매기준율 비교 결과를 추가한다.
+- [x] `paper/market.py`(ystudio `sessions`, `yahoo.Gate` import 어댑터, 소스별 다운로드, 캐시).
+- [x] `data/prices/*.csv`(심볼별 원시 종가), `data/dividends/*.csv`, `data/dividend_overrides.yaml`.
+- [x] `docs/data-sources.md`에 `KRW=X`와 매매기준율 비교 결과를 추가한다.
 
 **만든다.**
 
-- [ ] 9개 심볼 모두 Yahoo 원시 종가와 분배금을 한 번의 다운로드로 받는다. 국내 2종은 네이버(FDR)로 당일 종가와 역산 분배금을 교차 확인한다.
-- [ ] 종가 확정 판정은 `docs/data-sources.md`의 규칙을 따른다. 시장별 마감 시각 + 30분 이후의 바만 저장한다.
-- [ ] 캐시는 확정 바만 추가하고, 기존 값과 다른 값이 오면 덮지 않고 경고를 남긴다.
-- [ ] 분배금 우선순위는 오버라이드, Yahoo 순이다. 국내 종목은 네이버 역산값과 다르면 경고를 남긴다.
-- [ ] 캘린더상 거래일인데 유예 시간 후에도 두 소스 모두 바가 없으면 휴장으로 보고 "캘린더 불일치"를 로그에 남긴다.
+- [x] 9개 심볼 모두 Yahoo 원시 종가와 분배금을 한 번의 다운로드로 받는다. 국내 2종은 네이버(FDR)로 당일 종가와 역산 분배금을 교차 확인한다.
+- [x] 종가 확정 판정은 `docs/data-sources.md`의 규칙을 따른다. 시장별 마감 시각 + 30분 이후의 바만 저장한다.
+- [x] 캐시는 확정 바만 추가하고, 기존 값과 다른 값이 오면 덮지 않고 경고를 남긴다.
+- [x] 분배금 우선순위는 오버라이드, Yahoo 순이다. 국내 종목은 네이버 역산값과 다르면 경고를 남긴다.
+- [x] 캘린더상 거래일인데 유예 시간 후에도 두 소스 모두 바가 없으면 휴장으로 보고 "캘린더 불일치"를 로그에 남긴다.
 
 **보인다.**
 
-- [ ] `uv run paper fetch` 로그가 심볼별 마지막 확정일과 소스를 출력한다.
+- [x] `uv run python -m paper fetch` 로그가 심볼별 마지막 확정일과 소스를 출력한다.
 
 **검증, 단위.**
 
-- [ ] `tests/test_market.py`. 시각을 2026-12-02 12:00 PT로 고정하면 미국 당일 바가 확정에서 빠지고, 14:00 PT로 고정하면 들어간다. 2026-11-26은 XNYS 세션이 없고 XKRX 세션은 있다. 2026-12-31은 XKRX 휴장이다.
-- [ ] 네이버와 Yahoo 당일 종가가 다른 픽스처에서 원장 값은 Yahoo이고 불일치 플래그가 선다.
-- [ ] 114820 픽스처(11-26 원시 106,980, 수정 104,060)에서 역산 분배금이 2,920원이고, Yahoo 2,921원과 허용오차(분배금의 1%) 안이라 경고가 없다.
-- [ ] `tests/test_ystudio_contract.py`. `sessions.closes`, `sessions.last_closed`, `yahoo.Gate.call`, `yahoo.yfinance`가 import되고 시그니처가 맞다.
+- [x] `tests/test_market.py`. 시각을 2026-12-02 12:00 PT로 고정하면 미국 당일 바가 확정에서 빠지고, 14:00 PT로 고정하면 들어간다. 2026-11-26은 XNYS 세션이 없고 XKRX 세션은 있다. 2026-12-31은 XKRX 휴장이다.
+- [x] 네이버와 Yahoo 당일 종가가 다른 픽스처에서 원장 값은 Yahoo이고 불일치 플래그가 선다.
+- [x] 114820 픽스처(11-26 원시 106,980, 수정 104,060)에서 역산 분배금이 2,920원이고, Yahoo 2,921원과 허용오차(분배금의 1%) 안이라 경고가 없다.
+- [x] `tests/test_ystudio_contract.py`. `sessions.closes`, `sessions.last_closed`, `yahoo.Gate.call`, `yahoo.yfinance`가 import되고 시그니처가 맞다.
 
-**검증, live.**
+**검증, live.** 2026-12-02 20:27 UTC 실행. 환율 12-01 값은 그 시각 기준 미확정이라 11-27 값으로 대조했다.
 
-- [ ] 실제 fetch 후 2026-11-27, 2026-12-01 종가가 프로브 값과 같다. VOO 669.79 / 679.33, 069500 76,705 / 83,095, 114820 103,875 / 103,885, KRW=X 1,343.53 / 1,323.98.
-- [ ] fetch를 두 번 돌리면 두 번째는 새 행 0개.
-- [ ] 실호출로 114820의 2026-11-27 분배 2,921원과 069500의 2026-10-29 분배 136원이 분배 캐시에 들어간다.
+- [x] 실제 fetch 후 2026-11-27, 2026-12-01 종가가 프로브 값과 같다. VOO 669.79 / 679.33, 069500 76,705 / 83,095, 114820 103,875 / 103,885, KRW=X 1,343.53 / 1,323.98.
+- [x] fetch를 두 번 돌리면 두 번째는 새 행 0개.
+- [x] 실호출로 114820의 2026-11-27 분배 2,921원과 069500의 2026-10-29 분배 136원이 분배 캐시에 들어간다.
 
 ## 원장 재생 엔진을 만든다 (P3)
 
@@ -97,7 +97,7 @@
 
 **보인다.**
 
-- [ ] `uv run paper simulate --through 2026-12-31`이 15줄(포트폴리오별 평가액, TWR)을 출력하고 `out/snapshots/2026-12.json`을 쓴다.
+- [ ] `uv run python -m paper simulate --through 2026-12-31`이 15줄(포트폴리오별 평가액, TWR)을 출력하고 `out/snapshots/2026-12.json`을 쓴다.
 
 **검증, 단위.**
 
@@ -129,7 +129,7 @@
 
 **보인다.**
 
-- [ ] `uv run paper compare`가 15 × 3 표를 출력한다.
+- [ ] `uv run python -m paper compare`가 15 × 3 표를 출력한다.
 
 **검증, 단위.**
 
@@ -160,7 +160,7 @@
 
 **보인다.**
 
-- [ ] `uv run paper report --month 2026-12`가 5개 경로를 출력한다.
+- [ ] `uv run python -m paper report --month 2026-12`가 5개 경로를 출력한다.
 
 **검증, 단위.**
 
