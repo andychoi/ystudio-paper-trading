@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="t d" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', 'Nanum Gothic', system-ui, sans-serif" font-weight="600">
+<title id="t">40대 자산군별 평가액 구성</title>
+<desc id="d">40대 보수·중립·공격안의 자산군별 월말 평가액을 주식, 채권, 현금 순으로 쌓은 그림, 2025년 1월 ~ 2025년 10월. 맨 위 경계가 계좌 평가액이다. 2025년 10월 말 보수안 주식 4,807만원, 채권 2,882만원, 현금(대기 분배금 포함) 823만원; 중립안 주식 6,171만원, 채권 1,678만원, 현금(대기 분배금 포함) 835만원; 공격안 주식 7,301만원, 채권 848만원, 현금(대기 분배금 포함) 675만원.</desc>
+<rect width="960" height="540" fill="#ffffff"/>
+<text x="32.0" y="38.0" font-size="22" fill="#191919" text-anchor="start" font-weight="800">40대 자산군별 평가액 구성</text>
+<text x="32.0" y="62.0" font-size="14" fill="#666666" text-anchor="start">2025년 1월 ~ 2025년 10월 월말, 세 안 같은 세로축</text>
+<line x1="76.0" y1="476.0" x2="336.0" y2="476.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="68.0" y="480.0" font-size="12" fill="#666666" text-anchor="end">0</text>
+<line x1="76.0" y1="406.4" x2="336.0" y2="406.4" stroke="#e7e7e7" stroke-width="1"/>
+<text x="68.0" y="410.4" font-size="12" fill="#666666" text-anchor="end">0.2억</text>
+<line x1="76.0" y1="336.8" x2="336.0" y2="336.8" stroke="#e7e7e7" stroke-width="1"/>
+<text x="68.0" y="340.8" font-size="12" fill="#666666" text-anchor="end">0.4억</text>
+<line x1="76.0" y1="267.2" x2="336.0" y2="267.2" stroke="#e7e7e7" stroke-width="1"/>
+<text x="68.0" y="271.2" font-size="12" fill="#666666" text-anchor="end">0.6억</text>
+<line x1="76.0" y1="197.6" x2="336.0" y2="197.6" stroke="#e7e7e7" stroke-width="1"/>
+<text x="68.0" y="201.6" font-size="12" fill="#666666" text-anchor="end">0.8억</text>
+<line x1="76.0" y1="128.0" x2="336.0" y2="128.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="68.0" y="132.0" font-size="12" fill="#666666" text-anchor="end">1.0억</text>
+<text x="88.0" y="496.0" font-size="12" fill="#666666" text-anchor="middle">2025.1</text>
+<text x="324.0" y="496.0" font-size="12" fill="#666666" text-anchor="middle">2025.10</text>
+<text x="76.0" y="116.0" font-size="14" fill="#191919" text-anchor="start" font-weight="800">보수안</text>
+<polygon points="88.0,346.6 114.2,344.5 140.4,344.8 166.7,345.4 192.9,340.8 219.1,333.7 245.3,327.0 271.6,323.2 297.8,317.6 324.0,308.7 324.0,476.0 297.8,476.0 271.6,476.0 245.3,476.0 219.1,476.0 192.9,476.0 166.7,476.0 140.4,476.0 114.2,476.0 88.0,476.0" fill="#6a4ce2" fill-opacity="0.85" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="88.0,265.2 114.2,260.6 140.4,260.1 166.7,259.7 192.9,255.4 219.1,246.1 245.3,236.6 271.6,230.4 297.8,221.0 324.0,208.4 324.0,308.7 297.8,317.6 271.6,323.2 245.3,327.0 219.1,333.7 192.9,340.8 166.7,345.4 140.4,344.8 114.2,344.5 88.0,346.6" fill="#f2a600" fill-opacity="0.85" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="88.0,241.7 114.2,236.7 140.4,235.3 166.7,234.9 192.9,230.6 219.1,220.0 245.3,210.8 271.6,203.9 297.8,192.8 324.0,179.8 324.0,208.4 297.8,221.0 271.6,230.4 245.3,236.6 219.1,246.1 192.9,255.4 166.7,259.7 140.4,260.1 114.2,260.6 88.0,265.2" fill="#008a17" fill-opacity="0.85" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/>
+<line x1="372.0" y1="476.0" x2="632.0" y2="476.0" stroke="#c2c2c2" stroke-width="1"/>
+<line x1="372.0" y1="406.4" x2="632.0" y2="406.4" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="372.0" y1="336.8" x2="632.0" y2="336.8" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="372.0" y1="267.2" x2="632.0" y2="267.2" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="372.0" y1="197.6" x2="632.0" y2="197.6" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="372.0" y1="128.0" x2="632.0" y2="128.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="384.0" y="496.0" font-size="12" fill="#666666" text-anchor="middle">2025.1</text>
+<text x="620.0" y="496.0" font-size="12" fill="#666666" text-anchor="middle">2025.10</text>
+<text x="372.0" y="116.0" font-size="14" fill="#191919" text-anchor="start" font-weight="800">중립안</text>
+<polygon points="384.0,311.3 410.2,308.5 436.4,309.4 462.7,310.2 488.9,304.7 515.1,295.5 541.3,286.7 567.6,281.4 593.8,272.7 620.0,261.2 620.0,476.0 593.8,476.0 567.6,476.0 541.3,476.0 515.1,476.0 488.9,476.0 462.7,476.0 436.4,476.0 410.2,476.0 384.0,476.0" fill="#6a4ce2" fill-opacity="0.85" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="384.0,264.9 410.2,260.5 436.4,261.0 462.7,261.5 488.9,256.4 515.1,245.5 541.3,235.0 567.6,228.2 593.8,217.0 620.0,202.9 620.0,261.2 593.8,272.7 567.6,281.4 541.3,286.7 515.1,295.5 488.9,304.7 462.7,310.2 436.4,309.4 410.2,308.5 384.0,311.3" fill="#f2a600" fill-opacity="0.85" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="384.0,241.5 410.2,236.6 436.4,236.3 462.7,236.9 488.9,231.7 515.1,219.6 541.3,209.3 567.6,201.7 593.8,188.6 620.0,173.8 620.0,202.9 593.8,217.0 567.6,228.2 541.3,235.0 515.1,245.5 488.9,256.4 462.7,261.5 436.4,261.0 410.2,260.5 384.0,264.9" fill="#008a17" fill-opacity="0.85" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/>
+<line x1="668.0" y1="476.0" x2="928.0" y2="476.0" stroke="#c2c2c2" stroke-width="1"/>
+<line x1="668.0" y1="406.4" x2="928.0" y2="406.4" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="668.0" y1="336.8" x2="928.0" y2="336.8" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="668.0" y1="267.2" x2="928.0" y2="267.2" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="668.0" y1="197.6" x2="928.0" y2="197.6" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="668.0" y1="128.0" x2="928.0" y2="128.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="680.0" y="496.0" font-size="12" fill="#666666" text-anchor="middle">2025.1</text>
+<text x="916.0" y="496.0" font-size="12" fill="#666666" text-anchor="middle">2025.10</text>
+<text x="668.0" y="116.0" font-size="14" fill="#191919" text-anchor="start" font-weight="800">공격안</text>
+<polygon points="680.0,283.2 706.2,280.1 732.4,282.0 758.7,282.9 784.9,276.3 811.1,265.0 837.3,254.4 863.6,248.0 889.8,236.3 916.0,221.9 916.0,476.0 889.8,476.0 863.6,476.0 837.3,476.0 811.1,476.0 784.9,476.0 758.7,476.0 732.4,476.0 706.2,476.0 680.0,476.0" fill="#6a4ce2" fill-opacity="0.85" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="680.0,260.0 706.2,256.0 732.4,257.9 758.7,258.7 784.9,252.3 811.1,240.2 837.3,228.5 863.6,221.3 889.8,208.3 916.0,192.4 916.0,221.9 889.8,236.3 863.6,248.0 837.3,254.4 811.1,265.0 784.9,276.3 758.7,282.9 732.4,282.0 706.2,280.1 680.0,283.2" fill="#f2a600" fill-opacity="0.85" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="680.0,241.3 706.2,236.9 732.4,238.0 758.7,239.1 784.9,232.7 811.1,219.3 837.3,207.9 863.6,200.0 889.8,185.2 916.0,168.9 916.0,192.4 889.8,208.3 863.6,221.3 837.3,228.5 811.1,240.2 784.9,252.3 758.7,258.7 732.4,257.9 706.2,256.0 680.0,260.0" fill="#008a17" fill-opacity="0.85" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/>
+<rect x="32.0" y="82.0" width="12" height="12" rx="2" fill="#6a4ce2"/>
+<text x="50.0" y="92.0" font-size="13" fill="#191919" text-anchor="start">주식</text>
+<rect x="98.0" y="82.0" width="12" height="12" rx="2" fill="#f2a600"/>
+<text x="116.0" y="92.0" font-size="13" fill="#191919" text-anchor="start">채권</text>
+<rect x="164.0" y="82.0" width="12" height="12" rx="2" fill="#008a17"/>
+<text x="182.0" y="92.0" font-size="13" fill="#191919" text-anchor="start">현금(대기 분배금 포함)</text>
+<text x="32.0" y="524.0" font-size="12" fill="#666666" text-anchor="start">가상투자(실제 매매 아님), 전 구간이 배분안을 과거에 적용한 백테스트. 자료: Yahoo 확정 종가와 원/달러 종가로 계산한 월말 평가액.</text>
+</svg>
