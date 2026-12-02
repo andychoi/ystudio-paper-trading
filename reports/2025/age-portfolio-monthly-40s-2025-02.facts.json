@@ -312,9 +312,9 @@
  {
   "id": "art.age40.conservative.attr_cross",
   "label": "보수안 교차항",
-  "value": 0.0,
+  "value": 0.004,
   "unit": "%p",
-  "display": "+0.00%p",
+  "display": "+0.004%p",
   "as_of": "2025-02-28",
   "basis": "가격 변화 × 환율 변화",
   "verdict": "✅"
@@ -892,9 +892,9 @@
  {
   "id": "art.age40.conservative.attr.cash_usd",
   "label": "보수안 대기 분배금(달러, 환율 변화) 기여",
-  "value": 0.0,
+  "value": 0.001,
   "unit": "%p",
-  "display": "+0.00%p",
+  "display": "+0.001%p",
   "as_of": "2025-02-28",
   "basis": "일별 기여를 누적 성장률로 연결",
   "verdict": "✅"
@@ -902,9 +902,9 @@
  {
   "id": "art.age40.conservative.attr.fees_taxes",
   "label": "보수안 비용·세금 기여",
-  "value": -0.0,
+  "value": -0.002,
   "unit": "%p",
-  "display": "-0.00%p",
+  "display": "-0.002%p",
   "as_of": "2025-02-28",
   "basis": "일별 기여를 누적 성장률로 연결",
   "verdict": "✅"
@@ -912,9 +912,9 @@
  {
   "id": "art.age40.moderate.attr.fees_taxes",
   "label": "중립안 비용·세금 기여",
-  "value": -0.0,
+  "value": -0.002,
   "unit": "%p",
-  "display": "-0.00%p",
+  "display": "-0.002%p",
   "as_of": "2025-02-28",
   "basis": "일별 기여를 누적 성장률로 연결",
   "verdict": "✅"
@@ -922,9 +922,9 @@
  {
   "id": "art.age40.aggressive.attr.fees_taxes",
   "label": "공격안 비용·세금 기여",
-  "value": -0.0,
+  "value": -0.002,
   "unit": "%p",
-  "display": "-0.00%p",
+  "display": "-0.002%p",
   "as_of": "2025-02-28",
   "basis": "일별 기여를 누적 성장률로 연결",
   "verdict": "✅"
@@ -1024,7 +1024,7 @@
   "label": "원화 기준선 최대낙폭",
   "value": 0.0,
   "unit": "%",
-  "display": "+0.00%",
+  "display": "0.00%",
   "as_of": "2025-02-28",
   "basis": "수익률 지수 고점 대비",
   "verdict": "✅"
@@ -2687,16 +2687,6 @@
   "display": "0.90%p",
   "as_of": "2025-02-28",
   "basis": "기본 − 비용 우대 없음",
-  "verdict": "✅"
- },
- {
-  "id": "art.age40.fx_vs_base",
-  "label": "원/달러 시리즈 기준(1,343원) 대비",
-  "value": 7.96,
-  "unit": "%",
-  "display": "+7.96%",
-  "as_of": "2025-02-28",
-  "basis": "월말 ÷ 1,343 − 1",
   "verdict": "✅"
  },
  {

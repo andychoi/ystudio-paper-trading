@@ -312,9 +312,9 @@
  {
   "id": "art.age20.conservative.attr_cross",
   "label": "보수안 교차항",
-  "value": -0.0,
+  "value": -0.005,
   "unit": "%p",
-  "display": "-0.00%p",
+  "display": "-0.005%p",
   "as_of": "2025-01-31",
   "basis": "가격 변화 × 환율 변화",
   "verdict": "✅"
@@ -352,9 +352,9 @@
  {
   "id": "art.age20.moderate.attr_cross",
   "label": "중립안 교차항",
-  "value": -0.0,
+  "value": -0.005,
   "unit": "%p",
-  "display": "-0.00%p",
+  "display": "-0.005%p",
   "as_of": "2025-01-31",
   "basis": "가격 변화 × 환율 변화",
   "verdict": "✅"
@@ -392,9 +392,9 @@
  {
   "id": "art.age20.aggressive.attr_cross",
   "label": "공격안 교차항",
-  "value": -0.0,
+  "value": -0.005,
   "unit": "%p",
-  "display": "-0.00%p",
+  "display": "-0.005%p",
   "as_of": "2025-01-31",
   "basis": "가격 변화 × 환율 변화",
   "verdict": "✅"
@@ -602,9 +602,9 @@
  {
   "id": "art.age20.mkt.tnx.change",
   "label": "미국 10년물 금리 월간 변화",
-  "value": -0.0,
+  "value": -0.004,
   "unit": "%p",
-  "display": "-0.00%p",
+  "display": "-0.004%p",
   "as_of": "2025-01-31",
   "basis": "Yahoo ^TNX 월말 − 전월말",
   "verdict": "✅"
@@ -772,9 +772,9 @@
  {
   "id": "art.age20.aggressive.attr.kr_retail_bond",
   "label": "공격안 개인투자용 국채 10년 기여",
-  "value": 0.0,
+  "value": 0.004,
   "unit": "%p",
-  "display": "+0.00%p",
+  "display": "+0.004%p",
   "as_of": "2025-01-31",
   "basis": "일별 기여를 누적 성장률로 연결",
   "verdict": "✅"
@@ -802,9 +802,9 @@
  {
   "id": "art.age20.aggressive.attr.kr_treasury_3y",
   "label": "공격안 TIGER 국채3년 (114820) 기여",
-  "value": 0.0,
+  "value": 0.003,
   "unit": "%p",
-  "display": "+0.00%p",
+  "display": "+0.003%p",
   "as_of": "2025-01-31",
   "basis": "일별 기여를 누적 성장률로 연결",
   "verdict": "✅"
@@ -862,9 +862,9 @@
  {
   "id": "art.age20.aggressive.attr.kr_cash",
   "label": "공격안 원화 CMA·MMF 기여",
-  "value": 0.0,
+  "value": 0.004,
   "unit": "%p",
-  "display": "+0.00%p",
+  "display": "+0.004%p",
   "as_of": "2025-01-31",
   "basis": "일별 기여를 누적 성장률로 연결",
   "verdict": "✅"
@@ -994,7 +994,7 @@
   "label": "원화 기준선 최대낙폭",
   "value": 0.0,
   "unit": "%",
-  "display": "+0.00%",
+  "display": "0.00%",
   "as_of": "2025-01-31",
   "basis": "수익률 지수 고점 대비",
   "verdict": "✅"
@@ -2277,16 +2277,6 @@
   "display": "0.99%p",
   "as_of": "2025-01-31",
   "basis": "기본 − 비용 우대 없음",
-  "verdict": "✅"
- },
- {
-  "id": "art.age20.fx_vs_base",
-  "label": "원/달러 시리즈 기준(1,343원) 대비",
-  "value": 7.35,
-  "unit": "%",
-  "display": "+7.35%",
-  "as_of": "2025-01-31",
-  "basis": "월말 ÷ 1,343 − 1",
   "verdict": "✅"
  },
  {

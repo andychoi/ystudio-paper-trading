@@ -507,7 +507,6 @@ def build(snap: dict, age: str, assumptions: dict | None = None, holdings=None,
     # 전망
     fxc = assumptions["fx"]
     fx_now = fx["close"]
-    base_gap = F.pct("fx_vs_base", "원/달러 시리즈 기준(1,343원) 대비", fx_now / fxc["base_krw_per_usd"] - 1, "월말 ÷ 1,343 − 1")
     inside = fxc["trigger_low"] <= fx_now <= fxc["trigger_high"]
     trig = (f"원/달러 트리거({fxc['trigger_low']:,}원 하회 또는 {fxc['trigger_high']:,}원 상회)는 "
             + ("발동하지 않았다." if inside else "발동했다. 분기 점검 전이라도 배분 전제를 다시 본다."))
@@ -515,13 +514,12 @@ def build(snap: dict, age: str, assumptions: dict | None = None, holdings=None,
     if not live:
         v["OUTLOOK"] = "\n".join([
             "- 백테스트 구간이라 당시의 전망은 싣지 않는다. 시리즈 전망과 트리거(원/달러 1,280원·1,410원)는 2026년 11월 기준이라 이 시점에 적용하지 않는다.",
-            f"- 참고로 월말 원/달러 {_j(v['FX_CLOSE'], '은/는')} 시리즈 기준 1,343원 대비 {_j(base_gap, '이다/다')}.",
         ])
         v["OUTLOOK_HEADLINE"] = "백테스트 구간, 당시 전망 없음"
     else:
         v["OUTLOOK"] = "\n".join(views + [
         "- **단기.** 이번 달 움직임은 슬라이드 1~8의 확정 수치가 전부다. 이 리포트는 시장 방향을 새로 전망하지 않고, 다음 달 수익률을 예상하지 않는다.",
-        f"- **장기.** 배분의 전제는 시리즈 문서(2026-11-26 기준)의 범위·규칙·재검토 조건이다. 월말 원/달러 {_j(v['FX_CLOSE'], '은/는')} 시리즈 기준 1,343원 대비 {_j(base_gap, '이다/다')}. {trig}",
+        f"- **장기.** 배분의 전제는 시리즈 문서(2026-11-26 기준)의 범위·규칙·재검토 조건이다. {trig}",
         "- 전망 수치(환율 범위, 한미 금리, 국고채 금리)와 엇갈리는 견해는 분기 점검월 리포트에서 갱신한다.",
         ])
         v["OUTLOOK_HEADLINE"] = "새 전망 없음, 원/달러 트리거 " + ("미발동" if inside else "발동")
