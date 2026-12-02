@@ -174,34 +174,35 @@
 
 ## 배치와 게시를 연결한다 (P6)
 
-**의존.** P5.
+**의존.** P5. 월 1회 배치로 줄였다(운영자 결정 2026-12-02, 월중 속보 에피소드 없음).
 
 **파일.**
 
-- [ ] `paper/cli.py`(`fetch`, `simulate`, `compare`, `report`, `run`), `tools/launchd.sh`, `paper/publish.py`.
-- [ ] `README.md`, `CHANGELOG.md`.
+- [x] `paper/batch.py`(`paper run`), `paper/publish.py`, `tools/launchd.sh`. CLI는 `paper/__main__.py` 하나다(`fetch`, `simulate`, `backtest`, `compare`, `report`, `run`).
+- [x] `README.md`, `CHANGELOG.md`.
 
 **만든다.**
 
-- [ ] `paper run`은 fetch, replay, 밴드 로그, 리포트(2일 이후이고 전월 리포트가 없거나 내용이 다를 때), publish 순서로 돈다. 로그는 `out/logs/YYYY-MM-DD.log`다.
-- [ ] publish는 `~/project/briefing/research/age-planning/monthly/`에 쓰고 커밋한다. `publish.push`가 true일 때만 푸시한다.
-- [ ] launchd는 매일 14:30 PT에 실행한다.
+- [x] `paper run`은 fetch, 재생, 전월 리포트, publish 순서로 돈다. 로그는 `out/logs/YYYY-MM-DD.log`다.
+- [x] publish는 `~/project/briefing/research/age-planning/monthly/`에 쓰고 그 파일만 커밋한다. `publish.push`가 true일 때만 푸시한다.
+- [x] launchd는 매월 2일과 3일 14:30(로컬)에 실행한다.
+- [x] 교차 확인을 실행 사이 전 구간으로 넓혔다(네이버 환율 페이지 넘김, 국내 종가 전 구간 대조).
 
 **보인다.**
 
-- [ ] `tools/launchd.sh status`에 잡이 보이고, 다음 날 로그 파일이 생긴다.
+- [x] `tools/launchd.sh status`에 잡이 보인다(2026-12-02 설치, `state = not running`, 다음 실행 2027-01-02).
 
 **검증, 단위.**
 
-- [ ] `tests/test_cli.py`. `run`을 연속 두 번 돌리면 두 번째는 변경 0, briefing 커밋 0.
+- [x] `tests/test_cli.py`. `run`을 연속 두 번 돌리면 두 번째는 변경 0, briefing 커밋 0. 다른 파일이 스테이징돼 있어도 리포트 파일만 커밋한다. 월말 미확정이면 리포트를 건너뛴다.
 
 **검증, live.**
 
-- [ ] `tools/launchd.sh print | plutil -lint -` 통과.
-- [ ] 설치 다음 날 로그에 fetch와 replay 성공 줄이 있다.
-- [ ] 첫 실행에서 2026-11월분 5개 리포트가 briefing에 로컬 커밋된다. 운영자가 확인한 뒤 push를 켠다.
+- [x] `tools/launchd.sh print | plutil -lint -` 통과.
+- [x] 수동 실행 로그에 fetch, replay, report, publish 성공 줄이 있다(`out/logs/2026-12-02.log`).
+- [x] 첫 실행에서 2026-11월분 5개 리포트와 facts.json 5개가 briefing에 로컬 커밋됐다(`4ea5f58`, 푸시 안 함). 두 번째 실행은 `publish no change`. 운영자가 확인한 뒤 push를 켠다.
+- [ ] 2027-01-02 launchd 첫 자동 실행 로그 확인.
 
 ## 마무리
 
-- [ ] 위 박스가 모두 증거와 함께 체크됐다.
-- [ ] 2026-11월분 리포트 5개와 40대 `/draft check` 결과를 운영자에게 보고한다.
+- [x] 위 박스가 증거와 함께 체크됐다. 남은 것은 40대 `/draft check`(P5)와 첫 자동 실행 확인이다.

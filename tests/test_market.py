@@ -109,21 +109,21 @@ def test_fetch_is_idempotent_and_keeps_only_final_bars(tmp_path):
     yf = FakeYF(closes, {"114820.KS": {dt.date(2026, 11, 27): 2921.0}})
     now = at(2026, 12, 2, 12)  # 미국 장중, 서울은 12-03 05:00
     cache = market.Cache(tmp_path)
-    first = market.fetch(now, cache=cache, gate=FakeGate(), yf=yf, naver=naver_for(closes), naver_fx=dict)
+    first = market.fetch(now, cache=cache, gate=FakeGate(), yf=yf, naver=naver_for(closes), naver_fx=lambda since: {})
     assert first["VOO"]["last"] == dt.date(2026, 12, 1)
     assert first["114820.KS"]["last"] == dt.date(2026, 12, 2)
     assert cache.read("dividends", "114820.KS") == {dt.date(2026, 11, 27): 2921.0}
     assert not [c for c in cache.checks if c.kind == "dividend_mismatch"]
 
     again = market.Cache(tmp_path)
-    second = market.fetch(now, cache=again, gate=FakeGate(), yf=yf, naver=naver_for(closes), naver_fx=dict)
+    second = market.fetch(now, cache=again, gate=FakeGate(), yf=yf, naver=naver_for(closes), naver_fx=lambda since: {})
     assert all(s["added"] == 0 for s in second.values())
 
 
 def test_missing_yahoo_dividend_is_flagged_by_the_naver_step(tmp_path):
     closes = fixture_closes()
     cache = market.Cache(tmp_path)
-    market.fetch(at(2026, 12, 2, 14), cache=cache, gate=FakeGate(), yf=FakeYF(closes, {}), naver=naver_for(closes), naver_fx=dict)
+    market.fetch(at(2026, 12, 2, 14), cache=cache, gate=FakeGate(), yf=FakeYF(closes, {}), naver=naver_for(closes), naver_fx=lambda since: {})
     kinds = {(c.symbol, c.kind) for c in cache.checks}
     assert ("114820.KS", "dividend_mismatch") in kinds
 
@@ -146,5 +146,39 @@ def test_ystudio_contract():
 def test_fx_gap_against_naver_reference_is_recorded(tmp_path):
     cache = market.Cache(tmp_path)
     cache.merge("prices", market.FX, {dt.date(2026, 12, 1): 1323.98, dt.date(2026, 11, 30): 1400.0})
-    market._cross_check_fx(cache, lambda: {dt.date(2026, 12, 1): 1329.0, dt.date(2026, 11, 30): 1327.0})
+    market._cross_check_fx(cache, lambda since: {dt.date(2026, 12, 1): 1329.0, dt.date(2026, 11, 30): 1327.0},
+                            dt.date(2026, 11, 1))
     assert [(c.date, c.kind) for c in cache.checks] == [(dt.date(2026, 11, 30), "fx_gap")]
+
+
+def test_kr_closes_are_cross_checked_on_every_day_since_the_last_dividend_step(tmp_path):
+    closes = fixture_closes()
+    bad = dict(closes["069500.KS"])
+    bad[dt.date(2026, 11, 26)] = 81000.0  # 마지막 날이 아닌 하루만 다르다
+
+    def naver(code, start, end):
+        return bad if code == "069500" else naver_for(closes)(code, start, end)
+
+    cache = market.Cache(tmp_path)
+    market.fetch(at(2026, 12, 2, 14), cache=cache, gate=FakeGate(), yf=FakeYF(closes, {}), naver=naver,
+                 naver_fx=lambda since: {})
+    got = [(c.date, c.symbol) for c in cache.checks if c.kind == "close_mismatch"]
+    assert got == [(dt.date(2026, 11, 26), "069500.KS")]  # 예전에는 마지막 날(12-02)만 대조해서 놓쳤다
+
+
+def test_naver_fx_pages_back_to_the_window_start(monkeypatch):
+    import io
+    import json as _json
+
+    pages = []
+
+    def fake_open(req, timeout):
+        page = int(req.full_url.split("page=")[1].split("&")[0])
+        pages.append(page)
+        day = dt.date(2026, 12, 1) - dt.timedelta(days=10 * (page - 1))
+        rows = [{"localTradedAt": (day - dt.timedelta(days=i)).isoformat(), "closePrice": "1,330.00"} for i in range(10)]
+        return io.BytesIO(_json.dumps({"result": rows}).encode())
+
+    monkeypatch.setattr("urllib.request.urlopen", fake_open)
+    got = market.download_naver_fx(dt.date(2026, 10, 25))
+    assert pages == [1, 2, 3, 4] and min(got) <= dt.date(2026, 10, 25)

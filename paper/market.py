@@ -8,6 +8,7 @@ import csv
 import datetime as dt
 import os
 import sys
+import warnings
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
@@ -145,6 +146,8 @@ def _column(frame: pd.DataFrame, field: str, symbol: str) -> dict[dt.date, float
 def download_yahoo(syms: list[str], start: dt.date, end: dt.date, gate=None, yf=None) -> pd.DataFrame:
     yf = yf or yahoo.yfinance()
     gate = gate or yahoo.Gate()
+    # yfinance는 import할 때 자기 DeprecationWarning을 'default'로 되돌린다. 그 뒤에 끈다.
+    warnings.filterwarnings("ignore", category=DeprecationWarning, module="^yfinance")
     return gate.call(lambda: yf.download(syms, start=start.isoformat(), end=(end + dt.timedelta(days=1)).isoformat(),
                                          auto_adjust=False, actions=True, progress=False, threads=False),
                      f"daily closes {','.join(syms)}")
@@ -157,19 +160,22 @@ def download_naver(code: str, start: dt.date, end: dt.date) -> dict[dt.date, flo
     return {ts.date(): float(v) for ts, v in frame["Close"].dropna().items()}
 
 
-def download_naver_fx(pages: int = 1) -> dict[dt.date, float]:
-    """네이버의 원/달러 매매기준율(서울 날짜별). 교차 확인에만 쓴다."""
+def download_naver_fx(since: dt.date, max_pages: int = 60) -> dict[dt.date, float]:
+    """네이버의 원/달러 매매기준율(서울 날짜별). since까지 거슬러 페이지를 넘긴다. 교차 확인에만 쓴다."""
     import json
     import urllib.parse
     import urllib.request
 
     out = {}
-    for page in range(1, pages + 1):
+    for page in range(1, max_pages + 1):
         q = urllib.parse.urlencode({"category": "exchange", "reutersCode": "FX_USDKRW", "page": page, "pageSize": 10})
         req = urllib.request.Request(f"{NAVER_FX}?{q}", headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=15) as resp:
-            for row in json.load(resp)["result"]:
-                out[dt.date.fromisoformat(row["localTradedAt"])] = float(row["closePrice"].replace(",", ""))
+            rows = json.load(resp)["result"]
+        for row in rows:
+            out[dt.date.fromisoformat(row["localTradedAt"])] = float(row["closePrice"].replace(",", ""))
+        if not rows or min(out) <= since:
+            break
     return out
 
 
@@ -211,14 +217,14 @@ def fetch(now: dt.datetime, cache: Cache | None = None, gate=None, yf=None, nave
             for day in sessions_between(start, today, calendar):
                 if is_final(day, calendar, now) and day not in cached:
                     cache.checks.append(Check(day, sym, "missing_bar", f"{calendar} session without a Yahoo close"))
-    _cross_check_fx(cache, naver_fx)
+    _cross_check_fx(cache, naver_fx, start)
     cache.write_checks()
     return summary
 
 
-def _cross_check_fx(cache, naver_fx):
+def _cross_check_fx(cache, naver_fx, since: dt.date):
     try:
-        reference = naver_fx()
+        reference = naver_fx(since)
     except Exception as e:  # 교차 확인 소스가 죽어도 fetch는 끝까지 간다
         cache.checks.append(Check(dt.date.today(), FX, "crosscheck_unavailable", f"naver fx: {e}"[:200]))
         return
@@ -233,12 +239,13 @@ def _cross_check_kr(sym, start, today, now, cache, naver):
     code = sym.split(".")[0]
     adjusted = {d: v for d, v in naver(code, start, today).items() if is_final(d, "XKRX", now)}
     raw = cache.read("prices", sym)
-    if adjusted and raw:
-        last = max(set(adjusted) & set(raw), default=None)
-        if last and adjusted[last] != raw[last]:
-            cache.checks.append(Check(last, sym, "close_mismatch", f"yahoo {raw[last]} naver {adjusted[last]}"))
-    yahoo_divs = cache.read("dividends", sym)
     implied = implied_dividends(raw, adjusted)
+    # 수정주가는 마지막 분배 기준일부터만 원시 종가와 같다. 그 구간의 모든 날을 대조한다.
+    since = max(implied, default=start)
+    for day in sorted(d for d in set(adjusted) & set(raw) if d >= since):
+        if adjusted[day] != raw[day]:
+            cache.checks.append(Check(day, sym, "close_mismatch", f"yahoo {raw[day]} naver {adjusted[day]}"))
+    yahoo_divs = cache.read("dividends", sym)
     for day, amount in implied.items():
         got = yahoo_divs.get(day)
         if got is None or abs(got - amount) > DIVIDEND_TOLERANCE * amount:

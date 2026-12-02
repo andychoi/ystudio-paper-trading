@@ -11,7 +11,7 @@ config/       holdings.yaml, allocations.yaml, assumptions.yaml
 data/         prices/*.csv, dividends/*.csv, dividend_overrides.yaml
 inputs/       quarterly/YYYY-MM.yaml (분기 점검 수동 입력)
 templates/    age-monthly-report-template.md
-paper/        model, market, engine, returns, rebalance, costs, compare, report, guards, publish, cli
+paper/        model, market, engine, returns, rebalance, compare, snapshot, report, guards, publish, batch
 tools/        extract_allocations.py, launchd.sh
 out/          snapshots/, logs/ (재생성 가능한 출력)
 reports/      age-portfolio-monthly-{20s..60s}-YYYY-MM.md, .facts.json
@@ -159,9 +159,11 @@ ystudio `formats/briefing-analysis.md`는 briefing 문서를 소스로 쓰고, `
 
 ### 배치 시각
 
-- 일 배치는 매일 14:30 PT에 돈다. 미국 장 마감 13:00 PT 뒤이고, 같은 날짜 KRX는 이미 마감이다. 순서는 데이터 갱신, 재계산, 밴드 발동 로그다.
-- 월 배치는 같은 잡 안에 있다. 매월 2일 이후 첫 실행에서 전월 리포트가 없거나 내용이 다르면 만든다.
-- ystudio `tools/launchd.sh`와 같은 방식의 launchd 에이전트(`com.ystudio.paper-trading`)로 설치한다.
+- 배치는 월 1회다(운영자 결정 2026-12-02, 월중 속보 에피소드는 만들지 않는다). 매일 돌리지 않아도 결과는 같다. 엔진은 실행마다 시작일부터 일별 종가로 다시 계산하고, 그날 판정에는 그날까지의 종가만 쓴다. 종가와 분배금 이력은 한 달 치를 한 번에 받아도 된다.
+- 매월 2일과 3일 14:30(로컬, PT)에 `paper run`이 돈다. 2일 14:30 PT면 전월 말 미국·한국 종가와 환율 바(D+1 22:00 UTC 확정)가 모두 확정돼 있다. 3일은 재시도이고, 2일에 이미 게시했으면 변경 없이 끝난다.
+- 순서는 fetch, 재생, 전월 리포트, briefing 게시다. 전월 말이 아직 확정되지 않았으면 리포트 없이 끝난다. 분기 점검월에 입력 파일이 없으면 실패 코드로 끝나고 로그에 남는다.
+- 교차 확인은 실행 사이 전 구간을 본다. 네이버 환율은 fetch 시작일까지 페이지를 넘기고, 국내 종가는 마지막 분배 기준일 이후의 모든 날을 대조한다. 예전에는 각각 최근 10일, 마지막 하루만 봤다.
+- ystudio `tools/launchd.sh`와 같은 방식의 launchd 에이전트(`com.ystudio-paper-trading.monthly`)로 설치한다.
 
 ### 원 스펙의 로컬 경로를 바꾼다
 
@@ -197,7 +199,7 @@ ystudio `formats/briefing-analysis.md`는 briefing 문서를 소스로 쓰고, `
 ## 위험
 
 - **ystudio 내부 API 변경(P2).** 계약 테스트가 먼저 깨진다. 깨지면 어댑터만 고친다.
-- **Yahoo 차단(P2, P6).** 공유 `Gate`가 6시간 서킷을 연다. 그날은 재계산 없이 전날 결과를 유지하고 로그에 남긴다. 국내 종가는 네이버에서 받으므로 영향이 없다.
+- **Yahoo 차단(P2, P6).** 공유 `Gate`가 6시간 서킷을 연다. fetch 실패는 로그에 남기고 캐시로 재생한다. 전월 말이 미확정이면 리포트를 건너뛰고 3일 재시도에서 다시 본다. 국내 종가는 네이버에서 받으므로 영향이 없다.
 - **국내 ETF 분배 누락(P2, P5).** Yahoo 이력과 네이버 역산이 다르거나 둘 다 없으면 오버라이드를 보고, 그것도 없으면 리포트에 "미확인"으로 표시한다.
 - **114820은 114260보다 작다(순자산 약 1/4).** 국고채 3년물이라 유동성 영향은 작다고 본다(추정). 시리즈 문서와 종목이 다르다는 사실은 리포트 부록에 적는다.
 - **XKRX 캘린더 기한(P2).** `exchange_calendars` XKRX는 2027-12-02까지만 정의돼 있다. 2027년 11월 안에 라이브러리를 올린다.
