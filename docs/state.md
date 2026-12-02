@@ -34,7 +34,6 @@
 | `buy` | `holding`, `units`, `price_local`, `fx`(원화 행은 1), `krw`. 발생 처리 행은 `units` = `krw` |
 | `dividend` | `holding`, `per_unit_local`, `gross_local`, `tax_local`, `net_krw`(기준일 환율) |
 | `accrual` | `holding`, `krw`. 한 달 발생 이자를 그달 마지막 거래일에 한 줄로 |
-
 | `sell` | `holding`, `units`, `price_local`, `fx`, `krw`(비용 차감 전), `fee_krw`, `gain_krw`(평균단가 기준), `reason` |
 | `tax` | `krw`, `basis`. `foreign_etf_gain:<연도>`는 새해 첫 거래일, `kr_bond_etf_gain:<holding>`은 매도일 |
 | `band_breach` | `holding`, `target_pct`, `actual_pct`, `rule`(`core`/`satellite`/`flat`). 판정일 종가 기준 |
@@ -45,7 +44,7 @@
 ## snapshots/YYYY-MM.json
 
 ```
-month, start, scenario, policy, complete   complete는 cutoff가 그달 말일 이후일 때 true
+month, start, scenario, policy, cost_scenario, complete   complete는 cutoff가 그달 말일 이후일 때 true
 benchmarks.{bench-sp500-krw, bench-kr-baseline}.{month, ytd, cumulative}
 portfolios.<age>-<profile>:
   as_of, fx_krw_per_usd, value_krw, value_usd, contributed_krw, gain_krw
@@ -58,6 +57,10 @@ portfolios.<age>-<profile>:
   classes.{equity, bond, cash, usd_exposure}.{target_pct, actual_pct}
   month_events.{contributions_krw, dividends_net_krw, accrual_krw, fees_krw, taxes_krw}
   month_events.{buys[], sells[], band_breaches[], rebalances[]}
+  fees_cumulative_krw                   시작부터 낸 수수료·환전 비용 합
+  financial_income_ytd_krw              올해 이자·배당 세전 합(개인투자용 국채 제외). 종합과세 기준 점검용
+  sensitivity.<case>.{value_krw, gain_krw, contributed_krw, twr_cumulative, fees_krw}
+                                        case는 contribution_low/high, costs_low/high. 나머지 조건은 기본값
   foreign_gain_ytd_krw                  올해 해외 ETF 실현 손익. 세금은 새해 첫 거래일에 낸다
 ```
 

@@ -16,6 +16,8 @@ from paper.rebalance import Bands, Policy, decide, rebalance_targets
 
 FX = "KRW=X"
 FEES_TAXES = "fees_taxes"
+NO_COSTS = {"kr_commission_rate": 0.0, "us_commission_rate": 0.0, "fx_spread_rate": 0.0,
+            "kr_etf_transaction_tax_rate": 0.0}
 CASH_KRW, CASH_USD = "cash_krw", "cash_usd"  # 분배금이 다음 불입일까지 머무는 자리
 
 
@@ -130,14 +132,16 @@ class MarketData:
     dividends: dict[str, dict[dt.date, float]]
     rates: dict[str, list[tuple[dt.date, float]]]  # key → [(effective_from, 연 %)]
     tax: dict
-    costs: dict = field(default_factory=lambda: {"commission_rate": 0.0, "fx_spread_rate": 0.0})
+    costs: dict = field(default_factory=lambda: dict(NO_COSTS))
 
     @classmethod
-    def build(cls, prices, dividends, assumptions) -> "MarketData":
+    def build(cls, prices, dividends, assumptions, cost_scenario: str | None = None) -> "MarketData":
         rates = {k: sorted((r["effective_from"], float(r["annual_pct"])) for r in rows)
                  for k, rows in assumptions["rates"].items()}
-        return cls({s: Series(c) for s, c in prices.items() if c}, dividends, rates, assumptions["tax"],
-                   assumptions["costs"])
+        cfg = assumptions["costs"]
+        costs = {**cfg["scenarios"][cost_scenario or cfg["scenario"]],
+                 "kr_etf_transaction_tax_rate": cfg["kr_etf_transaction_tax_rate"]}
+        return cls({s: Series(c) for s, c in prices.items() if c}, dividends, rates, assumptions["tax"], costs)
 
     def cutoff(self, symbols) -> dt.date:
         """모든 시리즈가 확정된 마지막 날. 이 날 이후는 계산하지 않는다."""
@@ -335,10 +339,12 @@ def replay(run_id: str, targets: dict[str, float], holdings: dict[str, Holding],
     return Run(run_id, dict(targets), events, out)
 
 
-def _fee_rate(h: Holding, costs: dict) -> float:
+def _fee_rate(h: Holding, costs: dict, selling: bool = False) -> float:
     if h.market is Market.ACCRUAL:
         return 0.0
-    return costs["commission_rate"] + (costs["fx_spread_rate"] if h.currency is Currency.USD else 0.0)
+    if h.currency is Currency.USD:
+        return costs["us_commission_rate"] + costs["fx_spread_rate"]
+    return costs["kr_commission_rate"] + (costs["kr_etf_transaction_tax_rate"] if selling else 0.0)
 
 
 def _buy(book: Book, h: Holding, data: MarketData, day: dt.date, fx: float, krw: float, reason: str) -> Buy:
@@ -358,7 +364,7 @@ def _buy(book: Book, h: Holding, data: MarketData, day: dt.date, fx: float, krw:
 def _sell(book: Book, h: Holding, data: MarketData, day: dt.date, fx: float, krw: float, reason: str,
           events: list) -> float:
     """krw어치를 판다. 비용·세금을 뺀 현금을 cash_krw에 넣고, 비용과 즉시 내는 세금의 합을 돌려준다."""
-    fee = krw * _fee_rate(h, data.costs)
+    fee = krw * _fee_rate(h, data.costs, selling=True)
     if h.market is Market.ACCRUAL:
         share = krw / book.balances[h.id]
         book.balances[h.id] -= krw

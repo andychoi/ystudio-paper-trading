@@ -71,7 +71,8 @@ def test_band_breach_executes_on_the_next_paired_day_at_target_weights():
 
 def test_rebalance_costs_reduce_return_and_keep_attribution_exact():
     md = data(prices={"069500.KS": series([80000.0, 160000.0, 160000.0, 160000.0, 160000.0])})
-    md = engine.MarketData(md.prices, md.dividends, md.rates, md.tax, {"commission_rate": 0.001, "fx_spread_rate": 0.002})
+    md = engine.MarketData(md.prices, md.dividends, md.rates, md.tax, {"kr_commission_rate": 0.001, "us_commission_rate": 0.001, "fx_spread_rate": 0.002,
+                                                                  "kr_etf_transaction_tax_rate": 0.0})
     r = run({"us_large": 50.0, "kr_equity": 50.0}, md, policy=engine.Policy.DAILY_5_25)
     p = period(r.days, None, DAYS[-1])
     assert sum(p.contrib.values()) == pytest.approx(p.twr, abs=1e-12)
@@ -103,3 +104,36 @@ def test_cash_flow_only_never_sells():
     md = data(prices={"069500.KS": series([80000.0, 160000.0, 160000.0, 160000.0, 160000.0])})
     r = run({"us_large": 50.0, "kr_equity": 50.0}, md, monthly=100_000)
     assert not [e for e in r.events if isinstance(e, (engine.Sell, engine.Rebalance))]
+
+
+def test_fee_rates_differ_by_market_and_transaction_tax_applies_only_on_sells():
+    from paper.model import load_holdings
+
+    h = load_holdings()
+    costs = {"kr_commission_rate": 0.00015, "us_commission_rate": 0.0007, "fx_spread_rate": 0.001,
+             "kr_etf_transaction_tax_rate": 0.002}
+    assert engine._fee_rate(h["us_large"], costs) == pytest.approx(0.0017)
+    assert engine._fee_rate(h["kr_equity"], costs) == pytest.approx(0.00015)
+    assert engine._fee_rate(h["kr_equity"], costs, selling=True) == pytest.approx(0.00215)
+    assert engine._fee_rate(h["kr_retail_bond"], costs, selling=True) == 0.0
+
+
+def test_cost_scenarios_come_from_assumptions():
+    from paper.snapshot import load_assumptions
+
+    a = load_assumptions()
+    md = engine.MarketData.build({}, {}, a, "high")
+    assert md.costs["us_commission_rate"] == 0.0025 and md.costs["fx_spread_rate"] == 0.01
+    assert engine.MarketData.build({}, {}, a).costs["fx_spread_rate"] == 0.001
+
+
+def test_financial_income_counts_gross_dividends_and_cma_interest_but_not_the_retail_bond():
+    from paper.model import load_holdings
+    from paper.snapshot import financial_income_ytd
+
+    d = dt.date(2027, 3, 31)
+    events = [engine.Dividend(d, "us_large", 1.0, 100.0, 15.0, 85.0 * 1300),
+              engine.Accrual(d, "kr_cash", 846.0), engine.Accrual(d, "kr_retail_bond", 5000.0)]
+    r = engine.Run("x", {}, events, [])
+    got = financial_income_ytd(r, load_holdings(), 2027, d, {"kr_interest_rate": 0.154})
+    assert got == pytest.approx(100.0 * 1300 + 1000.0)

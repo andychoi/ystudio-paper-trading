@@ -43,10 +43,19 @@ tax:
   kr_bond_etf_gain_rate: 0.154
   kr_interest_rate: 0.154
 
-# 기본값 0: 값을 지어내지 않기 위해서다. 리포트에 "비용 미반영" 라벨이 붙는다. docs/design.md 미정 항목.
+# 매수·매도 각각에 붙는 비용(비율). 2026년 비대면 계좌 평균치(운영자 제공, 2026-12-02)를 시나리오로 둔다.
+# 환전 0.1%는 기준 스프레드 약 1%(2026-12-02 네이버 송금 보낼 때 1,339.9원 대 매매기준율 1,326.9원)에 90% 우대를 가정했다.
+# 국내 상장 ETF 매도는 증권거래세가 면제다. 개별 주식을 넣을 때를 위해 항목만 둔다.
 costs:
-  commission_rate: 0.0
-  fx_spread_rate: 0.0
+  scenario: base
+  kr_etf_transaction_tax_rate: 0.0
+  scenarios:
+    low: {label: "이벤트 적용", kr_commission_rate: 0.000036, us_commission_rate: 0.0, fx_spread_rate: 0.0}
+    base: {label: "우대 적용", kr_commission_rate: 0.00015, us_commission_rate: 0.0007, fx_spread_rate: 0.001}
+    high: {label: "우대 없음", kr_commission_rate: 0.00015, us_commission_rate: 0.0025, fx_spread_rate: 0.01}
+
+# 연간 이자·배당(분리과세 제외)이 이 금액에 가까워지면 종합과세 검토 경고를 낸다.
+financial_income_threshold_krw: 20000000
 
 fractional_shares: true
 dividends: reinvest
