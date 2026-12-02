@@ -689,8 +689,9 @@ def _stem(age: str, month: str) -> str:
 
 
 def outputs(path: Path) -> list[Path]:
-    """월간 리포트 하나가 게시하는 파일: 본문, 사실 목록, 차트."""
-    return [path, path.with_suffix(".facts.json"), *(path.with_name(f"{path.stem}-{k}.svg") for k in charts.KINDS)]
+    """월간 리포트 하나가 게시하는 파일: 본문, 사실 목록, 차트 SVG와 PNG."""
+    return [path, path.with_suffix(".facts.json"),
+            *(path.with_name(f"{path.stem}-{k}{ext}") for k in charts.KINDS for ext in (".svg", ".png"))]
 
 
 def write(month: str, source: str = "live", out_dir: Path = REPORTS, snap_path: Path | None = None) -> list[Path]:
@@ -716,7 +717,9 @@ def write(month: str, source: str = "live", out_dir: Path = REPORTS, snap_path: 
         path.with_suffix(".facts.json").write_text(
             json.dumps([asdict(f) for f in facts], ensure_ascii=False, indent=1), encoding="utf-8")
         for kind, svg in svgs[age].items():
-            (out_dir / f"{_stem(age, month)}-{kind}.svg").write_text(svg, encoding="utf-8")
+            svg_path = out_dir / f"{_stem(age, month)}-{kind}.svg"
+            svg_path.write_text(svg, encoding="utf-8")
+            charts.png(svg_path, svg_path.with_suffix(".png"))
         paths.append(path)
     return paths
 

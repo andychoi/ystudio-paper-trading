@@ -2,6 +2,7 @@ import copy
 import datetime as dt
 import json
 import re
+import struct
 import xml.etree.ElementTree as ET
 
 import pytest
@@ -51,7 +52,7 @@ def test_load_spans_start_month_through_report_month_and_needs_every_month(snap_
         charts.load(snap_dir, "2026-08", "2026-11")
 
 
-def test_report_writes_both_charts_beside_each_report_and_links_them(tmp_path, snap_dir):
+def test_report_writes_both_charts_beside_each_report_and_links_them(tmp_path, snap_dir, chromium):
     paths = report.write("2026-11", out_dir=tmp_path / "reports", snap_path=snap_dir / "2026-11.json")
     for age, path in zip(AGES, paths):
         text = path.read_text(encoding="utf-8")
@@ -68,10 +69,25 @@ def test_report_writes_both_charts_beside_each_report_and_links_them(tmp_path, s
             assert "가상투자" in svg and "자료:" in svg
             assert guards.problems(svg, age) == []
         assert {p.name for p in report.outputs(path)} == {
-            path.name, path.with_suffix(".facts.json").name, *(target for _, target in links)}
+            path.name, path.with_suffix(".facts.json").name,
+            *(n for _, t in links for n in (t, t.removesuffix(".svg") + ".png"))}
 
 
-def test_regenerating_gives_identical_bytes(tmp_path, snap_dir):
+def test_each_chart_also_comes_as_a_png_the_size_of_its_svg(tmp_path, snap_dir, chromium):
+    out = tmp_path / "reports"
+    paths = report.write("2026-11", out_dir=out, snap_path=snap_dir / "2026-11.json")
+    for path in paths:
+        for k in charts.KINDS:
+            svg = ET.parse(path.with_name(f"{path.stem}-{k}.svg")).getroot()
+            data = path.with_name(f"{path.stem}-{k}.png").read_bytes()
+            assert data.startswith(b"\x89PNG\r\n\x1a\n")
+            width, height = struct.unpack(">II", data[16:24])  # IHDR
+            assert (width, height) == (int(svg.get("width")), int(svg.get("height")))
+    published = {f for p in paths for f in report.outputs(p)}
+    assert set((out / "2026").iterdir()) == published, "임시 .render.html이나 다른 파일이 남지 않는다"
+
+
+def test_regenerating_gives_identical_bytes(tmp_path, snap_dir, chromium):
     a = report.write("2026-11", out_dir=tmp_path / "a", snap_path=snap_dir / "2026-11.json")
     b = report.write("2026-11", out_dir=tmp_path / "b", snap_path=snap_dir / "2026-11.json")
     for pa, pb in zip(a, b):

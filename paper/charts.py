@@ -4,14 +4,21 @@
 - composition: 3안을 나란히 둔 자산군별 평가액 누적 영역(같은 y축). 맨 위가 평가액이다.
 
 SVG는 손으로 쓴다. 같은 스냅샷이면 바이트까지 같은 파일이 나온다.
+PNG는 ystudio의 render_png(Chromium + Pretendard)로 굽는다. /draft의 연구 이미지는 PNG·JPEG만 받기 때문이다.
 """
 from __future__ import annotations
 
 import json
 import math
+import shutil
+import tempfile
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from pathlib import Path
 from xml.sax.saxutils import escape
+
+from paper import market  # noqa: F401  ystudio engine 경로를 sys.path에 넣는다
+from assets.illustrate import render_png  # noqa: E402
 
 from paper.model import AGES, Profile
 
@@ -25,7 +32,8 @@ KINDS = ("value", "composition")
 
 W, H = 960, 540
 INK, INK2, GRID, AXIS, SURFACE = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#ffffff"
-FONT = "'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', 'Nanum Gothic', system-ui, sans-serif"
+# render_png는 Pretendard 600~900만 싣는다. 기본 굵기를 600으로 두어 PNG와 SVG가 같은 굵기로 보이게 한다.
+FONT = "Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', 'Nanum Gothic', system-ui, sans-serif"
 SOURCE = "자료: Yahoo 확정 종가와 원/달러 종가로 계산한 월말 평가액"
 
 
@@ -227,11 +235,11 @@ def _legend(items: list[tuple[str, str]], x: float, y: float) -> list[str]:
 
 def _doc(title: str, subtitle: str, desc: str, caption: str, body: list[str]) -> str:
     head = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
-            f'aria-labelledby="t d" font-family="{FONT}">',
+            f'aria-labelledby="t d" font-family="{FONT}" font-weight="600">',
             f'<title id="t">{escape(title)}</title>',
             f'<desc id="d">{escape(desc)}</desc>',
             f'<rect width="{W}" height="{H}" fill="{SURFACE}"/>',
-            _text(32, 38, title, 22, INK, weight="700"),
+            _text(32, 38, title, 22, INK, weight="800"),
             _text(32, 62, subtitle, 14)]
     return "\n".join(head + body + [_text(32, H - 16, caption, 12), "</svg>"]) + "\n"
 
@@ -305,7 +313,7 @@ def composition_svg(s: AgeSeries, age_label: str) -> str:
         x0 = left + k * (width + gap)
         fr = _Frame(x0, 128, x0 + width, H - 64, len(s.months), 0, y_hi)
         body += fr.grid(step, labels=k == 0) + fr.x_axis(s.months) + fr.switch(s)
-        body.append(_text(x0, 116, PROFILE_LABEL[p], 14, INK, weight="700"))
+        body.append(_text(x0, 116, PROFILE_LABEL[p], 14, INK, weight="800"))
         xs = [fr.x(i) for i in range(len(s.months))]
         if len(xs) == 1:
             xs = [xs[0] - 12, xs[0] + 12]
@@ -332,6 +340,15 @@ def composition_svg(s: AgeSeries, age_label: str) -> str:
 
 def render(s: AgeSeries, age_label: str) -> dict[str, str]:
     return {"value": value_svg(s, age_label), "composition": composition_svg(s, age_label)}
+
+
+def png(svg_path: Path, png_path: Path) -> None:
+    """SVG 크기 그대로 PNG를 굽는다. render_png가 PNG 옆에 남기는 임시 HTML이 리포트 폴더에 생기지 않게 임시 폴더에서 굽는다."""
+    root = ET.parse(svg_path).getroot()
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp) / png_path.name
+        render_png(svg_path, out, (int(root.get("width")), int(root.get("height"))))
+        shutil.move(out, png_path)
 
 
 def alt(kind: str, age_label: str, first: str, last: str) -> str:
