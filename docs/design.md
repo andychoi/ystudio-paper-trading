@@ -11,10 +11,10 @@ config/       holdings.yaml, allocations.yaml, assumptions.yaml
 data/         prices/*.csv, dividends/*.csv, dividend_overrides.yaml
 inputs/       quarterly/YYYY-MM.yaml (분기 점검 수동 입력)
 templates/    age-monthly-report-template.md
-paper/        model, market, engine, returns, rebalance, compare, snapshot, report, guards, publish, batch
+paper/        model, market, engine, returns, rebalance, compare, snapshot, report, charts, guards, publish, batch
 tools/        extract_allocations.py, launchd.sh
 out/          snapshots/, logs/ (재생성 가능한 출력)
-reports/      age-portfolio-monthly-{20s..60s}-YYYY-MM.md, .facts.json
+reports/      age-portfolio-monthly-{20s..60s}-YYYY-MM.md, .facts.json, -value.svg, -composition.svg
 ```
 
 원 스펙의 `age-portfolio-monthly/` 하위 폴더는 두지 않는다. 이 저장소가 그 용도 전용이다.
@@ -152,6 +152,18 @@ briefing의 샘플 템플릿(`research/age-planning/age-monthly-report-template.
 - **리스크(슬라이드 6).** 시작일부터 그달 말까지 잰다. 최대낙폭은 평가액이 아니라 수익률 지수로 잰다. 평가액은 불입으로 낙폭이 가려진다. 베타와 추적오차는 주간 수익률로 잰다. 한국과 미국의 장 시간 차이 때문에 일별로 재면 베타가 낮게 나온다(추정, 크기는 아직 재지 않음). 주간 표본 12주 미만이면 샤프·베타·추적오차를 싣지 않는다.
 - **연초 대비.** 시작 연도에는 누적과 같으므로 "누적=연초 대비" 열 하나로 싣는다. 기준선 표에도 연초 대비 열을 둔다.
 - XIRR은 시작 후 1년이 지나야 싣는다.
+
+### 월간 리포트에 차트 두 장을 붙인다
+
+`paper/charts.py`가 연령마다 SVG 두 장을 리포트 옆에 쓴다. 리포트는 파일 이름만으로 링크한다. publish가 파일을 한 폴더에 평평하게 복사하기 때문이다.
+
+- **기간.** 스냅샷의 시작 월(`start`)부터 리포트 월까지 월말 점이다. 리포트 스냅샷과 같은 폴더의 `YYYY-MM.json`을 읽고, 한 달이라도 없으면 생성이 실패한다.
+- **평가액(`-value.svg`, 슬라이드 2).** 3안 평가액 선과 누적 불입 점선이다. 불입이 수익으로 읽히지 않게 같이 그린다. 3안의 누적 불입이 매달 같으면 한 줄, 다르면 안마다 한 줄이다.
+- **구성(`-composition.svg`, 슬라이드 7).** 3안을 나란히 둔 같은 세로축의 누적 영역(주식, 채권, 현금)이다. 맨 위 경계가 평가액이다. 대기 분배금(`cash_krw`)은 현금에 합친다. 그래야 합이 평가액과 맞는다. 그래서 차트의 현금은 자산군 표의 현금보다 대기 분배금만큼 크고, 범례에 "대기 분배금 포함"이라고 쓴다. 달러 노출은 자산군 분할이 아니라 그리지 않는다.
+- **백테스트와 라이브.** 구간 안에 전환(스냅샷 `live`가 false에서 true로)이 있을 때만 전환 직전 월말 점에 세로 점선을 긋는다. 캡션은 가상투자임과 백테스트 구간을 밝힌다.
+- 차트의 숫자(축, 끝 라벨)는 Facts를 거치지 않는다. 같은 값이 성적표와 자산군 표에 Facts로 있다. SVG 글자에도 리포트 가드를 돌린다.
+- 외부 의존성 없이 SVG를 직접 쓴다. 같은 스냅샷이면 바이트까지 같다. 백테스트 리포트에는 차트를 붙이지 않는다.
+- ystudio `research_image.py add`는 PNG와 JPEG만 받는다. 에피소드 슬라이드에 쓰려면 PNG로 바꿔 넣어야 한다(예 `sips -s format png <svg> --out <png>`).
 
 ### 리포트에 `/draft`가 읽는 검증 대조표를 넣는다
 
