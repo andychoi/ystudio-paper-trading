@@ -14,7 +14,7 @@ from pathlib import Path
 
 import yaml
 
-from paper import guards, market
+from paper import charts, guards, market
 from paper.engine import month_end, water_fill
 from paper.model import AGES, Market, Profile, load_holdings
 from paper.rebalance import Bands
@@ -581,6 +581,9 @@ def build(snap: dict, age: str, assumptions: dict | None = None, holdings=None,
         f"- **{v['FX_HEADLINE']}.**",
         f"- **판단: {v['ADJUSTMENT_HEADLINE']}.** {v['DRIFT_HEADLINE']}.",
     ])
+    for kind in charts.KINDS:
+        v[f"{kind.upper()}_CHART"] = (f"![{charts.alt(kind, AGE_LABEL[age], snap['start'][:7], snap['month'])}]"
+                                      f"({_stem(age, snap['month'])}-{kind}.svg)")
     v["FACTS_TABLE"] = F.table()
     template = (TEMPLATES / "age-monthly-report-template.md").read_text(encoding="utf-8")
     text = render(template, v)
@@ -681,19 +684,39 @@ def snapshot_path(month: str, source: str = "live") -> Path:
     return ROOT / "out" / source / "snapshots" / f"{month}.json"
 
 
+def _stem(age: str, month: str) -> str:
+    return f"age-portfolio-monthly-{age}-{month}"
+
+
+def outputs(path: Path) -> list[Path]:
+    """월간 리포트 하나가 게시하는 파일: 본문, 사실 목록, 차트."""
+    return [path, path.with_suffix(".facts.json"), *(path.with_name(f"{path.stem}-{k}.svg") for k in charts.KINDS)]
+
+
 def write(month: str, source: str = "live", out_dir: Path = REPORTS, snap_path: Path | None = None) -> list[Path]:
-    snap = json.loads((snap_path or snapshot_path(month, source)).read_text(encoding="utf-8"))
+    snap_path = snap_path or snapshot_path(month, source)
+    snap = json.loads(snap_path.read_text(encoding="utf-8"))
     assumptions, holdings = load_assumptions(), load_holdings()
     built = {age: build(snap, age, assumptions, holdings) for age in AGES}
+    try:
+        ages = charts.series(charts.load(snap_path.parent, snap["start"][:7], month))
+    except charts.ChartError as e:
+        raise ReportError(str(e)) from e
+    svgs = {age: charts.render(ages[age], AGE_LABEL[age]) for age in AGES}
+    for age, docs in svgs.items():
+        for svg in docs.values():
+            guards.check(svg, age)
     out_dir.mkdir(parents=True, exist_ok=True)
     out_dir = out_dir / month[:4]
     out_dir.mkdir(parents=True, exist_ok=True)
     paths = []
     for age, (text, facts) in built.items():
-        path = out_dir / f"age-portfolio-monthly-{age}-{month}.md"
+        path = out_dir / f"{_stem(age, month)}.md"
         path.write_text(text, encoding="utf-8")
         path.with_suffix(".facts.json").write_text(
             json.dumps([asdict(f) for f in facts], ensure_ascii=False, indent=1), encoding="utf-8")
+        for kind, svg in svgs[age].items():
+            (out_dir / f"{_stem(age, month)}-{kind}.svg").write_text(svg, encoding="utf-8")
         paths.append(path)
     return paths
 

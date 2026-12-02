@@ -33,7 +33,9 @@ def test_second_run_changes_nothing(tmp_path, briefing):
     now = dt.datetime(2026, 12, 2, 22, 30, tzinfo=dt.timezone.utc)
     first = go(tmp_path, briefing, now)
     assert first["status"] == "ok" and first["month"] == "2026-11"
-    assert len(first["publish"]["changed"]) == 10  # 리포트 5개 + facts.json 5개
+    changed = [p.rsplit("/", 1)[1] for p in first["publish"]["changed"]]
+    assert len(changed) == 20  # 연령마다 리포트, facts.json, 차트 SVG 2개
+    assert {f"age-portfolio-monthly-40s-2026-11-{k}.svg" for k in ("value", "composition")} <= set(changed)
     head = git(briefing, "rev-parse", "HEAD")
     second = go(tmp_path, briefing, now)
     assert second["publish"]["changed"] == [] and second["publish"]["commit"] is None

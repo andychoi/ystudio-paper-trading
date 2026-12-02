@@ -96,8 +96,6 @@ def series(snaps: list[dict]) -> dict[str, AgeSeries]:
     return out
 
 
-# --- 그리기 -----------------------------------------------------------------------------------------------
-
 def _f(x: float) -> str:
     return f"{x:.1f}"
 
@@ -153,8 +151,8 @@ def _x_ticks(months: tuple[str, ...], xs: list[float], min_gap: float) -> list[i
 
 
 def _range_label(months: tuple[str, ...]) -> str:
-    a, b = (mo.split("-") for mo in (months[0], months[-1]))
-    return f"{a[0]}년 {int(a[1])}월 ~ {b[0]}년 {int(b[1])}월"
+    a, b = (f"{y}년 {int(m)}월" for y, m in (mo.split("-") for mo in (months[0], months[-1])))
+    return a if a == b else f"{a} ~ {b}"
 
 
 def _status(s: AgeSeries) -> str:

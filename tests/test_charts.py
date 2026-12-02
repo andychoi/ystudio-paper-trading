@@ -1,10 +1,12 @@
 import copy
 import datetime as dt
 import json
+import re
+import xml.etree.ElementTree as ET
 
 import pytest
 
-from paper import charts, snapshot
+from paper import charts, guards, report, snapshot
 from paper.model import AGES, Profile
 
 MONTHS = ("2026-08", "2026-09", "2026-10", "2026-11")
@@ -49,6 +51,32 @@ def test_load_spans_start_month_through_report_month_and_needs_every_month(snap_
         charts.load(snap_dir, "2026-08", "2026-11")
 
 
+def test_report_writes_both_charts_beside_each_report_and_links_them(tmp_path, snap_dir):
+    paths = report.write("2026-11", out_dir=tmp_path / "reports", snap_path=snap_dir / "2026-11.json")
+    for age, path in zip(AGES, paths):
+        text = path.read_text(encoding="utf-8")
+        links = re.findall(r"!\[([^\]]+)\]\(([^)]+)\)", text)
+        assert [target for _, target in links] == [f"age-portfolio-monthly-{age}-2026-11-{k}.svg"
+                                                   for k in ("value", "composition")]
+        for alt_text, target in links:
+            assert report.AGE_LABEL[age] in alt_text and "2026년 8월 ~ 2026년 11월" in alt_text
+            svg = (path.parent / target).read_text(encoding="utf-8")
+            root = ET.fromstring(svg)
+            assert root.get("role") == "img"
+            assert root.find("{http://www.w3.org/2000/svg}title").text
+            assert root.find("{http://www.w3.org/2000/svg}desc").text
+            assert "가상투자" in svg and "자료:" in svg
+            assert guards.problems(svg, age) == []
+        assert {p.name for p in report.outputs(path)} == {
+            path.name, path.with_suffix(".facts.json").name, *(target for _, target in links)}
+
+
+def test_regenerating_gives_identical_bytes(tmp_path, snap_dir):
+    a = report.write("2026-11", out_dir=tmp_path / "a", snap_path=snap_dir / "2026-11.json")
+    b = report.write("2026-11", out_dir=tmp_path / "b", snap_path=snap_dir / "2026-11.json")
+    for pa, pb in zip(a, b):
+        for fa, fb in zip(report.outputs(pa), report.outputs(pb)):
+            assert fa.read_bytes() == fb.read_bytes(), fa.name
 
 
 def test_live_marker_only_when_the_switch_is_inside_the_range(snaps):
