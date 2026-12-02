@@ -22,6 +22,7 @@ def main(argv=None) -> int:
     what = rep.add_mutually_exclusive_group(required=True)
     what.add_argument("--month", help="월간 리포트 YYYY-MM (out/live 스냅샷)")
     what.add_argument("--backtest", help="백테스트 리포트. out/ 아래 폴더 이름(예 backtest-2025-01-01)")
+    sub.add_parser("run", help="월 배치: fetch, 재생, 전월 리포트, briefing 게시")
     args = ap.parse_args(argv)
     warnings.filterwarnings("ignore", module="yfinance")
     if args.cmd == "fetch":
@@ -67,6 +68,10 @@ def main(argv=None) -> int:
             print(f"{pid:18} " + " | ".join(cells))
         print("columns:", " | ".join(next(iter(result["portfolios"].values())).keys()))
         print(f"wrote {out.relative_to(snapshot.ROOT)}")
+    if args.cmd == "run":
+        from paper import batch
+
+        return batch.main()
     if args.cmd == "report":
         from paper import report
 

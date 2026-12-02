@@ -572,8 +572,8 @@ def snapshot_path(month: str, source: str = "live") -> Path:
     return ROOT / "out" / source / "snapshots" / f"{month}.json"
 
 
-def write(month: str, source: str = "live", out_dir: Path = REPORTS) -> list[Path]:
-    snap = json.loads(snapshot_path(month, source).read_text(encoding="utf-8"))
+def write(month: str, source: str = "live", out_dir: Path = REPORTS, snap_path: Path | None = None) -> list[Path]:
+    snap = json.loads((snap_path or snapshot_path(month, source)).read_text(encoding="utf-8"))
     assumptions, holdings = load_assumptions(), load_holdings()
     built = {age: build(snap, age, assumptions, holdings) for age in AGES}
     out_dir.mkdir(parents=True, exist_ok=True)
