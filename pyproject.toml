@@ -9,6 +9,7 @@ dependencies = [
   "pandas-market-calendars>=5.6",
   "yfinance==1.7.0",
   "finance-datareader",
+  "playwright==1.65.3",
 ]
 
 [dependency-groups]

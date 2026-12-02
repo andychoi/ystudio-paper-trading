@@ -38,6 +38,8 @@
 
 ## 슬라이드 2 — 3개 성향 성적표: {{RETURNS_HEADLINE}}
 
+{{VALUE_CHART}}
+
 {{RETURNS_TABLE}}
 
 - 수익률은 시간가중수익률(TWR, 불입 시점과 크기의 영향을 뺀 운용 성과)이다. 비용과 세금을 뺀 값이다.
@@ -66,6 +68,8 @@
 ## 슬라이드 7 — 비중은 얼마나 틀어졌고 무엇을 되돌렸나: {{DRIFT_HEADLINE}}
 
 {{DRIFT_TABLE}}
+
+{{COMPOSITION_CHART}}
 
 {{CLASSES_TABLE}}
 

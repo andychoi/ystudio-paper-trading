@@ -56,9 +56,9 @@ def test_numbers_match_the_snapshot(nov, built):
         assert sum(a["by_holding"].values()) == pytest.approx(p["returns"]["month"]["krw"], abs=1e-12)
 
 
-def test_every_number_in_the_facts_table_is_in_the_json_twin(tmp_path, nov, monkeypatch):
-    monkeypatch.setattr(report, "snapshot_path", lambda month, source="live": tmp_path / "s.json")
-    (tmp_path / "s.json").write_text(json.dumps(nov), encoding="utf-8")
+def test_every_number_in_the_facts_table_is_in_the_json_twin(tmp_path, nov, monkeypatch, chromium):
+    monkeypatch.setattr(report, "snapshot_path", lambda month, source="live": tmp_path / "2026-11.json")
+    (tmp_path / "2026-11.json").write_text(json.dumps(nov), encoding="utf-8")
     paths = report.write("2026-11", out_dir=tmp_path / "reports")
     assert [p.name for p in paths] == [f"age-portfolio-monthly-{a}-2026-11.md" for a in AGES]
     text = paths[2].read_text(encoding="utf-8")

@@ -11,10 +11,10 @@ config/       holdings.yaml, allocations.yaml, assumptions.yaml
 data/         prices/*.csv, dividends/*.csv, dividend_overrides.yaml
 inputs/       quarterly/YYYY-MM.yaml (분기 점검 수동 입력)
 templates/    age-monthly-report-template.md
-paper/        model, market, engine, returns, rebalance, compare, snapshot, report, guards, publish, batch
+paper/        model, market, engine, returns, rebalance, compare, snapshot, report, charts, guards, publish, batch
 tools/        extract_allocations.py, launchd.sh
 out/          snapshots/, logs/ (재생성 가능한 출력)
-reports/      age-portfolio-monthly-{20s..60s}-YYYY-MM.md, .facts.json
+reports/      age-portfolio-monthly-{20s..60s}-YYYY-MM.md, .facts.json, -value.svg/.png, -composition.svg/.png
 ```
 
 원 스펙의 `age-portfolio-monthly/` 하위 폴더는 두지 않는다. 이 저장소가 그 용도 전용이다.
@@ -152,6 +152,21 @@ briefing의 샘플 템플릿(`research/age-planning/age-monthly-report-template.
 - **리스크(슬라이드 6).** 시작일부터 그달 말까지 잰다. 최대낙폭은 평가액이 아니라 수익률 지수로 잰다. 평가액은 불입으로 낙폭이 가려진다. 베타와 추적오차는 주간 수익률로 잰다. 한국과 미국의 장 시간 차이 때문에 일별로 재면 베타가 낮게 나온다(추정, 크기는 아직 재지 않음). 주간 표본 12주 미만이면 샤프·베타·추적오차를 싣지 않는다.
 - **연초 대비.** 시작 연도에는 누적과 같으므로 "누적=연초 대비" 열 하나로 싣는다. 기준선 표에도 연초 대비 열을 둔다.
 - XIRR은 시작 후 1년이 지나야 싣는다.
+
+### 월간 리포트에 차트 두 장을 붙인다
+
+`paper/charts.py`가 연령마다 SVG 두 장을 리포트 옆에 쓴다. 리포트는 파일 이름만으로 링크한다. publish가 파일을 한 폴더에 평평하게 복사하기 때문이다.
+
+- **기간.** 스냅샷의 시작 월(`start`)부터 리포트 월까지 월말 점이다. 리포트 스냅샷과 같은 폴더의 `YYYY-MM.json`을 읽고, 한 달이라도 없으면 생성이 실패한다.
+- **평가액(`-value.svg`, 슬라이드 2).** 3안 평가액 선과 누적 불입 점선이다. 불입이 수익으로 읽히지 않게 같이 그린다. 3안의 누적 불입이 매달 같으면 한 줄, 다르면 안마다 한 줄이다.
+- **구성(`-composition.svg`, 슬라이드 7).** 3안을 나란히 둔 같은 세로축의 누적 영역(주식, 채권, 현금)이다. 맨 위 경계가 평가액이다. 대기 분배금(`cash_krw`)은 현금에 합친다. 그래야 합이 평가액과 맞는다. 그래서 차트의 현금은 자산군 표의 현금보다 대기 분배금만큼 크고, 범례에 "대기 분배금 포함"이라고 쓴다. 달러 노출은 자산군 분할이 아니라 그리지 않는다.
+- **백테스트와 라이브.** 구간 안에 전환(스냅샷 `live`가 false에서 true로)이 있을 때만 전환 직전 월말 점에 세로 점선을 긋는다. 캡션은 가상투자임과 백테스트 구간을 밝힌다.
+- 차트의 숫자(축, 끝 라벨)는 Facts를 거치지 않는다. 같은 값이 성적표와 자산군 표에 Facts로 있다. SVG 글자에도 리포트 가드를 돌린다.
+- 외부 의존성 없이 SVG를 직접 쓴다. 같은 스냅샷이면 바이트까지 같다. 백테스트 리포트에는 차트를 붙이지 않는다.
+- **PNG.** ystudio `research_image.py add`는 PNG와 JPEG만 받는다. 그래서 `report.write`가 SVG마다 같은 이름의 `.png`를 쓰고 게시한다. 굽는 것은 ystudio `engine/assets/illustrate.py`의 `render_png`다(Playwright Chromium, 덱과 같은 Pretendard). 복사하지 않고 import한다. `guards.py`처럼 `paper.market`이 ystudio engine을 `sys.path`에 넣는다. 크기는 SVG의 `width`, `height` 그대로(960×540)다. `render_png`에는 배율 인자가 없어 2배 해상도는 ystudio를 고쳐야 한다.
+- **글꼴.** `render_png`는 Pretendard SemiBold~Black(600~900)만 싣는다. 차트 글꼴 목록 맨 앞에 Pretendard를 두고 기본 굵기를 600, 제목과 안 이름을 800으로 둔다. 400으로 두면 PNG에서는 가장 가까운 600이 쓰여 SVG와 굵기가 달라진다. Pretendard가 없는 곳에서 SVG를 열면 Apple SD Gothic Neo 등 다음 글꼴의 600이 쓰인다.
+- **임시 파일.** `render_png`는 PNG 옆에 `<png>.render.html`을 잠깐 쓴다. `charts.png`가 임시 폴더에서 굽고 PNG만 옮기므로 `reports/`와 게시 목록에 HTML이 생기지 않는다.
+- **결정성.** 같은 기계에서 같은 SVG를 여러 번 구우면 PNG 바이트가 같다(2026-11 리포트 세트 두 번, PNG 10개 모두 같음). 그래서 PNG도 게시한다. 다른 Chromium이나 Pretendard 파일로 구우면 바이트가 바뀌어 briefing에 커밋이 생길 수 있다.
 
 ### 리포트에 `/draft`가 읽는 검증 대조표를 넣는다
 

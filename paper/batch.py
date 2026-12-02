@@ -68,7 +68,7 @@ def run(now: dt.datetime | None = None, fetch=market.fetch, out_dir: Path = snap
     result["reports"] = [str(p) for p in paths]
     log(f"report ok {month} " + " ".join(p.name for p in paths))
 
-    files = [f for p in paths for f in (p, p.with_suffix(".facts.json"))]
+    files = [f for p in paths for f in report.outputs(p)]
     try:
         result["publish"] = publish.publish(files, briefing_dir / month[:4], f"age-planning monthly {month}", push=push)
     except publish.PublishError as e:
