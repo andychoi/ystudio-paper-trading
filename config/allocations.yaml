@@ -1,0 +1,922 @@
+# tools/extract_allocations.py가 만든 파일이다. 손으로 고치지 말고 다시 추출한다.
+# 각 행의 line은 source_file의 줄 번호다.
+source:
+  repo: andychoi/briefing
+  dir: research/age-planning
+  sha256:
+    age-portfolio-20s-etf-composition-2026-11-26.md: d5048b18e604fd617e13ff95e3b1652cd3548fad58a06a7313e8108434e32235
+    age-portfolio-30s-etf-composition-2026-11-26.md: 17b296e962d82168c0a75de3259106fbea14674708dba6816b17c72873188756
+    age-portfolio-40s-etf-composition-2026-11-26.md: 1343043e6b56edd490b377c8cd4df0110238f0e5fd1a664380db866303bcf767
+    age-portfolio-50s-etf-composition-2026-11-26.md: 3563595968941aea383018d96341e20b8f0a63c1a4f306765618d225396dd187
+    age-portfolio-60s-etf-composition-2026-11-26.md: 7901ef407ce6f0ef180a0a4bd41b1367aed0b6ffb2893fbefcbf6c8019b336e3
+allocations:
+- age: 20s
+  profile: conservative
+  effective_from: 2026-12-01
+  source_file: age-portfolio-20s-etf-composition-2026-11-26.md
+  source_line: 11
+  heading:
+    equity_pct: 80
+    bond_pct: 15
+    cash_pct: 5
+    usd_exposure_pct: 60
+  rows:
+    us_large:
+      pct: 45.0
+      fee_pct: 0.03
+      yield_pct: 1.12
+      line: 15
+    us_dividend:
+      pct: 10.0
+      fee_pct: 0.06
+      yield_pct: 3.29
+      line: 16
+    intl_equity:
+      pct: 20.0
+      fee_pct: 0.05
+      yield_pct: 2.55
+      line: 17
+    kr_equity:
+      pct: 5.0
+      fee_pct: 0.15
+      yield_pct: 1.07
+      line: 18
+    kr_retail_bond:
+      pct: 6.0
+      fee_pct: null
+      yield_pct: 4.785
+      line: 19
+    kr_treasury_3y:
+      pct: 4.0
+      fee_pct: 0.15
+      yield_pct: 1.31
+      line: 20
+    us_treasury:
+      pct: 5.0
+      fee_pct: 0.03
+      yield_pct: 4.14
+      line: 21
+    kr_cash:
+      pct: 5.0
+      fee_pct: null
+      yield_pct: 3.0
+      line: 22
+  doc_totals:
+    fee_pct: 0.04
+    yield_pct: 2.1
+    line: 23
+- age: 20s
+  profile: moderate
+  effective_from: 2026-12-01
+  source_file: age-portfolio-20s-etf-composition-2026-11-26.md
+  source_line: 25
+  heading:
+    equity_pct: 90
+    bond_pct: 7
+    cash_pct: 3
+    usd_exposure_pct: 62
+  rows:
+    us_large:
+      pct: 45.0
+      fee_pct: 0.03
+      yield_pct: 1.12
+      line: 29
+    us_growth:
+      pct: 10.0
+      fee_pct: 0.15
+      yield_pct: 0.47
+      line: 30
+    us_dividend:
+      pct: 5.0
+      fee_pct: 0.06
+      yield_pct: 3.29
+      line: 31
+    intl_equity:
+      pct: 25.0
+      fee_pct: 0.05
+      yield_pct: 2.55
+      line: 32
+    kr_equity:
+      pct: 5.0
+      fee_pct: 0.15
+      yield_pct: 1.07
+      line: 33
+    kr_retail_bond:
+      pct: 3.0
+      fee_pct: null
+      yield_pct: 4.785
+      line: 34
+    kr_treasury_3y:
+      pct: 2.0
+      fee_pct: 0.15
+      yield_pct: 1.31
+      line: 35
+    us_treasury:
+      pct: 2.0
+      fee_pct: 0.03
+      yield_pct: 4.14
+      line: 36
+    kr_cash:
+      pct: 3.0
+      fee_pct: null
+      yield_pct: 3.0
+      line: 37
+  doc_totals:
+    fee_pct: 0.06
+    yield_pct: 1.7
+    line: 38
+- age: 20s
+  profile: aggressive
+  effective_from: 2026-12-01
+  source_file: age-portfolio-20s-etf-composition-2026-11-26.md
+  source_line: 40
+  heading:
+    equity_pct: 95
+    bond_pct: 3
+    cash_pct: 2
+    usd_exposure_pct: 66
+  rows:
+    us_large:
+      pct: 48.0
+      fee_pct: 0.03
+      yield_pct: 1.12
+      line: 44
+    us_growth:
+      pct: 12.0
+      fee_pct: 0.15
+      yield_pct: 0.47
+      line: 45
+    us_dividend:
+      pct: 5.0
+      fee_pct: 0.06
+      yield_pct: 3.29
+      line: 46
+    intl_equity:
+      pct: 25.0
+      fee_pct: 0.05
+      yield_pct: 2.55
+      line: 47
+    kr_equity:
+      pct: 5.0
+      fee_pct: 0.15
+      yield_pct: 1.07
+      line: 48
+    kr_retail_bond:
+      pct: 1.0
+      fee_pct: null
+      yield_pct: 4.785
+      line: 49
+    kr_treasury_3y:
+      pct: 1.0
+      fee_pct: 0.15
+      yield_pct: 1.31
+      line: 50
+    us_treasury:
+      pct: 1.0
+      fee_pct: 0.03
+      yield_pct: 4.14
+      line: 51
+    kr_cash:
+      pct: 2.0
+      fee_pct: null
+      yield_pct: 3.0
+      line: 52
+  doc_totals:
+    fee_pct: 0.06
+    yield_pct: 1.6
+    line: 53
+- age: 30s
+  profile: conservative
+  effective_from: 2026-12-01
+  source_file: age-portfolio-30s-etf-composition-2026-11-26.md
+  source_line: 11
+  heading:
+    equity_pct: 70
+    bond_pct: 20
+    cash_pct: 10
+    usd_exposure_pct: 52
+  rows:
+    us_large:
+      pct: 35.0
+      fee_pct: 0.03
+      yield_pct: 1.12
+      line: 15
+    us_dividend:
+      pct: 10.0
+      fee_pct: 0.06
+      yield_pct: 3.29
+      line: 16
+    intl_equity:
+      pct: 20.0
+      fee_pct: 0.05
+      yield_pct: 2.55
+      line: 17
+    kr_equity:
+      pct: 5.0
+      fee_pct: 0.15
+      yield_pct: 1.07
+      line: 18
+    kr_retail_bond:
+      pct: 8.0
+      fee_pct: null
+      yield_pct: 4.785
+      line: 19
+    kr_treasury_3y:
+      pct: 5.0
+      fee_pct: 0.15
+      yield_pct: 1.31
+      line: 20
+    us_treasury:
+      pct: 7.0
+      fee_pct: 0.03
+      yield_pct: 4.14
+      line: 21
+    kr_cash:
+      pct: 10.0
+      fee_pct: null
+      yield_pct: 3.0
+      line: 22
+  doc_totals:
+    fee_pct: 0.04
+    yield_pct: 2.3
+    line: 23
+- age: 30s
+  profile: moderate
+  effective_from: 2026-12-01
+  source_file: age-portfolio-30s-etf-composition-2026-11-26.md
+  source_line: 25
+  heading:
+    equity_pct: 80
+    bond_pct: 12
+    cash_pct: 8
+    usd_exposure_pct: 56
+  rows:
+    us_large:
+      pct: 40.0
+      fee_pct: 0.03
+      yield_pct: 1.12
+      line: 29
+    us_growth:
+      pct: 7.0
+      fee_pct: 0.15
+      yield_pct: 0.47
+      line: 30
+    us_dividend:
+      pct: 5.0
+      fee_pct: 0.06
+      yield_pct: 3.29
+      line: 31
+    intl_equity:
+      pct: 23.0
+      fee_pct: 0.05
+      yield_pct: 2.55
+      line: 32
+    kr_equity:
+      pct: 5.0
+      fee_pct: 0.15
+      yield_pct: 1.07
+      line: 33
+    kr_retail_bond:
+      pct: 5.0
+      fee_pct: null
+      yield_pct: 4.785
+      line: 34
+    kr_treasury_3y:
+      pct: 3.0
+      fee_pct: 0.15
+      yield_pct: 1.31
+      line: 35
+    us_treasury:
+      pct: 4.0
+      fee_pct: 0.03
+      yield_pct: 4.14
+      line: 36
+    kr_cash:
+      pct: 8.0
+      fee_pct: null
+      yield_pct: 3.0
+      line: 37
+  doc_totals:
+    fee_pct: 0.05
+    yield_pct: 2.0
+    line: 38
+- age: 30s
+  profile: aggressive
+  effective_from: 2026-12-01
+  source_file: age-portfolio-30s-etf-composition-2026-11-26.md
+  source_line: 40
+  heading:
+    equity_pct: 90
+    bond_pct: 6
+    cash_pct: 4
+    usd_exposure_pct: 62
+  rows:
+    us_large:
+      pct: 45.0
+      fee_pct: 0.03
+      yield_pct: 1.12
+      line: 44
+    us_growth:
+      pct: 10.0
+      fee_pct: 0.15
+      yield_pct: 0.47
+      line: 45
+    us_dividend:
+      pct: 5.0
+      fee_pct: 0.06
+      yield_pct: 3.29
+      line: 46
+    intl_equity:
+      pct: 25.0
+      fee_pct: 0.05
+      yield_pct: 2.55
+      line: 47
+    kr_equity:
+      pct: 5.0
+      fee_pct: 0.15
+      yield_pct: 1.07
+      line: 48
+    kr_retail_bond:
+      pct: 2.0
+      fee_pct: null
+      yield_pct: 4.785
+      line: 49
+    kr_treasury_3y:
+      pct: 2.0
+      fee_pct: 0.15
+      yield_pct: 1.31
+      line: 50
+    us_treasury:
+      pct: 2.0
+      fee_pct: 0.03
+      yield_pct: 4.14
+      line: 51
+    kr_cash:
+      pct: 4.0
+      fee_pct: null
+      yield_pct: 3.0
+      line: 52
+  doc_totals:
+    fee_pct: 0.06
+    yield_pct: 1.7
+    line: 53
+- age: 40s
+  profile: conservative
+  effective_from: 2026-12-01
+  source_file: age-portfolio-40s-etf-composition-2026-11-26.md
+  source_line: 10
+  heading:
+    equity_pct: 55
+    bond_pct: 35
+    cash_pct: 10
+    usd_exposure_pct: 45
+  rows:
+    us_large:
+      pct: 28.0
+      fee_pct: 0.03
+      yield_pct: 1.12
+      line: 14
+    us_dividend:
+      pct: 4.0
+      fee_pct: 0.06
+      yield_pct: 3.29
+      line: 15
+    us_income:
+      pct: 3.0
+      fee_pct: 0.68
+      yield_pct: 14.7
+      line: 16
+    intl_equity:
+      pct: 15.0
+      fee_pct: 0.05
+      yield_pct: 2.55
+      line: 17
+    kr_equity:
+      pct: 5.0
+      fee_pct: 0.15
+      yield_pct: 1.07
+      line: 18
+    kr_retail_bond:
+      pct: 15.0
+      fee_pct: null
+      yield_pct: 4.785
+      line: 19
+    kr_treasury_3y:
+      pct: 10.0
+      fee_pct: 0.15
+      yield_pct: 1.31
+      line: 20
+    us_treasury:
+      pct: 10.0
+      fee_pct: 0.03
+      yield_pct: 4.14
+      line: 21
+    kr_cash:
+      pct: 10.0
+      fee_pct: null
+      yield_pct: 3.0
+      line: 22
+  doc_totals:
+    fee_pct: 0.06
+    yield_pct: 2.9
+    line: 23
+- age: 40s
+  profile: moderate
+  effective_from: 2026-12-01
+  source_file: age-portfolio-40s-etf-composition-2026-11-26.md
+  source_line: 25
+  heading:
+    equity_pct: 70
+    bond_pct: 20
+    cash_pct: 10
+    usd_exposure_pct: 53
+  rows:
+    us_large:
+      pct: 35.0
+      fee_pct: 0.03
+      yield_pct: 1.12
+      line: 29
+    us_growth:
+      pct: 5.0
+      fee_pct: 0.15
+      yield_pct: 0.47
+      line: 30
+    us_dividend:
+      pct: 5.0
+      fee_pct: 0.06
+      yield_pct: 3.29
+      line: 31
+    intl_equity:
+      pct: 20.0
+      fee_pct: 0.05
+      yield_pct: 2.55
+      line: 32
+    kr_equity:
+      pct: 5.0
+      fee_pct: 0.15
+      yield_pct: 1.07
+      line: 33
+    kr_retail_bond:
+      pct: 7.0
+      fee_pct: null
+      yield_pct: 4.785
+      line: 34
+    kr_treasury_3y:
+      pct: 5.0
+      fee_pct: 0.15
+      yield_pct: 1.31
+      line: 35
+    us_treasury:
+      pct: 8.0
+      fee_pct: 0.03
+      yield_pct: 4.14
+      line: 36
+    kr_cash:
+      pct: 10.0
+      fee_pct: null
+      yield_pct: 3.0
+      line: 37
+  doc_totals:
+    fee_pct: 0.05
+    yield_pct: 2.2
+    line: 38
+- age: 40s
+  profile: aggressive
+  effective_from: 2026-12-01
+  source_file: age-portfolio-40s-etf-composition-2026-11-26.md
+  source_line: 40
+  heading:
+    equity_pct: 82
+    bond_pct: 10
+    cash_pct: 8
+    usd_exposure_pct: 59
+  rows:
+    us_large:
+      pct: 40.0
+      fee_pct: 0.03
+      yield_pct: 1.12
+      line: 44
+    us_growth:
+      pct: 10.0
+      fee_pct: 0.15
+      yield_pct: 0.47
+      line: 45
+    us_dividend:
+      pct: 5.0
+      fee_pct: 0.06
+      yield_pct: 3.29
+      line: 46
+    intl_equity:
+      pct: 22.0
+      fee_pct: 0.05
+      yield_pct: 2.55
+      line: 47
+    kr_equity:
+      pct: 5.0
+      fee_pct: 0.15
+      yield_pct: 1.07
+      line: 48
+    kr_retail_bond:
+      pct: 3.0
+      fee_pct: null
+      yield_pct: 4.785
+      line: 49
+    kr_treasury_3y:
+      pct: 3.0
+      fee_pct: 0.15
+      yield_pct: 1.31
+      line: 50
+    us_treasury:
+      pct: 4.0
+      fee_pct: 0.03
+      yield_pct: 4.14
+      line: 51
+    kr_cash:
+      pct: 8.0
+      fee_pct: null
+      yield_pct: 3.0
+      line: 52
+  doc_totals:
+    fee_pct: 0.05
+    yield_pct: 1.9
+    line: 53
+- age: 50s
+  profile: conservative
+  effective_from: 2026-12-01
+  source_file: age-portfolio-50s-etf-composition-2026-11-26.md
+  source_line: 10
+  heading:
+    equity_pct: 45
+    bond_pct: 40
+    cash_pct: 15
+    usd_exposure_pct: 40
+  rows:
+    us_large:
+      pct: 19.0
+      fee_pct: 0.03
+      yield_pct: 1.12
+      line: 14
+    us_dividend:
+      pct: 4.0
+      fee_pct: 0.06
+      yield_pct: 3.29
+      line: 15
+    us_income:
+      pct: 5.0
+      fee_pct: 0.68
+      yield_pct: 14.7
+      line: 16
+    intl_equity:
+      pct: 12.0
+      fee_pct: 0.05
+      yield_pct: 2.55
+      line: 17
+    kr_equity:
+      pct: 5.0
+      fee_pct: 0.15
+      yield_pct: 1.07
+      line: 18
+    kr_retail_bond:
+      pct: 17.0
+      fee_pct: null
+      yield_pct: 4.785
+      line: 19
+    kr_treasury_3y:
+      pct: 11.0
+      fee_pct: 0.15
+      yield_pct: 1.31
+      line: 20
+    us_treasury:
+      pct: 12.0
+      fee_pct: 0.03
+      yield_pct: 4.14
+      line: 21
+    kr_cash:
+      pct: 15.0
+      fee_pct: null
+      yield_pct: 3.0
+      line: 22
+  doc_totals:
+    fee_pct: 0.08
+    yield_pct: 3.3
+    line: 23
+- age: 50s
+  profile: moderate
+  effective_from: 2026-12-01
+  source_file: age-portfolio-50s-etf-composition-2026-11-26.md
+  source_line: 25
+  heading:
+    equity_pct: 60
+    bond_pct: 28
+    cash_pct: 12
+    usd_exposure_pct: 48
+  rows:
+    us_large:
+      pct: 27.0
+      fee_pct: 0.03
+      yield_pct: 1.12
+      line: 29
+    us_growth:
+      pct: 4.0
+      fee_pct: 0.15
+      yield_pct: 0.47
+      line: 30
+    us_dividend:
+      pct: 4.0
+      fee_pct: 0.06
+      yield_pct: 3.29
+      line: 31
+    us_income:
+      pct: 3.0
+      fee_pct: 0.68
+      yield_pct: 14.7
+      line: 32
+    intl_equity:
+      pct: 17.0
+      fee_pct: 0.05
+      yield_pct: 2.55
+      line: 33
+    kr_equity:
+      pct: 5.0
+      fee_pct: 0.15
+      yield_pct: 1.07
+      line: 34
+    kr_retail_bond:
+      pct: 11.0
+      fee_pct: null
+      yield_pct: 4.785
+      line: 35
+    kr_treasury_3y:
+      pct: 7.0
+      fee_pct: 0.15
+      yield_pct: 1.31
+      line: 36
+    us_treasury:
+      pct: 10.0
+      fee_pct: 0.03
+      yield_pct: 4.14
+      line: 37
+    kr_cash:
+      pct: 12.0
+      fee_pct: null
+      yield_pct: 3.0
+      line: 38
+  doc_totals:
+    fee_pct: 0.07
+    yield_pct: 2.8
+    line: 39
+- age: 50s
+  profile: aggressive
+  effective_from: 2026-12-01
+  source_file: age-portfolio-50s-etf-composition-2026-11-26.md
+  source_line: 41
+  heading:
+    equity_pct: 70
+    bond_pct: 20
+    cash_pct: 10
+    usd_exposure_pct: 52
+  rows:
+    us_large:
+      pct: 33.0
+      fee_pct: 0.03
+      yield_pct: 1.12
+      line: 45
+    us_growth:
+      pct: 6.0
+      fee_pct: 0.15
+      yield_pct: 0.47
+      line: 46
+    us_dividend:
+      pct: 4.0
+      fee_pct: 0.06
+      yield_pct: 3.29
+      line: 47
+    us_income:
+      pct: 2.0
+      fee_pct: 0.68
+      yield_pct: 14.7
+      line: 48
+    intl_equity:
+      pct: 20.0
+      fee_pct: 0.05
+      yield_pct: 2.55
+      line: 49
+    kr_equity:
+      pct: 5.0
+      fee_pct: 0.15
+      yield_pct: 1.07
+      line: 50
+    kr_retail_bond:
+      pct: 8.0
+      fee_pct: null
+      yield_pct: 4.785
+      line: 51
+    kr_treasury_3y:
+      pct: 5.0
+      fee_pct: 0.15
+      yield_pct: 1.31
+      line: 52
+    us_treasury:
+      pct: 7.0
+      fee_pct: 0.03
+      yield_pct: 4.14
+      line: 53
+    kr_cash:
+      pct: 10.0
+      fee_pct: null
+      yield_pct: 3.0
+      line: 54
+  doc_totals:
+    fee_pct: 0.06
+    yield_pct: 2.4
+    line: 55
+- age: 60s
+  profile: conservative
+  effective_from: 2026-12-01
+  source_file: age-portfolio-60s-etf-composition-2026-11-26.md
+  source_line: 10
+  heading:
+    equity_pct: 35
+    bond_pct: 45
+    cash_pct: 20
+    usd_exposure_pct: 35
+  rows:
+    us_large:
+      pct: 11.0
+      fee_pct: 0.03
+      yield_pct: 1.12
+      line: 14
+    us_dividend:
+      pct: 3.0
+      fee_pct: 0.06
+      yield_pct: 3.29
+      line: 15
+    us_income:
+      pct: 8.0
+      fee_pct: 0.68
+      yield_pct: 14.7
+      line: 16
+    intl_equity:
+      pct: 8.0
+      fee_pct: 0.05
+      yield_pct: 2.55
+      line: 17
+    kr_equity:
+      pct: 5.0
+      fee_pct: 0.15
+      yield_pct: 1.07
+      line: 18
+    kr_retail_bond:
+      pct: 19.0
+      fee_pct: null
+      yield_pct: 4.785
+      line: 19
+    kr_treasury_3y:
+      pct: 13.0
+      fee_pct: 0.15
+      yield_pct: 1.31
+      line: 20
+    us_treasury:
+      pct: 13.0
+      fee_pct: 0.03
+      yield_pct: 4.14
+      line: 21
+    kr_cash:
+      pct: 20.0
+      fee_pct: null
+      yield_pct: 3.0
+      line: 22
+  doc_totals:
+    fee_pct: 0.09
+    yield_pct: 3.9
+    line: 23
+- age: 60s
+  profile: moderate
+  effective_from: 2026-12-01
+  source_file: age-portfolio-60s-etf-composition-2026-11-26.md
+  source_line: 25
+  heading:
+    equity_pct: 50
+    bond_pct: 35
+    cash_pct: 15
+    usd_exposure_pct: 43
+  rows:
+    us_large:
+      pct: 21.0
+      fee_pct: 0.03
+      yield_pct: 1.12
+      line: 29
+    us_growth:
+      pct: 2.0
+      fee_pct: 0.15
+      yield_pct: 0.47
+      line: 30
+    us_dividend:
+      pct: 4.0
+      fee_pct: 0.06
+      yield_pct: 3.29
+      line: 31
+    us_income:
+      pct: 5.0
+      fee_pct: 0.68
+      yield_pct: 14.7
+      line: 32
+    intl_equity:
+      pct: 13.0
+      fee_pct: 0.05
+      yield_pct: 2.55
+      line: 33
+    kr_equity:
+      pct: 5.0
+      fee_pct: 0.15
+      yield_pct: 1.07
+      line: 34
+    kr_retail_bond:
+      pct: 14.0
+      fee_pct: null
+      yield_pct: 4.785
+      line: 35
+    kr_treasury_3y:
+      pct: 10.0
+      fee_pct: 0.15
+      yield_pct: 1.31
+      line: 36
+    us_treasury:
+      pct: 11.0
+      fee_pct: 0.03
+      yield_pct: 4.14
+      line: 37
+    kr_cash:
+      pct: 15.0
+      fee_pct: null
+      yield_pct: 3.0
+      line: 38
+  doc_totals:
+    fee_pct: 0.08
+    yield_pct: 3.2
+    line: 39
+- age: 60s
+  profile: aggressive
+  effective_from: 2026-12-01
+  source_file: age-portfolio-60s-etf-composition-2026-11-26.md
+  source_line: 41
+  heading:
+    equity_pct: 60
+    bond_pct: 28
+    cash_pct: 12
+    usd_exposure_pct: 47
+  rows:
+    us_large:
+      pct: 27.0
+      fee_pct: 0.03
+      yield_pct: 1.12
+      line: 45
+    us_growth:
+      pct: 4.0
+      fee_pct: 0.15
+      yield_pct: 0.47
+      line: 46
+    us_dividend:
+      pct: 4.0
+      fee_pct: 0.06
+      yield_pct: 3.29
+      line: 47
+    us_income:
+      pct: 3.0
+      fee_pct: 0.68
+      yield_pct: 14.7
+      line: 48
+    intl_equity:
+      pct: 17.0
+      fee_pct: 0.05
+      yield_pct: 2.55
+      line: 49
+    kr_equity:
+      pct: 5.0
+      fee_pct: 0.15
+      yield_pct: 1.07
+      line: 50
+    kr_retail_bond:
+      pct: 11.0
+      fee_pct: null
+      yield_pct: 4.785
+      line: 51
+    kr_treasury_3y:
+      pct: 8.0
+      fee_pct: 0.15
+      yield_pct: 1.31
+      line: 52
+    us_treasury:
+      pct: 9.0
+      fee_pct: 0.03
+      yield_pct: 4.14
+      line: 53
+    kr_cash:
+      pct: 12.0
+      fee_pct: null
+      yield_pct: 3.0
+      line: 54
+  doc_totals:
+    fee_pct: 0.07
+    yield_pct: 2.7
+    line: 55

@@ -1,0 +1,118 @@
+# 15개 포트폴리오가 공유하는 10개 행. 배분 비중은 allocations.yaml(시리즈 문서에서 추출)에 있다.
+# match: 시리즈 ETF 부록 §0 표의 ETF 칸에 들어 있는 문자열. 추출기가 행을 이 id로 묶는다.
+# usd_exposure: 시리즈 문서 "달러 노출" 합계에 들어가는 행. VXUS는 달러로 사지만 기초자산 통화가 달러가 아니라서 빠진다.
+holdings:
+  us_large:
+    match: "VOO"
+    name: "VOO (S&P 500)"
+    ticker: VOO
+    market: XNYS
+    currency: USD
+    asset_class: equity
+    region: us
+    usd_exposure: true
+    tax_class: foreign_etf
+    sellable: true
+  us_growth:
+    match: "QQQM"
+    name: "QQQM (나스닥100)"
+    ticker: QQQM
+    market: XNYS
+    currency: USD
+    asset_class: equity
+    region: us
+    usd_exposure: true
+    tax_class: foreign_etf
+    sellable: true
+  us_dividend:
+    match: "SCHD"
+    name: "SCHD"
+    ticker: SCHD
+    market: XNYS
+    currency: USD
+    asset_class: equity
+    region: us
+    usd_exposure: true
+    tax_class: foreign_etf
+    sellable: true
+  us_income:
+    match: "QQQI"
+    name: "QQQI (나스닥100 하이인컴)"
+    ticker: QQQI
+    market: XNYS
+    currency: USD
+    asset_class: equity
+    region: us
+    usd_exposure: true
+    tax_class: foreign_etf
+    sellable: true
+  intl_equity:
+    match: "VXUS"
+    name: "VXUS (선진+신흥)"
+    ticker: VXUS
+    market: XNYS
+    currency: USD
+    asset_class: equity
+    region: global
+    usd_exposure: false
+    tax_class: foreign_etf
+    sellable: true
+  kr_equity:
+    match: "KODEX 200 (069500)"
+    name: "KODEX 200 (069500)"
+    ticker: "069500.KS"
+    market: XKRX
+    currency: KRW
+    asset_class: equity
+    region: kr
+    usd_exposure: false
+    tax_class: kr_equity_etf
+    sellable: true
+  kr_retail_bond:
+    match: "개인투자용 국채 10년"
+    name: "개인투자용 국채 10년"
+    ticker: null
+    market: accrual
+    currency: KRW
+    asset_class: bond
+    region: kr
+    usd_exposure: false
+    tax_class: kr_retail_bond
+    sellable: false  # 중도 환매 시 가산금리를 잃는다(시리즈 문서 §0 역할 칸)
+    accrual_rate_key: kr_retail_bond_rate
+  kr_treasury_3y:
+    match: "KODEX 국고채3년 (114260)"
+    name: "TIGER 국채3년 (114820)"
+    ticker: "114820.KS"
+    series_ticker: "114260.KS"
+    substitution_note: "시리즈 문서의 KODEX 국고채3년(114260)은 분배금 이력 소스가 없어 같은 역할의 TIGER 국채3년(114820)으로 운용한다. 운영자 결정 2026-12-02, docs/data-sources.md."
+    market: XKRX
+    currency: KRW
+    asset_class: bond
+    region: kr
+    usd_exposure: false
+    tax_class: kr_bond_etf
+    sellable: true
+  us_treasury:
+    match: "VGIT"
+    name: "VGIT (미 중기국채)"
+    ticker: VGIT
+    market: XNYS
+    currency: USD
+    asset_class: bond
+    region: us
+    usd_exposure: true
+    tax_class: foreign_etf
+    sellable: true
+  kr_cash:
+    match: "CMA·MMF"
+    name: "원화 CMA·MMF"
+    ticker: null
+    market: accrual
+    currency: KRW
+    asset_class: cash
+    region: kr
+    usd_exposure: false
+    tax_class: kr_interest
+    sellable: true
+    accrual_rate_key: kr_cash_rate

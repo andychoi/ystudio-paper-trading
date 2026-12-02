@@ -1,0 +1,22 @@
+[project]
+name = "ystudio-paper-trading"
+version = "0.1.0"
+description = "연령별 가상투자 월간 배치: ystudio 연령별 에피소드의 소스 리포트"
+requires-python = ">=3.12"
+dependencies = [
+  "pyyaml",
+  "pandas",
+  "pandas-market-calendars>=5.6",
+  "yfinance==1.7.0",
+  "finance-datareader",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
