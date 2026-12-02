@@ -6,7 +6,7 @@
 |---|---|---|
 | 라이브 | `uv run python -m paper simulate [--through YYYY-MM-DD]` | `out/live/` |
 | 백테스트 | `uv run python -m paper backtest --from YYYY-MM-DD [--through ...]` | `out/backtest-<시작일>/` |
-| 월간 리포트 | `uv run python -m paper report --month YYYY-MM` | `reports/<연도>/age-portfolio-monthly-<연령>-YYYY-MM.md`, `.facts.json`, `-value.svg`, `-composition.svg` |
+| 월간 리포트 | `uv run python -m paper report --month YYYY-MM` | `reports/<연도>/age-portfolio-monthly-<연령>-YYYY-MM.md`, `.facts.json`, `-value.svg/.png`, `-composition.svg/.png` |
 | 백테스트 리포트 | `uv run python -m paper report --backtest backtest-<시작일>` | `reports/backtest/` |
 
 ## 계산 범위
