@@ -18,9 +18,9 @@ ages:
 # 회차별 금리가 정해지면 effective_from 행을 추가한다.
 rates:
   kr_retail_bond_rate:
-    - {effective_from: 2026-12-01, annual_pct: 4.785, source: "프레임워크 §3, 2026년 10~11월 발행 기준"}
+    - {effective_from: 2024-01-01, annual_pct: 4.785, source: "프레임워크 §3, 2026년 10~11월 발행 기준. 2026-12-01 이전은 과거 회차 금리를 확인하지 못해 현재 조건을 적용한 백테스트 가정"}
   kr_cash_rate:
-    - {effective_from: 2026-12-01, annual_pct: 3.0, source: "ETF 부록 §2 현금, 가정(증권사별 상이)"}
+    - {effective_from: 2024-01-01, annual_pct: 3.0, source: "ETF 부록 §2 현금, 가정(증권사별 상이). 2026-12-01 이전은 같은 값을 적용한 백테스트 가정"}
 
 rebalance:
   policy: daily_5_25_plus_quarterly

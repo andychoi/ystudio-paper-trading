@@ -1,0 +1,174 @@
+"""15개 포트폴리오와 벤치마크 2개를 재생하고 월말 스냅샷을 만든다. 리포트는 스냅샷만 읽는다."""
+from __future__ import annotations
+
+import dataclasses
+import datetime as dt
+import json
+from pathlib import Path
+
+import yaml
+
+from paper import market
+from paper.engine import (CASH_KRW, CASH_USD, Buy, Contribution, Dividend, MarketData, Run, month_end,
+                          priced_symbols, replay)
+from paper.model import CONFIG, AssetClass, load_allocations, load_holdings
+from paper.returns import period, xirr
+
+ROOT = Path(__file__).resolve().parents[1]
+BENCHMARKS = {"bench-sp500-krw": {"us_large": 100.0}, "bench-kr-baseline": {"kr_retail_bond": 100.0}}
+BENCH_START_KRW = 100_000_000
+
+
+def load_assumptions(path: Path = CONFIG / "assumptions.yaml") -> dict:
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def simulate(start: dt.date, through: dt.date | None = None, cache: market.Cache | None = None) -> dict:
+    holdings = load_holdings()
+    assumptions = load_assumptions()
+    data = MarketData.build(market.load_prices(cache), market.load_dividends(cache), assumptions)
+    cutoff = data.cutoff(priced_symbols(holdings))
+    end = min(cutoff, through) if through else cutoff
+    scenario = assumptions["contribution_scenario"]
+
+    runs = {}
+    for a in load_allocations(holdings=holdings):
+        age = assumptions["ages"][a.age]
+        runs[a.id] = replay(a.id, a.weights(), holdings, data, start=start, start_krw=age["start_krw"],
+                            monthly_krw=age["contribution_krw"][scenario], end=end)
+    benches = {bid: replay(bid, t, holdings, data, start=start, start_krw=BENCH_START_KRW, monthly_krw=0, end=end)
+               for bid, t in BENCHMARKS.items()}
+    allocations = {a.id: a for a in load_allocations(holdings=holdings)}
+    return {"start": start, "end": end, "cutoff": cutoff, "scenario": scenario, "runs": runs, "benches": benches,
+            "allocations": allocations, "holdings": holdings}
+
+
+def months(start: dt.date, end: dt.date) -> list[tuple[int, int]]:
+    out, y, m = [], start.year, start.month
+    while (y, m) <= (end.year, end.month):
+        out.append((y, m))
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    return out
+
+
+def _prev_month_end(y: int, m: int) -> dt.date:
+    return dt.date(y, m, 1) - dt.timedelta(days=1)
+
+
+def _last_day(run: Run, until: dt.date):
+    days = [d for d in run.days if d.date <= until]
+    return days[-1] if days else None
+
+
+def portfolio_snapshot(run: Run, allocation, holdings, y: int, m: int, cutoff: dt.date) -> dict | None:
+    end = month_end(y, m)
+    last = _last_day(run, end)
+    if last is None:
+        return None
+    mstart = _prev_month_end(y, m)
+    month = period(run.days, mstart, end)
+    ytd = period(run.days, dt.date(y - 1, 12, 31), end)
+    cum = period(run.days, None, end)
+    contributed = sum(e.krw for e in run.events if isinstance(e, Contribution) and e.date <= end)
+    in_month = [e for e in run.events if mstart < e.date <= end]
+    total = last.value
+    weights = {}
+    for hid, target in run.targets.items():
+        actual = 100 * last.values.get(hid, 0.0) / total
+        weights[hid] = {"target_pct": target, "actual_pct": actual, "drift_pp": actual - target,
+                        "value_krw": last.values.get(hid, 0.0)}
+    cash = {k: last.values.get(k, 0.0) for k in (CASH_KRW, CASH_USD) if last.values.get(k)}
+
+    def rollup(pred):
+        held = sum(last.values.get(hid, 0.0) for hid in run.targets if pred(holdings[hid]))
+        return {"target_pct": sum(t for hid, t in run.targets.items() if pred(holdings[hid])),
+                "actual_pct": 100 * held / total}
+
+    flows = [(e.date, -e.krw) for e in run.events if isinstance(e, Contribution) and e.date <= end]
+    return {
+        "id": run.id,
+        "age": allocation.age,
+        "profile": allocation.profile.value,
+        "month": f"{y:04d}-{m:02d}",
+        "complete": cutoff >= end,
+        "as_of": last.date.isoformat(),
+        "fx_krw_per_usd": last.fx,
+        "value_krw": total,
+        "value_usd": total / last.fx,
+        "contributed_krw": contributed,
+        "gain_krw": total - contributed,
+        "returns": {
+            "month": {"krw": month.twr, "usd": month.twr_usd},
+            "ytd": {"krw": ytd.twr, "usd": ytd.twr_usd},
+            "cumulative": {"krw": cum.twr, "usd": cum.twr_usd},
+            "xirr_cumulative": xirr(flows + [(last.date, total)]),
+        },
+        "attribution_month": {
+            "by_holding": month.contrib,
+            "by_holding_krw": month.won,
+            "fx": month.fx,
+            "cross": month.cross,
+            "local": month.twr - month.fx - month.cross,
+        },
+        "weights": weights,
+        "cash_krw": cash,
+        "classes": {
+            "equity": rollup(lambda h: h.asset_class is AssetClass.EQUITY),
+            "bond": rollup(lambda h: h.asset_class is AssetClass.BOND),
+            "cash": rollup(lambda h: h.asset_class is AssetClass.CASH),
+            "usd_exposure": rollup(lambda h: h.usd_exposure),
+        },
+        "month_events": {
+            "contributions_krw": sum(e.krw for e in in_month if isinstance(e, Contribution)),
+            "dividends_net_krw": sum(e.net_krw for e in in_month if isinstance(e, Dividend)),
+            "accrual_krw": sum(e.krw for e in in_month if e.kind == "accrual"),
+            "buys": [{"date": e.date.isoformat(), "holding": e.holding, "krw": e.krw}
+                     for e in in_month if isinstance(e, Buy)],
+        },
+    }
+
+
+def bench_snapshot(run: Run, y: int, m: int) -> dict:
+    end = month_end(y, m)
+    return {"month": period(run.days, _prev_month_end(y, m), end).twr,
+            "ytd": period(run.days, dt.date(y - 1, 12, 31), end).twr,
+            "cumulative": period(run.days, None, end).twr}
+
+
+def snapshots(sim: dict) -> dict[str, dict]:
+    out = {}
+    for y, m in months(sim["start"], sim["end"]):
+        key = f"{y:04d}-{m:02d}"
+        portfolios = {rid: portfolio_snapshot(run, sim["allocations"][rid], sim["holdings"], y, m, sim["cutoff"])
+                      for rid, run in sim["runs"].items()}
+        out[key] = {"month": key, "start": sim["start"].isoformat(), "scenario": sim["scenario"],
+                    "complete": sim["cutoff"] >= month_end(y, m),
+                    "portfolios": {k: v for k, v in portfolios.items() if v},
+                    "benchmarks": {bid: bench_snapshot(run, y, m) for bid, run in sim["benches"].items()}}
+    return out
+
+
+def _json(o):
+    if isinstance(o, (dt.date, dt.datetime)):
+        return o.isoformat()
+    if dataclasses.is_dataclass(o):
+        return dataclasses.asdict(o)
+    raise TypeError(type(o))
+
+
+def write(sim: dict, out_dir: Path) -> list[Path]:
+    """같은 입력이면 같은 바이트를 쓴다. 이전 실행의 파일은 모두 지우고 새로 쓴다."""
+    snap_dir = out_dir / "snapshots"
+    snap_dir.mkdir(parents=True, exist_ok=True)
+    for old in snap_dir.glob("*.json"):
+        old.unlink()
+    paths = []
+    for key, snap in snapshots(sim).items():
+        path = snap_dir / f"{key}.json"
+        path.write_text(json.dumps(snap, ensure_ascii=False, indent=1, sort_keys=True, default=_json), encoding="utf-8")
+        paths.append(path)
+    with (out_dir / "ledger.jsonl").open("w", encoding="utf-8") as f:
+        for rid, run in sim["runs"].items():
+            for e in run.events:
+                f.write(json.dumps({"portfolio": rid, **dataclasses.asdict(e)}, ensure_ascii=False, default=_json) + "\n")
+    return paths
