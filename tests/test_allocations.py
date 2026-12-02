@@ -17,7 +17,7 @@ def test_fifteen_allocations_each_sum_to_100():
     assert len(ALLOCS) == 15
     for a in ALLOCS.values():
         assert sum(a.weights().values()) == pytest.approx(100)
-        assert a.effective_from == dt.date(2026, 12, 1)
+        assert a.effective_from == dt.date(2026, 11, 1)
 
 
 def test_40s_conservative_matches_the_series_example():

@@ -12,8 +12,10 @@ from dataclasses import dataclass, field
 from typing import Literal, Union
 
 from paper.model import Currency, Holding, Market
+from paper.rebalance import Bands, Policy, decide, rebalance_targets
 
 FX = "KRW=X"
+FEES_TAXES = "fees_taxes"
 CASH_KRW, CASH_USD = "cash_krw", "cash_usd"  # 분배금이 다음 불입일까지 머무는 자리
 
 
@@ -26,13 +28,58 @@ class Contribution:
 
 @dataclass(frozen=True)
 class Buy:
+    """krw는 쓴 돈 전체, fee_krw는 그중 수수료·환전 비용이다."""
     date: dt.date
     holding: str
     units: float
     price_local: float
     fx: float
     krw: float
+    fee_krw: float = 0.0
+    reason: str = "contribution"
     kind: Literal["buy"] = "buy"
+
+
+@dataclass(frozen=True)
+class Sell:
+    """krw는 비용 차감 전 매도 금액, fee_krw는 비용, gain_krw는 평균단가 기준 실현 손익이다."""
+    date: dt.date
+    holding: str
+    units: float
+    price_local: float
+    fx: float
+    krw: float
+    fee_krw: float
+    gain_krw: float
+    reason: str
+    kind: Literal["sell"] = "sell"
+
+
+@dataclass(frozen=True)
+class Tax:
+    date: dt.date
+    krw: float
+    basis: str  # "foreign_etf_gain:<연도>" | "kr_bond_etf_gain:<holding>"
+    kind: Literal["tax"] = "tax"
+
+
+@dataclass(frozen=True)
+class BandBreach:
+    date: dt.date
+    holding: str
+    target_pct: float
+    actual_pct: float
+    rule: str
+    kind: Literal["band_breach"] = "band_breach"
+
+
+@dataclass(frozen=True)
+class Rebalance:
+    """판정일(decided)의 종가로 이탈을 확인하고 date의 종가로 실행했다."""
+    date: dt.date
+    decided: dt.date
+    reason: str
+    kind: Literal["rebalance"] = "rebalance"
 
 
 @dataclass(frozen=True)
@@ -55,7 +102,7 @@ class Accrual:
     kind: Literal["accrual"] = "accrual"
 
 
-Event = Union[Contribution, Buy, Dividend, Accrual]
+Event = Union[Contribution, Buy, Sell, Dividend, Accrual, Tax, BandBreach, Rebalance]
 
 
 class Series:
@@ -83,12 +130,14 @@ class MarketData:
     dividends: dict[str, dict[dt.date, float]]
     rates: dict[str, list[tuple[dt.date, float]]]  # key → [(effective_from, 연 %)]
     tax: dict
+    costs: dict = field(default_factory=lambda: {"commission_rate": 0.0, "fx_spread_rate": 0.0})
 
     @classmethod
     def build(cls, prices, dividends, assumptions) -> "MarketData":
         rates = {k: sorted((r["effective_from"], float(r["annual_pct"])) for r in rows)
                  for k, rows in assumptions["rates"].items()}
-        return cls({s: Series(c) for s, c in prices.items() if c}, dividends, rates, assumptions["tax"])
+        return cls({s: Series(c) for s, c in prices.items() if c}, dividends, rates, assumptions["tax"],
+                   assumptions["costs"])
 
     def cutoff(self, symbols) -> dt.date:
         """모든 시리즈가 확정된 마지막 날. 이 날 이후는 계산하지 않는다."""
@@ -126,7 +175,8 @@ class Book:
     balances: dict[str, float] = field(default_factory=dict)  # 발생 처리 행(원)
     cash_krw: float = 0.0
     cash_usd: float = 0.0
-    cost_krw: dict[str, float] = field(default_factory=dict)
+    cost_krw: dict[str, float] = field(default_factory=dict)  # 평균단가 계산용 취득원가(원)
+    foreign_gains: dict[int, float] = field(default_factory=dict)  # 연도별 해외 ETF 실현 손익(원)
 
 
 @dataclass(frozen=True)
@@ -183,28 +233,38 @@ def priced_symbols(holdings: dict[str, Holding]) -> list[str]:
 
 
 def replay(run_id: str, targets: dict[str, float], holdings: dict[str, Holding], data: MarketData, *,
-           start: dt.date, start_krw: float, monthly_krw: float, end: dt.date) -> Run:
+           start: dt.date, start_krw: float, monthly_krw: float, end: dt.date,
+           policy: Policy | None = None, bands: Bands = Bands()) -> Run:
+    """policy가 None이면 매도 없이 현금흐름 리밸런싱만 한다."""
     rows = {hid: holdings[hid] for hid in targets}
+    frozen = {hid for hid, h in rows.items() if not h.sellable}
     days = trading_days(data, priced_symbols(holdings), start, end)
-    pay_days = contribution_days(days, data.prices["VOO"], data.prices["069500.KS"])
+    us_ref, kr_ref = data.prices["VOO"], data.prices["069500.KS"]
+    pay_days = contribution_days(days, us_ref, kr_ref)
 
     book, events, out = Book(), [], []
     prev_day, prev_fx, prev_values = None, None, {}
     month_accrual: dict[str, float] = {}
+    pending: tuple[str, dt.date] | None = None
 
-    for day in days:
+    for i, day in enumerate(days):
         if prev_day is not None and day.month != prev_day.month:
             _close_month(events, month_accrual, prev_day)
         fx = data.prices[FX].at(day)
         contrib, fx_part, cross_part = {}, 0.0, 0.0
+        costs = 0.0
 
         if prev_day is not None:
+            if day.year != prev_day.year:
+                costs += _settle_foreign_tax(book, events, day, prev_day.year, data.tax)
             for hid, h in rows.items():
                 if h.market is Market.ACCRUAL:
                     if book.balances.get(hid):
                         before = book.balances[hid]
-                        book.balances[hid] = before * (1 + data.rate(h.accrual_rate_key, day)) ** (
-                            (day - prev_day).days / 365)
+                        rate = data.rate(h.accrual_rate_key, day)
+                        if h.tax_class == "kr_interest":
+                            rate *= 1 - data.tax["kr_interest_rate"]
+                        book.balances[hid] = before * (1 + rate) ** ((day - prev_day).days / 365)
                         contrib[hid] = book.balances[hid] - before
                         month_accrual[hid] = month_accrual.get(hid, 0.0) + contrib[hid]
                     continue
@@ -232,7 +292,7 @@ def replay(run_id: str, targets: dict[str, float], holdings: dict[str, Holding],
                 fx_part += contrib[CASH_USD]
 
         values = _values(book, rows, data, day, fx)
-        pre_flow = sum(values.values())
+        pre_flow = sum(values.values()) + costs  # 세금은 아래에서 가치에서 빠지므로 여기서 되돌려 둔다
 
         flow = 0.0
         if day in pay_days:
@@ -242,9 +302,29 @@ def replay(run_id: str, targets: dict[str, float], holdings: dict[str, Holding],
             book.cash_krw = book.cash_usd = 0.0
             for hid, krw in water_fill({hid: values.get(hid, 0.0) for hid in rows}, targets, invest).items():
                 if krw > 0:
-                    events.append(_buy(book, rows[hid], data, day, fx, krw))
+                    buy = _buy(book, rows[hid], data, day, fx, krw, "contribution")
+                    costs += buy.fee_krw
+                    events.append(buy)
             values = _values(book, rows, data, day, fx)
 
+        paired = day in us_ref.on and day in kr_ref.on
+        if pending and paired:
+            reason, decided = pending
+            events.append(Rebalance(day, decided, reason))
+            costs += _rebalance(book, rows, targets, frozen, data, day, fx, events, reason)
+            values = _values(book, rows, data, day, fx)
+            pending = None
+
+        if policy is not None and pending is None:
+            month_ends = i + 1 < len(days) and days[i + 1].month != day.month
+            reason, found = decide(policy, values, targets, bands, day, month_ends)
+            events.extend(BandBreach(day, b.holding, b.target_pct, b.actual_pct, b.rule) for b in found)
+            if reason:
+                pending = (reason, day)
+
+        if costs:
+            contrib[FEES_TAXES] = -costs
+        pre_flow -= costs
         if prev_day is not None or flow:
             out.append(Day(day, fx, sum(prev_values.values()), pre_flow, flow, sum(values.values()), values,
                            contrib, fx_part, cross_part))
@@ -255,16 +335,84 @@ def replay(run_id: str, targets: dict[str, float], holdings: dict[str, Holding],
     return Run(run_id, dict(targets), events, out)
 
 
-def _buy(book: Book, h: Holding, data: MarketData, day: dt.date, fx: float, krw: float) -> Buy:
-    book.cost_krw[h.id] = book.cost_krw.get(h.id, 0.0) + krw
+def _fee_rate(h: Holding, costs: dict) -> float:
     if h.market is Market.ACCRUAL:
-        book.balances[h.id] = book.balances.get(h.id, 0.0) + krw
-        return Buy(day, h.id, krw, 1.0, 1.0, krw)
+        return 0.0
+    return costs["commission_rate"] + (costs["fx_spread_rate"] if h.currency is Currency.USD else 0.0)
+
+
+def _buy(book: Book, h: Holding, data: MarketData, day: dt.date, fx: float, krw: float, reason: str) -> Buy:
+    fee = krw * _fee_rate(h, data.costs)
+    net = krw - fee
+    book.cost_krw[h.id] = book.cost_krw.get(h.id, 0.0) + net
+    if h.market is Market.ACCRUAL:
+        book.balances[h.id] = book.balances.get(h.id, 0.0) + net
+        return Buy(day, h.id, net, 1.0, 1.0, krw, fee, reason)
     local = data.prices[h.ticker].at(day)
     rate = fx if h.currency is Currency.USD else 1.0
-    units = krw / (local * rate)
+    units = net / (local * rate)
     book.units[h.id] = book.units.get(h.id, 0.0) + units
-    return Buy(day, h.id, units, local, rate, krw)
+    return Buy(day, h.id, units, local, rate, krw, fee, reason)
+
+
+def _sell(book: Book, h: Holding, data: MarketData, day: dt.date, fx: float, krw: float, reason: str,
+          events: list) -> float:
+    """krw어치를 판다. 비용·세금을 뺀 현금을 cash_krw에 넣고, 비용과 즉시 내는 세금의 합을 돌려준다."""
+    fee = krw * _fee_rate(h, data.costs)
+    if h.market is Market.ACCRUAL:
+        share = krw / book.balances[h.id]
+        book.balances[h.id] -= krw
+        units, local, rate = krw, 1.0, 1.0
+    else:
+        local = data.prices[h.ticker].at(day)
+        rate = fx if h.currency is Currency.USD else 1.0
+        units = krw / (local * rate)
+        share = units / book.units[h.id]
+        book.units[h.id] -= units
+    basis = book.cost_krw.get(h.id, 0.0) * share
+    book.cost_krw[h.id] = book.cost_krw.get(h.id, 0.0) - basis
+    gain = krw - fee - basis
+    book.cash_krw += krw - fee
+    events.append(Sell(day, h.id, units, local, rate, krw, fee, gain, reason))
+    tax = 0.0
+    if h.tax_class == "foreign_etf":
+        book.foreign_gains[day.year] = book.foreign_gains.get(day.year, 0.0) + gain
+    elif h.tax_class == "kr_bond_etf" and gain > 0:
+        tax = gain * data.tax["kr_bond_etf_gain_rate"]
+        book.cash_krw -= tax
+        events.append(Tax(day, tax, f"kr_bond_etf_gain:{h.id}"))
+    return fee + tax
+
+
+def _rebalance(book, rows, targets, frozen, data, day, fx, events, reason) -> float:
+    """목표 금액으로 되돌린다. 매도를 먼저 하고, 매도 대금과 현금으로 부족한 행을 산다. 비용 합계를 돌려준다."""
+    values = _values(book, rows, data, day, fx)
+    goal = rebalance_targets(values, targets, frozen)
+    costs = 0.0
+    for hid, h in rows.items():
+        excess = values.get(hid, 0.0) - goal[hid]
+        if excess > 1e-6 and hid not in frozen:
+            costs += _sell(book, h, data, day, fx, excess, reason, events)
+    cash = book.cash_krw + book.cash_usd * fx
+    book.cash_krw = book.cash_usd = 0.0
+    need = {hid: goal[hid] - values.get(hid, 0.0) for hid in rows if goal[hid] - values.get(hid, 0.0) > 1e-6}
+    scale = min(1.0, cash / sum(need.values())) if need else 0.0
+    for hid, krw in need.items():
+        buy = _buy(book, rows[hid], data, day, fx, krw * scale, reason)
+        costs += buy.fee_krw
+        events.append(buy)
+    book.cash_krw += cash - sum(need.values()) * scale
+    return costs
+
+
+def _settle_foreign_tax(book: Book, events: list, day: dt.date, year: int, tax: dict) -> float:
+    """지난해 해외 ETF 실현 손익을 합산해 공제 후 22%를 새해 첫 거래일에 낸다."""
+    gains = book.foreign_gains.pop(year, 0.0)
+    due = max(0.0, gains - tax["foreign_etf_gain_deduction_krw"]) * tax["foreign_etf_gain_rate"]
+    if due:
+        book.cash_krw -= due
+        events.append(Tax(day, due, f"foreign_etf_gain:{year}"))
+    return due
 
 
 def _values(book: Book, rows, data, day, fx) -> dict[str, float]:

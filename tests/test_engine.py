@@ -7,10 +7,11 @@ from paper import engine
 from paper.engine import MarketData, replay, water_fill
 from paper.model import load_holdings
 from paper.returns import period, xirr
+from paper.snapshot import load_assumptions
 
 HOLDINGS = load_holdings()
 D = dt.date
-TAX = {"us_dividend_withholding_rate": 0.15, "kr_dividend_rate": 0.154}
+TAX = load_assumptions()["tax"]
 RATES = {"kr_retail_bond_rate": [(D(2020, 1, 1), 4.785)], "kr_cash_rate": [(D(2020, 1, 1), 3.0)]}
 DAYS = [D(2027, 3, 2), D(2027, 3, 3), D(2027, 3, 4), D(2027, 4, 1), D(2027, 4, 2)]
 
@@ -27,8 +28,8 @@ def data(prices=None, dividends=None, fx=None):
     return MarketData({s: engine.Series(c) for s, c in base.items()}, dividends or {}, rates, TAX)
 
 
-def run(targets, md, start_krw=1_000_000, monthly=0, start=DAYS[0], end=DAYS[-1]):
-    return replay("t", targets, HOLDINGS, md, start=start, start_krw=start_krw, monthly_krw=monthly, end=end)
+def run(targets, md, start_krw=1_000_000, monthly=0, start=DAYS[0], end=DAYS[-1], **kw):
+    return replay("t", targets, HOLDINGS, md, start=start, start_krw=start_krw, monthly_krw=monthly, end=end, **kw)
 
 
 def test_hand_calculation_usd_holding_and_accrual():

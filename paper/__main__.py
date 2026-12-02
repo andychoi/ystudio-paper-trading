@@ -15,6 +15,9 @@ def main(argv=None) -> int:
     bt = sub.add_parser("backtest", help="같은 엔진으로 과거 시작일부터 재생한다")
     bt.add_argument("--from", dest="start", type=dt.date.fromisoformat, required=True)
     bt.add_argument("--through", type=dt.date.fromisoformat)
+    cmp_ = sub.add_parser("compare", help="세 리밸런싱 정책을 같은 구간으로 비교한다")
+    cmp_.add_argument("--from", dest="start", type=dt.date.fromisoformat)
+    cmp_.add_argument("--through", type=dt.date.fromisoformat)
     args = ap.parse_args(argv)
     warnings.filterwarnings("ignore", module="yfinance")
     if args.cmd == "fetch":
@@ -40,6 +43,26 @@ def main(argv=None) -> int:
             last = run.days[-1]
             print(f"{rid:18} value={last.value:>15,.0f} twr={period(run.days, None, last.date).twr:+.4%}")
         print(f"wrote {len(paths)} snapshots and ledger.jsonl to {out.relative_to(snapshot.ROOT)}")
+    if args.cmd == "compare":
+        import json
+
+        from paper import compare, snapshot
+
+        start = args.start or snapshot.load_assumptions()["start_date"]
+        result = compare.compare(start, args.through)
+        out = snapshot.ROOT / "out" / f"compare-{start.isoformat()}.json"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(result, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+        print(f"start={result['start']} end={result['end']}  net TWR / 매도 회전율 / 최대 이탈 %p / 리밸런싱 횟수(연)")
+        for pid, row in result["portfolios"].items():
+            cells = []
+            for pol, m in row.items():
+                cells.append("-" if m is None else
+                             f"{m['net_twr']:+7.2%} {m['turnover']:5.1%} {m['max_abs_drift_pp']:5.2f} "
+                             f"{m['rebalances']:2d}({m['rebalances_per_year']:.1f})")
+            print(f"{pid:18} " + " | ".join(cells))
+        print("columns:", " | ".join(next(iter(result["portfolios"].values())).keys()))
+        print(f"wrote {out.relative_to(snapshot.ROOT)}")
     return 0
 
 

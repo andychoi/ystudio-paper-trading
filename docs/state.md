@@ -15,11 +15,14 @@
 
 ## 하루 처리 순서
 
-1. 발생 처리 행에 이자를 붙인다. 잔액 × (1 + 연이율)^(경과 일수 / 365).
+1. 발생 처리 행에 이자를 붙인다. 잔액 × (1 + 연이율)^(경과 일수 / 365). CMA는 연이율에서 이자소득세 15.4%를 뺀다.
 2. 종가로 평가한다. 달러 행은 그날 `KRW=X`로 원화 환산한다.
 3. 분배 기준일(ex-date)이면 원천징수 후 금액을 현금 자리(`cash_usd`, `cash_krw`)에 넣는다. 미국 15%, 국내 15.4%.
-4. 그날 수익(`contrib`)을 기록한다. 불입 전 평가액 − 전날 평가액과 정확히 같다.
+4. 새해 첫 거래일이면 지난해 해외 ETF 양도세를 현금에서 낸다.
 5. 불입일이면 불입금과 현금 자리 전부를 목표 대비 부족분에 비례해 매수한다. 부족분을 다 채우고 남으면 목표 비중대로 나눈다. 체결은 그날 종가와 환율이다.
+6. 전날까지 리밸런싱이 판정돼 있고 오늘이 미국·한국 공통 거래일이면 목표 비중으로 되돌린다.
+7. 정책에 따라 오늘 종가로 밴드 이탈이나 분기 점검을 판정한다. 실행은 다음 공통 거래일이다.
+8. 그날 수익(`contrib`)을 기록한다. 비용과 세금은 `fees_taxes` 행이다. 합은 (기말 평가액 − 불입) − 전날 평가액과 정확히 같다.
 
 ## ledger.jsonl
 
@@ -32,12 +35,17 @@
 | `dividend` | `holding`, `per_unit_local`, `gross_local`, `tax_local`, `net_krw`(기준일 환율) |
 | `accrual` | `holding`, `krw`. 한 달 발생 이자를 그달 마지막 거래일에 한 줄로 |
 
-매도(`sell`), 수수료, 세금 이벤트는 P4에서 더한다.
+| `sell` | `holding`, `units`, `price_local`, `fx`, `krw`(비용 차감 전), `fee_krw`, `gain_krw`(평균단가 기준), `reason` |
+| `tax` | `krw`, `basis`. `foreign_etf_gain:<연도>`는 새해 첫 거래일, `kr_bond_etf_gain:<holding>`은 매도일 |
+| `band_breach` | `holding`, `target_pct`, `actual_pct`, `rule`(`core`/`satellite`/`flat`). 판정일 종가 기준 |
+| `rebalance` | `decided`(판정일), `reason`(`band`/`quarterly`/`monthly_band`). `date`가 실행일 |
+
+`buy`에는 `fee_krw`와 `reason`(`contribution` 또는 리밸런싱 사유)이 붙는다.
 
 ## snapshots/YYYY-MM.json
 
 ```
-month, start, scenario, complete        complete는 cutoff가 그달 말일 이후일 때 true
+month, start, scenario, policy, complete   complete는 cutoff가 그달 말일 이후일 때 true
 benchmarks.{bench-sp500-krw, bench-kr-baseline}.{month, ytd, cumulative}
 portfolios.<age>-<profile>:
   as_of, fx_krw_per_usd, value_krw, value_usd, contributed_krw, gain_krw
@@ -48,7 +56,9 @@ portfolios.<age>-<profile>:
   weights.<holding>.{target_pct, actual_pct, drift_pp, value_krw}
   cash_krw.{cash_krw, cash_usd}         다음 불입일까지 머무는 분배금
   classes.{equity, bond, cash, usd_exposure}.{target_pct, actual_pct}
-  month_events.{contributions_krw, dividends_net_krw, accrual_krw, buys[]}
+  month_events.{contributions_krw, dividends_net_krw, accrual_krw, fees_krw, taxes_krw}
+  month_events.{buys[], sells[], band_breaches[], rebalances[]}
+  foreign_gain_ytd_krw                  올해 해외 ETF 실현 손익. 세금은 새해 첫 거래일에 낸다
 ```
 
 수익률은 모두 비율이다(0.0123 = 1.23%).

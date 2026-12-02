@@ -12,7 +12,7 @@ source:
 allocations:
 - age: 20s
   profile: conservative
-  effective_from: 2026-12-01
+  effective_from: 2026-11-01
   source_file: age-portfolio-20s-etf-composition-2026-11-26.md
   source_line: 11
   heading:
@@ -67,7 +67,7 @@ allocations:
     line: 23
 - age: 20s
   profile: moderate
-  effective_from: 2026-12-01
+  effective_from: 2026-11-01
   source_file: age-portfolio-20s-etf-composition-2026-11-26.md
   source_line: 25
   heading:
@@ -127,7 +127,7 @@ allocations:
     line: 38
 - age: 20s
   profile: aggressive
-  effective_from: 2026-12-01
+  effective_from: 2026-11-01
   source_file: age-portfolio-20s-etf-composition-2026-11-26.md
   source_line: 40
   heading:
@@ -187,7 +187,7 @@ allocations:
     line: 53
 - age: 30s
   profile: conservative
-  effective_from: 2026-12-01
+  effective_from: 2026-11-01
   source_file: age-portfolio-30s-etf-composition-2026-11-26.md
   source_line: 11
   heading:
@@ -242,7 +242,7 @@ allocations:
     line: 23
 - age: 30s
   profile: moderate
-  effective_from: 2026-12-01
+  effective_from: 2026-11-01
   source_file: age-portfolio-30s-etf-composition-2026-11-26.md
   source_line: 25
   heading:
@@ -302,7 +302,7 @@ allocations:
     line: 38
 - age: 30s
   profile: aggressive
-  effective_from: 2026-12-01
+  effective_from: 2026-11-01
   source_file: age-portfolio-30s-etf-composition-2026-11-26.md
   source_line: 40
   heading:
@@ -362,7 +362,7 @@ allocations:
     line: 53
 - age: 40s
   profile: conservative
-  effective_from: 2026-12-01
+  effective_from: 2026-11-01
   source_file: age-portfolio-40s-etf-composition-2026-11-26.md
   source_line: 10
   heading:
@@ -422,7 +422,7 @@ allocations:
     line: 23
 - age: 40s
   profile: moderate
-  effective_from: 2026-12-01
+  effective_from: 2026-11-01
   source_file: age-portfolio-40s-etf-composition-2026-11-26.md
   source_line: 25
   heading:
@@ -482,7 +482,7 @@ allocations:
     line: 38
 - age: 40s
   profile: aggressive
-  effective_from: 2026-12-01
+  effective_from: 2026-11-01
   source_file: age-portfolio-40s-etf-composition-2026-11-26.md
   source_line: 40
   heading:
@@ -542,7 +542,7 @@ allocations:
     line: 53
 - age: 50s
   profile: conservative
-  effective_from: 2026-12-01
+  effective_from: 2026-11-01
   source_file: age-portfolio-50s-etf-composition-2026-11-26.md
   source_line: 10
   heading:
@@ -602,7 +602,7 @@ allocations:
     line: 23
 - age: 50s
   profile: moderate
-  effective_from: 2026-12-01
+  effective_from: 2026-11-01
   source_file: age-portfolio-50s-etf-composition-2026-11-26.md
   source_line: 25
   heading:
@@ -667,7 +667,7 @@ allocations:
     line: 39
 - age: 50s
   profile: aggressive
-  effective_from: 2026-12-01
+  effective_from: 2026-11-01
   source_file: age-portfolio-50s-etf-composition-2026-11-26.md
   source_line: 41
   heading:
@@ -732,7 +732,7 @@ allocations:
     line: 55
 - age: 60s
   profile: conservative
-  effective_from: 2026-12-01
+  effective_from: 2026-11-01
   source_file: age-portfolio-60s-etf-composition-2026-11-26.md
   source_line: 10
   heading:
@@ -792,7 +792,7 @@ allocations:
     line: 23
 - age: 60s
   profile: moderate
-  effective_from: 2026-12-01
+  effective_from: 2026-11-01
   source_file: age-portfolio-60s-etf-composition-2026-11-26.md
   source_line: 25
   heading:
@@ -857,7 +857,7 @@ allocations:
     line: 39
 - age: 60s
   profile: aggressive
-  effective_from: 2026-12-01
+  effective_from: 2026-11-01
   source_file: age-portfolio-60s-etf-composition-2026-11-26.md
   source_line: 41
   heading:

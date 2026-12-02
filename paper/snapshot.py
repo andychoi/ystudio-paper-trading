@@ -9,8 +9,9 @@ from pathlib import Path
 import yaml
 
 from paper import market
-from paper.engine import (CASH_KRW, CASH_USD, Buy, Contribution, Dividend, MarketData, Run, month_end,
-                          priced_symbols, replay)
+from paper.engine import (CASH_KRW, CASH_USD, BandBreach, Buy, Contribution, Dividend, MarketData, Rebalance, Run,
+                          Sell, Tax, month_end, priced_symbols, replay)
+from paper.rebalance import Bands, Policy
 from paper.model import CONFIG, AssetClass, load_allocations, load_holdings
 from paper.returns import period, xirr
 
@@ -30,16 +31,19 @@ def simulate(start: dt.date, through: dt.date | None = None, cache: market.Cache
     cutoff = data.cutoff(priced_symbols(holdings))
     end = min(cutoff, through) if through else cutoff
     scenario = assumptions["contribution_scenario"]
+    policy = Policy(assumptions["rebalance"]["policy"])
+    bands = Bands.from_config(assumptions["rebalance"])
 
     runs = {}
     for a in load_allocations(holdings=holdings):
         age = assumptions["ages"][a.age]
         runs[a.id] = replay(a.id, a.weights(), holdings, data, start=start, start_krw=age["start_krw"],
-                            monthly_krw=age["contribution_krw"][scenario], end=end)
+                            monthly_krw=age["contribution_krw"][scenario], end=end, policy=policy, bands=bands)
     benches = {bid: replay(bid, t, holdings, data, start=start, start_krw=BENCH_START_KRW, monthly_krw=0, end=end)
                for bid, t in BENCHMARKS.items()}
     allocations = {a.id: a for a in load_allocations(holdings=holdings)}
-    return {"start": start, "end": end, "cutoff": cutoff, "scenario": scenario, "runs": runs, "benches": benches,
+    return {"start": start, "end": end, "cutoff": cutoff, "scenario": scenario, "policy": policy.value,
+            "runs": runs, "benches": benches,
             "allocations": allocations, "holdings": holdings}
 
 
@@ -122,9 +126,20 @@ def portfolio_snapshot(run: Run, allocation, holdings, y: int, m: int, cutoff: d
             "contributions_krw": sum(e.krw for e in in_month if isinstance(e, Contribution)),
             "dividends_net_krw": sum(e.net_krw for e in in_month if isinstance(e, Dividend)),
             "accrual_krw": sum(e.krw for e in in_month if e.kind == "accrual"),
-            "buys": [{"date": e.date.isoformat(), "holding": e.holding, "krw": e.krw}
+            "buys": [{"date": e.date.isoformat(), "holding": e.holding, "krw": e.krw, "reason": e.reason}
                      for e in in_month if isinstance(e, Buy)],
+            "sells": [{"date": e.date.isoformat(), "holding": e.holding, "krw": e.krw, "fee_krw": e.fee_krw,
+                       "gain_krw": e.gain_krw, "reason": e.reason} for e in in_month if isinstance(e, Sell)],
+            "band_breaches": [{"date": e.date.isoformat(), "holding": e.holding, "target_pct": e.target_pct,
+                               "actual_pct": e.actual_pct, "rule": e.rule}
+                              for e in in_month if isinstance(e, BandBreach)],
+            "rebalances": [{"date": e.date.isoformat(), "decided": e.decided.isoformat(), "reason": e.reason}
+                           for e in in_month if isinstance(e, Rebalance)],
+            "fees_krw": sum(getattr(e, "fee_krw", 0.0) for e in in_month),
+            "taxes_krw": sum(e.krw for e in in_month if isinstance(e, Tax)),
         },
+        "foreign_gain_ytd_krw": sum(e.gain_krw for e in run.events if isinstance(e, Sell) and e.date.year == y
+                                    and e.date <= end and holdings[e.holding].tax_class == "foreign_etf"),
     }
 
 
@@ -141,7 +156,7 @@ def snapshots(sim: dict) -> dict[str, dict]:
         key = f"{y:04d}-{m:02d}"
         portfolios = {rid: portfolio_snapshot(run, sim["allocations"][rid], sim["holdings"], y, m, sim["cutoff"])
                       for rid, run in sim["runs"].items()}
-        out[key] = {"month": key, "start": sim["start"].isoformat(), "scenario": sim["scenario"],
+        out[key] = {"month": key, "start": sim["start"].isoformat(), "scenario": sim["scenario"], "policy": sim["policy"],
                     "complete": sim["cutoff"] >= month_end(y, m),
                     "portfolios": {k: v for k, v in portfolios.items() if v},
                     "benchmarks": {bid: bench_snapshot(run, y, m) for bid, run in sim["benches"].items()}}

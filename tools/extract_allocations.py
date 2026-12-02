@@ -20,7 +20,7 @@ from paper.model import AGES, CONFIG, PROFILE_BY_LABEL, allocation_from_dict, lo
 DOCS = Path.home() / "project" / "briefing" / "research" / "age-planning"
 FILE = "age-portfolio-{age}-etf-composition-2026-11-26.md"
 OUT = CONFIG / "allocations.yaml"
-EFFECTIVE_FROM = dt.date(2026, 12, 1)
+EFFECTIVE_FROM = dt.date(2026, 11, 1)
 
 HEADING = re.compile(
     r"^### (보수|중립|공격) — 주식 (\d+)% / 채권 (\d+)% / 현금 (\d+)% \(달러 노출 (\d+)%\)\s*$")

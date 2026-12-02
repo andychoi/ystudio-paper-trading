@@ -2,7 +2,7 @@
 # 출처: 원 스펙 §1~§3 (andychoi/briefing research/age-planning/age-portfolio-monthly-report-script-prompts.md),
 #       docs/design.md.
 
-start_date: 2026-12-01
+start_date: 2026-11-01  # 운영자 결정 2026-12-02: 첫 라이브 리포트를 2026-11월분으로. 배분안 공개일(11-26) 이전 구간이 들어간다
 contribution_scenario: mid
 contribution_timing: monthly_lump  # 매월 1일(휴장이면 다음 거래일) 일시불. 주 단위 분할은 아직 없다.
 
