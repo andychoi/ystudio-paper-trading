@@ -24,16 +24,15 @@ class Bands:
     core_band_pp: float = 5.0
     satellite_band_rel: float = 0.25
     review_months: tuple[int, ...] = (2, 5, 8, 11)
-    reviews_from: dt.date | None = None
 
     @classmethod
-    def from_config(cls, cfg: dict, live: bool = False) -> "Bands":
+    def from_config(cls, cfg: dict) -> "Bands":
         return cls(cfg["core_threshold_pct"], cfg["core_band_pp"], cfg["satellite_band_rel"],
-                   tuple(cfg["review_months"]), cfg.get("live_reviews_from") if live else None)
+                   tuple(cfg["review_months"]))
 
     def is_review(self, day: dt.date) -> bool:
         """day가 월말일 때 분기 점검 대상인가."""
-        return day.month in self.review_months and (self.reviews_from is None or day >= self.reviews_from)
+        return day.month in self.review_months
 
 
 @dataclass(frozen=True)

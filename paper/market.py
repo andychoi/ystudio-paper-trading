@@ -45,10 +45,15 @@ class Check:
     detail: str
 
 
+# 시장 리뷰용 지수와 금리. 리포트 슬라이드 1에만 쓰고 매매·평가에는 쓰지 않는다. ^TNX는 미국 10년물 금리(%)다.
+INDICES = {"^GSPC": "XNYS", "^IXIC": "XNYS", "^KS11": "XKRX", "^TNX": "XNYS"}
+
+
 def symbols() -> dict[str, str]:
     """{심볼: 캘린더}. 환율은 거래소 캘린더 대신 FX 확정 규칙(is_final)을 쓴다."""
     out = {h.ticker: h.market.value for h in load_holdings().values() if h.market is not Market.ACCRUAL}
     out[FX] = "FX"
+    out.update(INDICES)
     return out
 
 
@@ -205,12 +210,12 @@ def fetch(now: dt.datetime, cache: Cache | None = None, gate=None, yf=None, nave
         closes = {d: v for d, v in _column(frame, "Close", sym).items() if is_final(d, calendar, now)}
         added = cache.merge("prices", sym, closes)
         divs = {}
-        if sym != FX:
+        if sym != FX and sym not in INDICES:
             divs = {d: v for d, v in _column(frame, "Dividends", sym).items() if v > 0 and is_final(d, calendar, now)}
             cache.merge("dividends", sym, divs)
         summary[sym] = {"added": added, "last": cache.last_date(sym), "source": "yahoo"}
 
-        if calendar == "XKRX":
+        if calendar == "XKRX" and sym not in INDICES:
             _cross_check_kr(sym, start, today, now, cache, naver)
         if calendar in ("XNYS", "XKRX"):
             cached = cache.read("prices", sym)

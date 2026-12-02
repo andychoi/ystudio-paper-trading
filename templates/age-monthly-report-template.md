@@ -1,51 +1,69 @@
+<!--
+연령별 월간 리포트 템플릿. paper/report.py가 월말 스냅샷으로 {{대문자}} 자리를 채운다.
+형식(섹션 순서, 제목, 고정 문구)은 이 파일에만 둔다. 이 주석은 출력에서 지워진다.
+채운 뒤 {{...}}가 남으면 생성이 실패한다.
+-->
 # {{AGE_LABEL}} 가상투자 월간 리포트 — {{YEAR}}년 {{MONTH}}월 (연령대별 포트폴리오 시리즈)
 
-**발행일:** {{ISSUED}} · **평가 기준:** {{AS_OF}} 확정 종가 · **원/달러:** {{FX_CLOSE}}
+**작성:** {{ISSUED}} · **평가 기준:** {{AS_OF}} 확정 종가 · **시뮬레이션 기간:** {{PERIOD}} · **원/달러:** {{FX_CLOSE}}
 
 > {{AGE_LABEL}}편 예시 배분(보수·중립·공격 3안)을 같은 규칙으로 가상 운용한 결과다. 시작금액과 월 불입은 추정치다. 실제 매매가 아니다.
 > 본 자료는 교육·정보 제공 목적의 리서치이며 투자 조언이 아닙니다. 제시된 배분은 예시이며, 개인의 투자목적·재산상황·경험에 따라 달라집니다. 과거 실적은 미래 수익을 보장하지 않습니다.
 
 {{START_NOTE}}
 
-## §0 핵심 결론
+## 핵심 결론
 
 {{EXEC_SUMMARY}}
 
 ## 슬라이드 맵
 
-1. 수익률 — {{RETURNS_HEADLINE}}
-2. 기준선 비교 — {{BENCHMARK_HEADLINE}}
-3. 환율 효과 — {{FX_HEADLINE}}
-4. 수익률의 원인 — {{DRIVERS_HEADLINE}}
-5. 비중 이탈과 리밸런싱(비중 재조정) — {{DRIFT_HEADLINE}}
-6. 가정이 바뀌면 — {{SENSITIVITY_HEADLINE}}
-7. 전망 — {{OUTLOOK_HEADLINE}}
-8. 조정 제안과 다음 판단일 — {{ADJUSTMENT_HEADLINE}}
+1. 그달 시장 — {{MARKET_HEADLINE}}
+2. 3개 성향 성적표 — {{RETURNS_HEADLINE}}
+3. 수익률은 어디에서 왔나 — {{ATTRIBUTION_HEADLINE}}
+4. 기준선과 비교하면 — {{BENCHMARK_HEADLINE}}
+5. 환율이 수익률을 얼마나 바꿨나 — {{FX_HEADLINE}}
+6. 흔들림은 어느 정도였나 — {{RISK_HEADLINE}}
+7. 비중은 얼마나 틀어졌고 무엇을 되돌렸나 — {{DRIFT_HEADLINE}}
+8. 무엇이 끌고 무엇이 눌렀나 — {{DRIVERS_HEADLINE}}
+9. 전망, 단기와 장기 — {{OUTLOOK_HEADLINE}}
+10. 다음 달 무엇을 바꾸나 — {{ADJUSTMENT_HEADLINE}}
+11. 다음 판단일 — {{NEXT_HEADLINE}}
 
 ---
 
-## §1 수익률 — {{RETURNS_HEADLINE}}
+## 슬라이드 1 — 그달 시장: {{MARKET_HEADLINE}}
+
+{{MARKET_REVIEW}}
+
+## 슬라이드 2 — 3개 성향 성적표: {{RETURNS_HEADLINE}}
 
 {{RETURNS_TABLE}}
 
 - 수익률은 시간가중수익률(TWR, 불입 시점과 크기의 영향을 뺀 운용 성과)이다. 비용과 세금을 뺀 값이다.
 - 원금 대비 손익은 평가액에서 누적 불입액을 뺀 금액이다.
 
-## §2 기준선 비교 — {{BENCHMARK_HEADLINE}}
+## 슬라이드 3 — 수익률은 어디에서 왔나: {{ATTRIBUTION_HEADLINE}}
+
+{{ATTRIBUTION}}
+
+- 행별 기여는 날마다 계산해 이어 붙인 값이라 합이 이번 달 수익률과 정확히 같다. 불입은 수익률에 들어가지 않으므로 현금흐름 효과 항목은 없다.
+
+## 슬라이드 4 — 기준선과 비교하면: {{BENCHMARK_HEADLINE}}
 
 {{BENCHMARK}}
 
 - S&P 500 원화 환산은 VOO 100%에 분배금을 원천징수 후 재투자한 값이다. 원화 기준선은 개인투자용 국채 10년 100%다. 둘 다 같은 날 시작해 같은 엔진으로 계산했다.
 
-## §3 환율 효과 — {{FX_HEADLINE}}
+## 슬라이드 5 — 환율이 수익률을 얼마나 바꿨나: {{FX_HEADLINE}}
 
 {{FX_EFFECT}}
 
-## §4 수익률의 원인 — {{DRIVERS_HEADLINE}}
+## 슬라이드 6 — 흔들림은 어느 정도였나: {{RISK_HEADLINE}}
 
-{{RETURN_DRIVERS}}
+{{RISK_METRICS}}
 
-## §5 비중 이탈과 리밸런싱(비중 재조정) — {{DRIFT_HEADLINE}}
+## 슬라이드 7 — 비중은 얼마나 틀어졌고 무엇을 되돌렸나: {{DRIFT_HEADLINE}}
 
 {{DRIFT_TABLE}}
 
@@ -53,32 +71,40 @@
 
 {{REBALANCE}}
 
-- 규칙은 5/25 법칙이다. 목표 20% 이상인 행은 절대 ±5%p, 20% 미만인 행은 목표의 상대 ±25%를 벗어나면 다음 미국·한국 공통 거래일 종가로 되돌린다. 매일 종가로 확인한다.
+- 규칙은 5/25 법칙이다. 목표 20% 이상인 행은 절대 ±5%p, 20% 미만인 행은 목표의 상대 ±25%를 벗어나면 다음 미국·한국 공통 거래일 종가로 되돌린다. 매일 종가로 확인한다. 분기 점검월(2·5·8·11월) 말에는 이탈이 없어도 목표 비중으로 되돌린다.
 - 이탈 발생으로 실행하는 것이지, 상승이나 하락을 예상해서 실행하는 것이 아니다.
 
 {{QUARTERLY_REVIEW}}
 
-## §6 가정이 바뀌면 — {{SENSITIVITY_HEADLINE}}
+## 슬라이드 8 — 무엇이 끌고 무엇이 눌렀나: {{DRIVERS_HEADLINE}}
 
-{{SENSITIVITY_TABLE}}
+{{RETURN_DRIVERS}}
 
-## §7 전망 — {{OUTLOOK_HEADLINE}}
+## 슬라이드 9 — 전망, 단기와 장기: {{OUTLOOK_HEADLINE}}
 
 {{OUTLOOK}}
 
-## §8 조정 제안과 다음 판단일 — {{ADJUSTMENT_HEADLINE}}
+## 슬라이드 10 — 다음 달 무엇을 바꾸나: {{ADJUSTMENT_HEADLINE}}
 
 {{ADJUSTMENT}}
+
+## 슬라이드 11 — 다음 판단일: {{NEXT_HEADLINE}}
 
 {{NEXT_DECISION}}
 
 ---
 
-## 부록 A. 가정과 한계
+## 부록 A. 가정이 바뀌면
+
+{{SENSITIVITY_TABLE}}
+
+## 부록 B. 가정과 한계
 
 {{ASSUMPTIONS}}
 
-## 부록 B. 검증 대조표
+- 리스크 지표는 시작일부터 그달 말까지의 값이다. 변동성은 일별 수익률 표준편차 × √252다. 최대낙폭은 수익률 지수의 고점 대비 최대 하락률이다(불입이 낙폭을 가리지 않도록 평가액이 아니라 지수로 잰다). 샤프지수는 원화 기준선 대비 초과수익률을 변동성으로 나눈 값이다. 베타와 추적오차는 S&P 500 원화 환산 대비 주간 수익률로 잰다. 한국과 미국은 장 시간이 달라 일별로 재면 베타가 낮게 나오기 때문이다. 주간 표본이 12주 미만이면 샤프·베타·추적오차를 싣지 않는다.
+
+## 부록 C. 검증 대조표
 
 {{DATA_CHECKS}}
 

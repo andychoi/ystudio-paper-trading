@@ -6,7 +6,7 @@
 |---|---|---|
 | 라이브 | `uv run python -m paper simulate [--through YYYY-MM-DD]` | `out/live/` |
 | 백테스트 | `uv run python -m paper backtest --from YYYY-MM-DD [--through ...]` | `out/backtest-<시작일>/` |
-| 월간 리포트 | `uv run python -m paper report --month YYYY-MM` | `reports/age-portfolio-monthly-<연령>-YYYY-MM.md`, `.facts.json` |
+| 월간 리포트 | `uv run python -m paper report --month YYYY-MM` | `reports/<연도>/age-portfolio-monthly-<연령>-YYYY-MM.md`, `.facts.json` |
 | 백테스트 리포트 | `uv run python -m paper report --backtest backtest-<시작일>` | `reports/backtest/` |
 
 ## 계산 범위
@@ -46,7 +46,7 @@
 ## snapshots/YYYY-MM.json
 
 ```
-month, start, scenario, policy, cost_scenario, complete   complete는 cutoff가 그달 말일 이후일 때 true
+month, start, scenario, policy, cost_scenario, complete, live   live는 live_from 이후 달   complete는 cutoff가 그달 말일 이후일 때 true
 benchmarks.{bench-sp500-krw, bench-kr-baseline}.{month, ytd, cumulative}
 portfolios.<age>-<profile>:
   as_of, fx_krw_per_usd, value_krw, value_usd, contributed_krw, gain_krw
@@ -63,9 +63,12 @@ portfolios.<age>-<profile>:
   financial_income_ytd_krw              올해 이자·배당 세전 합(개인투자용 국채 제외). 종합과세 기준 점검용
   sensitivity.<case>.{value_krw, gain_krw, contributed_krw, twr_cumulative, fees_krw}
                                         case는 contribution_low/high, costs_low/high. 나머지 조건은 기본값
+  risk.{sample_days, sample_weeks, volatility, max_drawdown, sharpe, beta, tracking_error}
+                                        시작일부터 그달 말까지. 표본 부족이면 null. benchmarks.<id>.risk도 같다
   pending_rebalances[]                  월말까지 판정됐지만 월말 뒤에 실행되는 리밸런싱. {decided, reason, executes_on, executed}
   foreign_gain_ytd_krw                  올해 해외 ETF 실현 손익. 세금은 새해 첫 거래일에 낸다
 markets.<holding>.{ticker, close, prev_close, change}   그달 현지 종가 변화(분배 제외). markets.fx는 KRW=X
+markets.indices.<^GSPC|^IXIC|^KS11|^TNX>.{close, prev_close, change, change_pp, as_of}   시장 리뷰용
 policy_comparison                       분기 점검월에만. <portfolio>.<정책>의 compare 지표(시작일부터 그달 말까지)
 ```
 

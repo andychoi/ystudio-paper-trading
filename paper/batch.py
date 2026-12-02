@@ -69,7 +69,12 @@ def run(now: dt.datetime | None = None, fetch=market.fetch, out_dir: Path = snap
     log(f"report ok {month} " + " ".join(p.name for p in paths))
 
     files = [f for p in paths for f in (p, p.with_suffix(".facts.json"))]
-    result["publish"] = publish.publish(files, briefing_dir, f"age-planning monthly {month}", push=push)
+    try:
+        result["publish"] = publish.publish(files, briefing_dir / month[:4], f"age-planning monthly {month}", push=push)
+    except publish.PublishError as e:
+        log(f"publish failed: {e}")
+        result["status"] = "publish_failed"
+        return result
     pub = result["publish"]
     log(f"publish {'commit ' + pub['commit'] if pub['commit'] else 'no change'} "
         f"files={len(pub['changed'])} pushed={pub['pushed']}")

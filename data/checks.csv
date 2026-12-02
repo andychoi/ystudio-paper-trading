@@ -3,3 +3,26 @@ date,symbol,kind,detail
 2026-07-17,069500.KS,missing_bar,XKRX session without a Yahoo close
 2026-07-17,114820.KS,calendar_mismatch,XKRX session with no bar in yahoo or naver
 2026-07-17,114820.KS,missing_bar,XKRX session without a Yahoo close
+2026-07-17,^KS11,missing_bar,XKRX session without a Yahoo close
+2026-12-02,^KS11,missing_bar,XKRX session without a Yahoo close
+2026-11-09,KRW=X,fx_gap,yahoo 1362.699951 naver 매매기준율 1342.0
+2026-11-02,KRW=X,fx_gap,yahoo 1325.52002 naver 매매기준율 1346.0
+2026-08-19,KRW=X,fx_gap,yahoo 1413.579956 naver 매매기준율 1390.0
+2026-06-08,KRW=X,fx_gap,yahoo 1554.47998 naver 매매기준율 1527.8
+2026-06-05,KRW=X,fx_gap,yahoo 1533.069946 naver 매매기준율 1559.5
+2026-06-02,KRW=X,fx_gap,yahoo 1511.27002 naver 매매기준율 1535.0
+2026-05-06,KRW=X,fx_gap,yahoo 1473.959961 naver 매매기준율 1449.0
+2026-03-13,KRW=X,fx_gap,yahoo 1470.579956 naver 매매기준율 1499.0
+2026-03-03,KRW=X,fx_gap,yahoo 1452.27002 naver 매매기준율 1480.0
+2026-02-27,KRW=X,fx_gap,yahoo 1432.319946 naver 매매기준율 1466.5
+2026-01-30,KRW=X,fx_gap,yahoo 1428.76001 naver 매매기준율 1452.0
+2025-12-24,KRW=X,fx_gap,yahoo 1478.670044 naver 매매기준율 1450.0
+2025-10-02,KRW=X,fx_gap,yahoo 1401.819946 naver 매매기준율 1424.7
+2025-06-17,KRW=X,fx_gap,yahoo 1357.780029 naver 매매기준율 1379.5
+2025-05-12,KRW=X,fx_gap,yahoo 1395.170044 naver 매매기준율 1420.5
+2025-05-07,KRW=X,fx_gap,yahoo 1374.77002 naver 매매기준율 1398.5
+2025-05-02,KRW=X,fx_gap,yahoo 1435.099976 naver 매매기준율 1382.0
+2025-04-11,KRW=X,fx_gap,yahoo 1452.040039 naver 매매기준율 1427.2
+2025-04-09,KRW=X,fx_gap,yahoo 1486.130005 naver 매매기준율 1454.5
+2025-03-20,KRW=X,fx_gap,yahoo 1443.390015 naver 매매기준율 1466.5
+2024-12-06,KRW=X,fx_gap,yahoo 1399.98999 naver 매매기준율 1424.0

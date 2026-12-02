@@ -34,7 +34,9 @@ uv run pytest
 모두 `config/assumptions.yaml`이다.
 
 - 시작금액·월 불입: `ages.<연령>.start_krw`, `contribution_krw`, 기본 시나리오 `contribution_scenario`.
-- 리밸런싱: `rebalance.policy`(`daily_5_25_plus_quarterly`, `monthly_flat_5`, `quarterly_fixed`), 밴드 폭, `review_months`, `live_reviews_from`.
+- 리밸런싱: `rebalance.policy`(`daily_5_25_plus_quarterly`, `monthly_flat_5`, `quarterly_fixed`), 밴드 폭, `review_months`.
+- 시작일과 라이브 전환: `start_date`(2025-01-01), `live_from`(2026-12-01). 그 전 달 리포트는 백테스트로 표기한다.
+- 월별 시장 메모(선택): `inputs/monthly/YYYY-MM.yaml`의 `notes`, `views`. 항목마다 `source`가 있어야 한다.
 - 비용: `costs.scenario`(`low`, `base`, `high`)와 각 요율.
 - 게시: `publish.briefing_dir`, `publish.push`.
 

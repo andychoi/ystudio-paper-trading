@@ -23,6 +23,8 @@ from paper.snapshot import ROOT, load_assumptions
 TEMPLATES = ROOT / "templates"
 REPORTS = ROOT / "reports"
 INPUTS = ROOT / "inputs" / "quarterly"
+MONTHLY_INPUTS = ROOT / "inputs" / "monthly"
+INDEX_LABEL = {"^GSPC": "S&P 500", "^IXIC": "나스닥 종합", "^KS11": "KOSPI", "^TNX": "미국 10년물 금리"}
 CHECKS = ROOT / "data" / "checks.csv"
 
 AGE_LABEL = {"20s": "20대", "30s": "30대", "40s": "40대", "50s": "50대", "60s": "60대 이상"}
@@ -78,12 +80,13 @@ class Facts:
         return display
 
     def pct(self, name, label, ratio, basis, signed=True, digits=2) -> str:
-        v = round(ratio * 100, digits)
-        return self._add(name, label, v, "%", f"{v:+.{digits}f}%" if signed else f"{v:.{digits}f}%", basis)
+        v = round(ratio * 100, digits) + 0.0  # -0.0 방지
+        return self._add(name, label, v, "%", f"{v:+.{digits}f}%" if signed and v else f"{v:.{digits}f}%", basis)
 
     def pp(self, name, label, value, basis, signed=True) -> str:
-        v = round(value, 2)
-        return self._add(name, label, v, "%p", f"{v:+.2f}%p" if signed else f"{v:.2f}%p", basis)
+        digits = 3 if 0 < abs(value) < 0.005 else 2  # 0.00%p로 보이는 작은 값도 부호와 크기가 보이게
+        v = round(value, digits)
+        return self._add(name, label, v, "%p", f"{v:+.{digits}f}%p" if signed and v else f"{abs(v) if not v else v:.{digits}f}%p", basis)
 
     def won(self, name, label, krw, basis, signed=False, verdict="✅") -> str:
         v = round(krw)
@@ -149,6 +152,7 @@ def _iso(s: str) -> dt.date:
 
 
 def render(template: str, values: dict[str, str]) -> str:
+    template = re.sub(r"<!--.*?-->\n?", "", template, flags=re.S)
     out = re.sub(r"\{\{([A-Z_]+)\}\}", lambda m: values.get(m.group(1), m.group(0)), template)
     return re.sub(r"\n{3,}", "\n\n", out)
 
@@ -158,6 +162,18 @@ def _data_checks(y: int, m: int, path: Path = CHECKS) -> list[dict]:
         return []
     with path.open(encoding="utf-8") as f:
         return [r for r in csv.DictReader(f) if r["date"][:7] == f"{y:04d}-{m:02d}"]
+
+
+def _monthly_inputs(key: str) -> dict | None:
+    """선택 입력. 그달 매크로·실적 메모(notes)와 엇갈리는 견해(views). 항목마다 출처가 있어야 한다."""
+    path = MONTHLY_INPUTS / f"{key}.yaml"
+    if not path.exists():
+        return None
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    for item in data.get("notes", []) + data.get("views", []):
+        if not item.get("source"):
+            raise ReportError(f"{path.name}의 항목에 source가 없다: {item}")
+    return data
 
 
 def _quarterly_inputs(key: str) -> dict:
@@ -190,14 +206,18 @@ def build(snap: dict, age: str, assumptions: dict | None = None, holdings=None,
     age_cfg = assumptions["ages"][age]
     scenario = snap["scenario"]
     v: dict[str, str] = {"AGE_LABEL": AGE_LABEL[age], "YEAR": str(y), "MONTH": str(m)}
+    live = snap.get("live", True)
     issued = dt.date(y + (m == 12), m % 12 + 1, 2)
-    v["ISSUED"] = f"{issued.year}년 {_md(issued)}"
+    v["ISSUED"] = f"{issued.year}년 {_md(issued)}" if live else "백테스트 소급 작성"
     v["AS_OF"] = F.date("as_of", "평가 기준일(확정 종가)", as_of, "월말 마지막 거래일")
+    v["PERIOD"] = f"{start.year}년 {_md(start)} ~ {y}년 {_md(_iso(as_of))}" + ("" if live else " (백테스트)")
+    monthly_in = _monthly_inputs(snap["month"])
 
     fx = snap["markets"]["fx"]
     v["FX_CLOSE"] = F.rate("fx_close", "월말 원/달러", fx["close"], "Yahoo KRW=X 월말 종가")
 
     # 수익률
+    first_year = start.year == y
     ret_rows = []
     for p in PROFILES:
         s, n = ports[p], p.value
@@ -209,14 +229,15 @@ def build(snap: dict, age: str, assumptions: dict | None = None, holdings=None,
             F.won(f"{n}.gain", f"{label[p]} 원금 대비 손익", s["gain_krw"], "평가액 − 누적 불입", signed=True),
             F.pct(f"{n}.return_month_krw", f"{label[p]} 이번 달 수익률(원화)", r["month"]["krw"], "일별 TWR 연결"),
             F.pct(f"{n}.return_month_usd", f"{label[p]} 이번 달 수익률(달러)", r["month"]["usd"], "평가액 ÷ 환율의 일별 TWR"),
-            F.pct(f"{n}.return_ytd_krw", f"{label[p]} 연초 대비 수익률(원화)", r["ytd"]["krw"], "일별 TWR 연결"),
+            *([] if first_year else [F.pct(f"{n}.return_ytd_krw", f"{label[p]} 연초 대비 수익률(원화)", r["ytd"]["krw"], "일별 TWR 연결")]),
             F.pct(f"{n}.return_cum_krw", f"{label[p]} 누적 수익률(원화)", r["cumulative"]["krw"], "시작일부터 일별 TWR 연결"),
             F.pct(f"{n}.return_cum_usd", f"{label[p]} 누적 수익률(달러)", r["cumulative"]["usd"], "시작일부터 달러 TWR"),
         ])
-    v["RETURNS_TABLE"] = _table(["성향", "평가액", "누적 불입", "원금 대비 손익", "이번 달(원화)", "이번 달(달러)",
-                                 "연초 대비(원화)", "누적(원화)", "누적(달러)"], ret_rows)
-    if start.year == y:
-        v["RETURNS_TABLE"] += f"\n\n- {y}년의 연초 대비는 가상투자 시작일({_md(start)}) 이후다."
+    cum_head = ["누적=연초 대비(원화)", "누적(달러)"] if first_year else ["연초 대비(원화)", "누적(원화)", "누적(달러)"]
+    v["RETURNS_TABLE"] = _table(["성향", "평가액", "누적 불입", "원금 대비 손익", "이번 달(원화)", "이번 달(달러)", *cum_head],
+                                ret_rows)
+    if first_year:
+        v["RETURNS_TABLE"] += f"\n\n- 시작 연도라 연초 대비가 누적과 같다(시작일 {y}년 {_md(start)})."
     month_ret = {p: ports[p]["returns"]["month"]["krw"] for p in PROFILES}
     best, worst = max(PROFILES, key=month_ret.get), min(PROFILES, key=month_ret.get)
     disp = {p: F.rows[f"{F.prefix}.{p.value}.return_month_krw"].display for p in PROFILES}
@@ -233,10 +254,14 @@ def build(snap: dict, age: str, assumptions: dict | None = None, holdings=None,
     for bid, b in bench.items():
         key = bid.removeprefix("bench-").replace("-", "_")
         bdisp[bid] = (F.pct(f"bench.{key}.month", f"{BENCH_LABEL[bid]} 이번 달", b["month"], "같은 엔진, 1억원 일시 투자"),
+                      *([] if first_year else [F.pct(f"bench.{key}.ytd", f"{BENCH_LABEL[bid]} 연초 대비", b["ytd"], "같은 엔진, 전년말부터")]),
                       F.pct(f"bench.{key}.cum", f"{BENCH_LABEL[bid]} 누적", b["cumulative"], "같은 엔진, 시작일부터"))
-    rows = [[label[p], disp[p], F.rows[f"{F.prefix}.{p.value}.return_cum_krw"].display] for p in PROFILES]
+    rows = [[label[p], disp[p],
+             *([] if first_year else [F.rows[f"{F.prefix}.{p.value}.return_ytd_krw"].display]),
+             F.rows[f"{F.prefix}.{p.value}.return_cum_krw"].display] for p in PROFILES]
     rows += [[BENCH_LABEL[bid], *bdisp[bid]] for bid in bench]
-    v["BENCHMARK"] = _table(["구분", "이번 달(원화)", "누적(원화)"], rows)
+    v["BENCHMARK"] = _table(["구분", "이번 달(원화)", *(["누적=연초 대비(원화)"] if first_year else ["연초 대비(원화)", "누적(원화)"])],
+                            rows)
     sp, kr = bench["bench-sp500-krw"]["month"], bench["bench-kr-baseline"]["month"]
     above_sp = sum(month_ret[p] > sp for p in PROFILES)
     above_kr = sum(month_ret[p] > kr for p in PROFILES)
@@ -287,6 +312,73 @@ def build(snap: dict, age: str, assumptions: dict | None = None, holdings=None,
     lines.append("- 개인투자용 국채와 원화 CMA·MMF는 가격이 없고 약정 이자로만 쌓인다(CMA는 이자소득세 15.4% 차감 후).")
     v["RETURN_DRIVERS"] = "\n".join(lines)
     v["DRIVERS_HEADLINE"] = f"{_j(names[big], '이/가')} 한 달 {F.rows[f'{F.prefix}.move.{big}'].display}로 가장 크게 움직였다"
+
+    # 시장
+    idx = snap["markets"].get("indices", {})
+    mrows = []
+    for sym, x in idx.items():
+        key = sym.lstrip("^").lower()
+        if sym == "^TNX":
+            mrows.append([INDEX_LABEL[sym], F.pct(f"mkt.{key}.close", f"{INDEX_LABEL[sym]} 월말", x["close"] / 100, f"Yahoo {sym}", signed=False),
+                          F.pp(f"mkt.{key}.change", f"{INDEX_LABEL[sym]} 월간 변화", x["change_pp"], f"Yahoo {sym} 월말 − 전월말")])
+        else:
+            mrows.append([INDEX_LABEL[sym], f"{x['close']:,.2f}",
+                          F.pct(f"mkt.{key}.change", f"{INDEX_LABEL[sym]} 월간 변화", x["change"], f"Yahoo {sym} 월말 ÷ 전월말 − 1")])
+    mrows.append(["원/달러", v["FX_CLOSE"], F.pct("fx_change", "원/달러 월간 변화율", fx["change"], "월말 ÷ 전월말 − 1")])
+    notes = [f"- {n['text']} (출처: {n['source']})" for n in (monthly_in or {}).get("notes", [])]
+    v["MARKET_REVIEW"] = _table(["지표", "월말", "월간 변화"], mrows) + "\n\n" + ("\n".join(notes) if notes else
+        "- 지수와 금리는 Yahoo 월말 확정 종가다. 그달 매크로 사건과 실적 흐름은 이 리포트에서 따로 정리하지 않았다.")
+    heads = [f"{INDEX_LABEL[s_]} {F.rows[f'{F.prefix}.mkt.{s_.lstrip(chr(94)).lower()}.change'].display}"
+             for s_ in ("^GSPC", "^KS11") if s_ in idx]
+    v["MARKET_HEADLINE"] = ", ".join(heads + [f"원/달러 {F.rows[f'{F.prefix}.fx_change'].display}"])
+
+    # 기여도
+    keys = [h for h in held] + [k for k in ("cash_krw", "cash_usd", "fees_taxes")
+                                if any(k in ports[p]["attribution_month"]["by_holding"] for p in PROFILES)]
+    extra = {"cash_krw": "대기 분배금(원화)", "cash_usd": "대기 분배금(달러, 환율 변화)", "fees_taxes": "비용·세금"}
+    arows = []
+    for k in keys:
+        cells = [names.get(k, extra.get(k, k))]
+        for p in PROFILES:
+            c = ports[p]["attribution_month"]["by_holding"].get(k)
+            cells.append("-" if c is None else F.pp(f"{p.value}.attr.{k}", f"{label[p]} {cells[0]} 기여", 100 * c,
+                                                     "일별 기여를 누적 성장률로 연결"))
+        arows.append(cells)
+    arows.append(["**합계 = 이번 달 수익률**", *(f"**{disp[p]}**" for p in PROFILES)])
+    v["ATTRIBUTION"] = _table(["행", *(f"{label[p]}(%p)" for p in PROFILES)], arows)
+    mod = {k: c for k, c in first["attribution_month"]["by_holding"].items() if k in names}
+    top, low = max(mod, key=mod.get), min(mod, key=mod.get)
+    v["ATTRIBUTION_HEADLINE"] = (f"중립안은 {names[top]} {F.rows[f'{F.prefix}.moderate.attr.{top}'].display}가 가장 크게 더했고 "
+                                 f"{names[low]} {F.rows[f'{F.prefix}.moderate.attr.{low}'].display}가 가장 크게 뺐다")
+
+    # 리스크
+    rk = {p: ports[p]["risk"] for p in PROFILES}
+    sample = rk[Profile.MODERATE]
+
+    def cell(name, lbl, x, basis, kind="pct"):
+        if x is None:
+            return "표본 부족"
+        if kind == "num":
+            return F._add(name, lbl, round(x, 2), "배", f"{x:.2f}", basis)
+        return F.pct(name, lbl, x, basis, signed=kind == "signed")
+
+    rrows = []
+    for who, risk_, n in [*((label[p], rk[p], p.value) for p in PROFILES),
+                          ("S&P 500 원화 환산", bench["bench-sp500-krw"].get("risk"), "bench.sp500_krw"),
+                          ("원화 기준선", bench["bench-kr-baseline"].get("risk"), "bench.kr_baseline")]:
+        if not risk_:
+            continue
+        rrows.append([who,
+                      cell(f"{n}.vol", f"{who} 변동성(연율)", risk_["volatility"], "일별 수익률 표준편차 × √252"),
+                      cell(f"{n}.mdd", f"{who} 최대낙폭", risk_["max_drawdown"], "수익률 지수 고점 대비", "signed"),
+                      cell(f"{n}.sharpe", f"{who} 샤프지수", risk_["sharpe"], "원화 기준선 대비 초과수익 ÷ 변동성", "num"),
+                      cell(f"{n}.beta", f"{who} 베타", risk_["beta"], "주간 수익률, S&P 500 원화 환산 대비", "num"),
+                      cell(f"{n}.te", f"{who} 추적오차(연율)", risk_["tracking_error"], "주간 초과수익률 표준편차 × √52")])
+    v["RISK_METRICS"] = (f"시작일부터 이번 달 말까지 {sample['sample_days']}거래일, 주간 표본 {sample['sample_weeks']}주다.\n\n"
+                         + _table(["구분", "변동성(연율)", "최대낙폭", "샤프지수", "베타", "추적오차"], rrows))
+    lo_vol = min(PROFILES, key=lambda p: rk[p]["volatility"] or 9)
+    v["RISK_HEADLINE"] = (f"변동성은 {label[lo_vol]}이 가장 낮고({F.rows[f'{F.prefix}.{lo_vol.value}.vol'].display}), "
+                          f"공격안 최대낙폭은 {F.rows[f'{F.prefix}.aggressive.mdd'].display}") if rk[lo_vol]["volatility"] else "표본 부족"
 
     # 이탈과 리밸런싱
     drift_rows = []
@@ -360,7 +452,7 @@ def build(snap: dict, age: str, assumptions: dict | None = None, holdings=None,
 
     # 분기 점검
     if snap.get("policy_comparison"):
-        q = quarterly if quarterly is not None else _quarterly_inputs(snap["month"])
+        q = quarterly if quarterly is not None else (_quarterly_inputs(snap["month"]) if live else None)
         v["QUARTERLY_REVIEW"] = _quarterly_section(F, q, snap["policy_comparison"], age, label, assumptions)
     else:
         nxt = _next_review(y, m, assumptions)
@@ -419,12 +511,20 @@ def build(snap: dict, age: str, assumptions: dict | None = None, holdings=None,
     inside = fxc["trigger_low"] <= fx_now <= fxc["trigger_high"]
     trig = (f"원/달러 트리거({fxc['trigger_low']:,}원 하회 또는 {fxc['trigger_high']:,}원 상회)는 "
             + ("발동하지 않았다." if inside else "발동했다. 분기 점검 전이라도 배분 전제를 다시 본다."))
-    v["OUTLOOK"] = "\n".join([
-        "- **단기.** 이번 달 움직임은 위 §1~§4의 확정 수치가 전부다. 이 리포트는 시장 방향을 새로 전망하지 않고, 다음 달 수익률을 예상하지 않는다.",
+    views = [f"- **{x['side']}.** {x['summary']} (출처: {x['source']})" for x in (monthly_in or {}).get("views", [])]
+    if not live:
+        v["OUTLOOK"] = "\n".join([
+            "- 백테스트 구간이라 당시의 전망은 싣지 않는다. 시리즈 전망과 트리거(원/달러 1,280원·1,410원)는 2026년 11월 기준이라 이 시점에 적용하지 않는다.",
+            f"- 참고로 월말 원/달러 {_j(v['FX_CLOSE'], '은/는')} 시리즈 기준 1,343원 대비 {_j(base_gap, '이다/다')}.",
+        ])
+        v["OUTLOOK_HEADLINE"] = "백테스트 구간, 당시 전망 없음"
+    else:
+        v["OUTLOOK"] = "\n".join(views + [
+        "- **단기.** 이번 달 움직임은 슬라이드 1~8의 확정 수치가 전부다. 이 리포트는 시장 방향을 새로 전망하지 않고, 다음 달 수익률을 예상하지 않는다.",
         f"- **장기.** 배분의 전제는 시리즈 문서(2026-11-26 기준)의 범위·규칙·재검토 조건이다. 월말 원/달러 {_j(v['FX_CLOSE'], '은/는')} 시리즈 기준 1,343원 대비 {_j(base_gap, '이다/다')}. {trig}",
         "- 전망 수치(환율 범위, 한미 금리, 국고채 금리)와 엇갈리는 견해는 분기 점검월 리포트에서 갱신한다.",
-    ])
-    v["OUTLOOK_HEADLINE"] = "새 전망 없음, 원/달러 트리거 " + ("미발동" if inside else "발동")
+        ])
+        v["OUTLOOK_HEADLINE"] = "새 전망 없음, 원/달러 트리거 " + ("미발동" if inside else "발동")
 
     # 조정 제안
     adj = []
@@ -455,18 +555,17 @@ def build(snap: dict, age: str, assumptions: dict | None = None, holdings=None,
     nxt = _next_review(y, m, assumptions)
     eq = {p: ports[p]["classes"]["equity"] for p in PROFILES}
     eq_gap = max(abs(x["actual_pct"] - x["target_pct"]) for x in eq.values())
+    v["NEXT_HEADLINE"] = f"다음 분기 점검은 {nxt.year}년 {_md(nxt)} 평가"
     v["NEXT_DECISION"] = "\n".join([
-        "**다음 판단일과 트리거.**",
-        "",
         f"- 다음 분기 점검: {F.date('next_review', '다음 분기 점검 평가일(월말)', nxt.isoformat(), '분기 점검월 2·5·8·11월 말')} 평가, 다음 공통 거래일 실행.",
-        f"- 매일 종가: 10개 행 5/25 밴드. 원/달러 {fxc['trigger_low']:,}원 하회 또는 {fxc['trigger_high']:,}원 상회.",
+        "- 매일 종가: 10개 행 5/25 밴드." + (f" 원/달러 {fxc['trigger_low']:,}원 하회 또는 {fxc['trigger_high']:,}원 상회." if live else ""),
         f"- 주식 비중 ±5%p: 이번 달 3안 중 가장 큰 이탈 {F.pp('equity_gap_max', '주식 비중 목표 대비 최대 이탈(3안)', eq_gap, '자산군 집계 월말 − 목표', signed=False)}.",
-        "- 주요 기관 전망이 분기 사이에 크게 바뀌면 다음 분기 점검을 기다리지 않고 다시 본다.",
+        *(["- 주요 기관 전망이 분기 사이에 크게 바뀌면 다음 분기 점검을 기다리지 않고 다시 본다."] if live else []),
     ])
 
     # 부록
     first_buy = min((b["date"] for b in first["month_events"]["buys"] if b["reason"] == "contribution"), default=None)
-    v["START_NOTE"] = _start_note(start, y, m, first_buy)
+    v["START_NOTE"] = _start_note(start, y, m, first_buy, live)
     v["ASSUMPTIONS"] = _assumptions(F, age, age_cfg, scenario, assumptions, snap, ports, label, holdings, y)
     rows_chk = [c for c in (checks if checks is not None else _data_checks(y, m))]
     if rows_chk:
@@ -477,9 +576,9 @@ def build(snap: dict, age: str, assumptions: dict | None = None, holdings=None,
         v["DATA_CHECKS"] = "이번 달 데이터 점검 경고는 없다(종가 교차 확인 일치, 국내 분배금 미확인 없음)."
     v["EXEC_SUMMARY"] = "\n".join([
         f"- **{v['RETURNS_HEADLINE']}.** 보수 {disp[Profile.CONSERVATIVE]}, 중립 {disp[Profile.MODERATE]}, 공격 {disp[Profile.AGGRESSIVE]}(원화, 비용·세금 차감 후).",
+        f"- **시장은 {v['MARKET_HEADLINE']}.** {v['DRIVERS_HEADLINE']}.",
         f"- **{v['BENCHMARK_HEADLINE']}.**",
         f"- **{v['FX_HEADLINE']}.**",
-        f"- **{v['DRIVERS_HEADLINE']}.**",
         f"- **판단: {v['ADJUSTMENT_HEADLINE']}.** {v['DRIFT_HEADLINE']}.",
     ])
     v["FACTS_TABLE"] = F.table()
@@ -491,7 +590,7 @@ def build(snap: dict, age: str, assumptions: dict | None = None, holdings=None,
 
 def _next_review(y: int, m: int, assumptions: dict) -> dt.date:
     """다음 분기 점검 평가일. 그달 미국·한국 중 마지막 거래일이다."""
-    bands = Bands.from_config(assumptions["rebalance"], live=True)
+    bands = Bands.from_config(assumptions["rebalance"])
     yy, mm = y, m
     while True:
         yy, mm = (yy + 1, 1) if mm == 12 else (yy, mm + 1)
@@ -500,13 +599,18 @@ def _next_review(y: int, m: int, assumptions: dict) -> dt.date:
                        for d in market.sessions_between(dt.date(yy, mm, 1), month_end(yy, mm), c.value))
 
 
-def _start_note(start: dt.date, y: int, m: int, first_buy: str | None) -> str:
-    if (start.year, start.month) != (y, m) or first_buy is None:
-        return ""
-    return (f"> 이번 달이 가상투자 첫 달이다. 시작일은 {_md(start)}이고, 첫 미국·한국 공통 거래일인 {_md(_iso(first_buy))}에 "
-            "시작금액과 첫 월 불입을 함께 넣었다. "
-            "시리즈 배분안은 2026년 11월 26일에 공개됐으므로, 11월 성과의 대부분은 배분안 공개 전 기간이다. "
-            "같은 배분을 같은 규칙으로 앞당겨 적용한 결과로 읽는다.")
+def _start_note(start: dt.date, y: int, m: int, first_buy: str | None, live: bool = True) -> str:
+    lines = []
+    if not live:
+        lines.append(f"> 백테스트다. 2026년 11월 26일에 공개된 시리즈 배분안을 {start.year}년 {_md(start)}부터 같은 규칙으로 "
+                     "과거에 적용한 가상 결과다. 당시 이 배분을 알고 운용할 수는 없었다.")
+    if (start.year, start.month) == (y, m) and first_buy is not None:
+        lines.append(f"> 이번 달이 가상투자 첫 달이다. 시작일은 {_md(start)}이고, 첫 미국·한국 공통 거래일인 "
+                     f"{_md(_iso(first_buy))}에 시작금액과 첫 월 불입을 함께 넣었다.")
+        if live:
+            lines.append(f"> 시리즈 배분안은 2026년 11월 26일에 공개됐으므로, {m}월 성과의 대부분은 배분안 공개 전 기간이다. "
+                         "같은 배분을 같은 규칙으로 앞당겨 적용한 결과로 읽는다.")
+    return "\n>\n".join(lines)
 
 
 def _assumptions(F, age, age_cfg, scenario, assumptions, snap, ports, label, holdings, y) -> str:
@@ -519,8 +623,9 @@ def _assumptions(F, age, age_cfg, scenario, assumptions, snap, ports, label, hol
     fin_d = F.won("financial_income_ytd_max", f"{y}년 이자·배당 누계(세전, 3안 중 최대)", fin, "분배금 세전 + CMA 이자 세전, 개인투자용 국채 제외")
     fin_line = (f"- 금융소득 종합과세: {y}년 이자·배당 누계(세전)는 3안 중 최대 {_j(fin_d, '이다/다')}. 기준 2,000만원 "
                 + ("아래다." if fin < threshold else "을 넘었다. 종합과세 계산은 이 모형에 없다.") + " 개인투자용 국채 이자는 분리과세라 뺐다.")
+    long_enough = (_iso(ports[Profile.MODERATE]["as_of"]) - _iso(snap["start"])).days >= 365
     xirr = ", ".join(f"{label[p]} {F.pct(f'{p.value}.xirr', f'{label[p]} 누적 XIRR(연율)', ports[p]['returns']['xirr_cumulative'], '불입 음수, 평가액 양수의 연율 내부수익률')}"
-                     for p in PROFILES if ports[p]["returns"]["xirr_cumulative"] is not None)
+                     for p in PROFILES if long_enough and ports[p]["returns"]["xirr_cumulative"] is not None)
     rb = assumptions["rates"]["kr_retail_bond_rate"][-1]["annual_pct"]
     cma = assumptions["rates"]["kr_cash_rate"][-1]["annual_pct"]
     return "\n".join([
@@ -533,12 +638,13 @@ def _assumptions(F, age, age_cfg, scenario, assumptions, snap, ports, label, hol
         f"- 개인투자용 국채 10년은 연 {rb}%(2026년 10~11월 발행 조건) 약정 이자로 쌓고 중도 매도하지 않는다. 원화 CMA·MMF는 연 {cma}%(가정)에서 이자소득세를 뺀다.",
         "- 국고채 3년 행은 시리즈 문서의 KODEX 국고채3년(114260) 대신 TIGER 국채3년(114820)으로 운용한다. 같은 국고채 3년물 ETF이고 분배금 이력을 확인할 수 있어서다. 비중과 역할은 같다.",
         "- QQQI 분배율 14.7%는 세전 추정치이며 원금 반환이 포함된다. 분배금은 매달 달라진다.",
-        "- 수익률은 시간가중수익률(TWR)이다. 불입 시점이 반영된 연율 내부수익률(XIRR)은 1년 미만 구간에서 과장돼 보이므로 여기에만 싣는다: " + (xirr or "계산 불가") + ".",
+        ("- 수익률은 시간가중수익률(TWR)이다. 불입 시점이 반영된 연율 내부수익률(XIRR)은 참고로 여기에만 싣는다: " + xirr + "."
+         if xirr else "- 수익률은 시간가중수익률(TWR)이다. 연율 내부수익률(XIRR)은 시작 후 1년이 지나야 싣는다. 1년 미만 구간의 연율은 과장돼 보인다."),
         "- 과거 가상 성과는 미래 수익을 보장하지 않는다.",
     ])
 
 
-def _quarterly_section(F, q: dict, comparison: dict, age: str, label: dict, assumptions: dict) -> str:
+def _quarterly_section(F, q: dict | None, comparison: dict, age: str, label: dict, assumptions: dict) -> str:
     rows = []
     for p in PROFILES:
         for pol, m in comparison[f"{age}-{p.value}"].items():
@@ -550,22 +656,25 @@ def _quarterly_section(F, q: dict, comparison: dict, age: str, label: dict, assu
                          F.pct(f"{key}.turnover", f"{label[p]} {POLICY_LABEL[pol]} 매도 회전율", m["turnover"], "매도 금액 ÷ 평균 평가액", signed=False),
                          F.pp(f"{key}.max_drift", f"{label[p]} {POLICY_LABEL[pol]} 최대 이탈", m["max_abs_drift_pp"], "일별 행 비중 − 목표 최대", signed=False),
                          F.count(f"{key}.rebalances", f"{label[p]} {POLICY_LABEL[pol]} 리밸런싱 횟수", m["rebalances"], "실행 횟수", "회")])
-    views = "\n".join(f"- **{x['side']}.** {x['summary']} (출처: {x['source']})" for x in q["views"])
-    return "\n".join([
-        "### 분기 점검",
-        "",
-        f"- 원/달러 전망 범위: {q['fx_outlook_range']} (기준 {q['as_of']})",
-        f"- 한국은행 기준금리 {q['bok_rate']}, 미국 연방기금금리 {q['fed_rate']}, 국고채 3년 {q['kr_treasury_3y_yield']}",
-        f"- 전망 변경: {'있음' if q['outlook_changed'] else '없음'}",
-        "",
-        views,
-        "",
+    same = all(len({round(m["net_twr"], 10) for m in comparison[f"{age}-{p.value}"].values() if m}) == 1
+               for p in PROFILES)
+    if q is None:
+        head = ["### 분기 점검", "", "- 백테스트 구간이라 당시의 전망 입력(환율 범위, 금리, 견해)은 싣지 않는다. 규칙 비교만 싣는다.", ""]
+    else:
+        views = "\n".join(f"- **{x['side']}.** {x['summary']} (출처: {x['source']})" for x in q["views"])
+        head = ["### 분기 점검", "",
+                f"- 원/달러 전망 범위: {q['fx_outlook_range']} (기준 {q['as_of']})",
+                f"- 한국은행 기준금리 {q['bok_rate']}, 미국 연방기금금리 {q['fed_rate']}, 국고채 3년 {q['kr_treasury_3y_yield']}",
+                f"- 전망 변경: {'있음' if q['outlook_changed'] else '없음'}", "", views, ""]
+    if same:
+        return "\n".join(head + ["- 세 가지 리밸런싱 규칙을 시작일부터 비교했지만 아직 매도 리밸런싱이 없어 결과가 같다."]
+                         + ([] if q is None else ["", "출처: " + "; ".join(q["sources"])]))
+    return "\n".join(head + [
         "세 가지 리밸런싱 규칙을 시작일부터 같은 구간으로 비교했다. 순수익률 차이는 이 구간의 경로에 따른 것이므로 일반적인 우위로 읽지 않는다.",
         "",
         _table(["성향", "규칙", "순수익률", "매도 회전율", "최대 이탈", "횟수"], rows),
         "",
-        "출처: " + "; ".join(q["sources"]),
-    ])
+    ] + ([] if q is None else ["", "출처: " + "; ".join(q["sources"])]))
 
 
 def snapshot_path(month: str, source: str = "live") -> Path:
@@ -576,6 +685,8 @@ def write(month: str, source: str = "live", out_dir: Path = REPORTS, snap_path: 
     snap = json.loads((snap_path or snapshot_path(month, source)).read_text(encoding="utf-8"))
     assumptions, holdings = load_assumptions(), load_holdings()
     built = {age: build(snap, age, assumptions, holdings) for age in AGES}
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_dir = out_dir / month[:4]
     out_dir.mkdir(parents=True, exist_ok=True)
     paths = []
     for age, (text, facts) in built.items():
