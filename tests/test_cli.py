@@ -64,3 +64,35 @@ def test_month_not_final_yet_skips_the_report(tmp_path, briefing):
 def test_previous_month():
     assert batch.previous_month(dt.date(2027, 1, 2)) == "2026-12"
     assert batch.previous_month(dt.date(2026, 12, 2)) == "2026-11"
+
+
+def test_push_rebases_onto_a_remote_that_moved(tmp_path, briefing):
+    remote = tmp_path / "remote.git"
+    subprocess.run(["git", "clone", "-q", "--bare", str(briefing), str(remote)], check=True)
+    git(briefing, "remote", "add", "origin", str(remote))
+    git(briefing, "fetch", "-q", "origin")
+    git(briefing, "branch", "-q", "--set-upstream-to", f"origin/{git(briefing, 'branch', '--show-current')}")
+    other = tmp_path / "other"
+    subprocess.run(["git", "clone", "-q", str(remote), str(other)], check=True)
+    git(other, "config", "user.email", "o@example.com")
+    git(other, "config", "user.name", "o")
+    (other / "sample.md").write_text("원격에서 추가\n")
+    git(other, "add", "sample.md")
+    git(other, "commit", "-qm", "remote change")
+    git(other, "push", "-q")
+
+    src = tmp_path / "r.md"
+    src.write_text("리포트\n")
+    out = publish.publish([src], briefing / "monthly", "m", push=True)
+    assert out["pushed"]
+    log = git(remote, "log", "--format=%s")
+    assert log.splitlines()[:2] == ["m", "remote change"]
+
+    (briefing / "README.md").write_text("작업 중\n")
+    git(other, "pull", "-q")
+    (other / "sample.md").write_text("또 바뀜\n")
+    git(other, "commit", "-qam", "again")
+    git(other, "push", "-q")
+    src.write_text("리포트 2\n")
+    with pytest.raises(publish.PublishError):
+        publish.publish([src], briefing / "monthly", "m2", push=True)

@@ -28,7 +28,7 @@ def built(nov):
 
 
 def body(text):
-    return text.split("## 부록 B")[0]
+    return text.split("## 부록 C")[0]
 
 
 def test_every_age_renders_with_no_placeholder_private_term_advice_or_other_age(built):
@@ -69,18 +69,19 @@ def test_every_number_in_the_facts_table_is_in_the_json_twin(tmp_path, nov, monk
 
 def test_format_lives_only_in_the_template(nov, monkeypatch, tmp_path):
     tpl = (report.TEMPLATES / "age-monthly-report-template.md").read_text(encoding="utf-8")
-    (tmp_path / "age-monthly-report-template.md").write_text(tpl.replace("## §1 수익률", "## §1 이번 달 성적"),
+    (tmp_path / "age-monthly-report-template.md").write_text(tpl.replace("## 슬라이드 2 — 3개 성향 성적표", "## 슬라이드 2 — 이번 달 성적"),
                                                             encoding="utf-8")
     monkeypatch.setattr(report, "TEMPLATES", tmp_path)
     text, _ = report.build(nov, "40s", checks=[])
-    assert "## §1 이번 달 성적 — " in text and "## §1 수익률" not in text
+    assert "## 슬라이드 2 — 이번 달 성적: " in text and "3개 성향 성적표:" not in text
 
 
 def test_first_month_says_when_money_went_in_and_that_the_series_came_later(built):
     text = built["40s"][0]
     assert "11월 2일에 시작금액과 첫 월 불입" in text
     assert "114260" in text and "114820" in text
-    assert "시리즈의 분기 점검은 2027년 2월 말부터다" in text and "첫 점검은 2027년 2월 26일 평가다" in text
+    assert "백테스트다." in text and "<!--" not in text
+    assert "다음 분기 점검은 2027년 2월 26일 평가" in text
 
 
 def test_quarterly_month_needs_its_inputs(monkeypatch, tmp_path):
@@ -88,7 +89,9 @@ def test_quarterly_month_needs_its_inputs(monkeypatch, tmp_path):
     assert snap["policy_comparison"]
     monkeypatch.setattr(report, "INPUTS", tmp_path)
     with pytest.raises(report.ReportError, match="inputs|quarterly"):
-        report.build(snap, "40s", checks=[])
+        report.build({**snap, "live": True}, "40s", checks=[])
+    backtest, _ = report.build(snap, "40s", checks=[])  # 백테스트는 당시 전망 입력 없이 규칙 비교만 싣는다
+    assert "백테스트 구간이라" in backtest
     q = {"as_of": "2026-11-30", "fx_outlook_range": "1,300~1,400원", "bok_rate": "2.50%", "fed_rate": "3.75~4.00%",
          "kr_treasury_3y_yield": "2.9%", "outlook_changed": False, "sources": ["예시 출처"],
          "views": [{"side": "A", "summary": "a", "source": "x"}, {"side": "B", "summary": "b", "source": "y"}]}
@@ -131,3 +134,41 @@ def test_backtest_report_lists_every_month_and_rebalance():
     n = sum(len(s["portfolios"]["40s-moderate"]["month_events"]["rebalances"]) for s in snaps)
     assert {f.id: f.value for f in facts}["art.age40.bt.moderate.rebalances"] == n
     assert "세 가지 한계" in text
+
+
+def test_ytd_is_merged_with_cumulative_only_in_the_start_year(nov):
+    first, _ = report.build(nov, "40s", checks=[])
+    assert "누적=연초 대비(원화)" in first and "| 연초 대비(원화) |" not in first
+    jan = _snap(dt.date(2025, 12, 1), dt.date(2026, 1, 31), live=False)
+    text, facts = report.build(jan, "40s", checks=[])
+    by_id = {f.id: f.value for f in facts}
+    p = jan["portfolios"]["40s-moderate"]["returns"]
+    assert by_id["art.age40.moderate.return_ytd_krw"] == round(p["ytd"]["krw"] * 100, 2)
+    assert by_id["art.age40.bench.sp500_krw.ytd"] == round(jan["benchmarks"]["bench-sp500-krw"]["ytd"] * 100, 2)
+    assert "연초 대비(원화)" in text and "누적=연초 대비" not in text
+
+
+def test_attribution_rows_add_up_to_the_month_return(nov):
+    p = nov["portfolios"]["40s-aggressive"]
+    assert sum(p["attribution_month"]["by_holding"].values()) == pytest.approx(p["returns"]["month"]["krw"], abs=1e-12)
+    text, _ = report.build(nov, "40s", checks=[])
+    assert "**합계 = 이번 달 수익률**" in text
+
+
+def test_backtest_months_do_not_fire_the_2026_fx_trigger_and_short_samples_hide_ratios(nov):
+    assert nov["live"] is False
+    text, _ = report.build(nov, "40s", checks=[])
+    assert "트리거 발동" not in text and "발동했다" not in text
+    assert "표본 부족" in text  # 한 달 표본에는 샤프·베타·추적오차를 싣지 않는다
+    assert "XIRR)은 시작 후 1년이 지나야" in text
+
+
+def test_monthly_notes_need_a_source(nov, monkeypatch, tmp_path):
+    monkeypatch.setattr(report, "MONTHLY_INPUTS", tmp_path)
+    (tmp_path / "2026-11.yaml").write_text("notes:\n  - {text: 'FOMC 동결'}\n", encoding="utf-8")
+    with pytest.raises(report.ReportError, match="source"):
+        report.build(nov, "40s", checks=[])
+    (tmp_path / "2026-11.yaml").write_text("notes:\n  - {text: 'FOMC 동결', source: '연준 보도자료 11-18'}\n",
+                                           encoding="utf-8")
+    text, _ = report.build(nov, "40s", checks=[])
+    assert "FOMC 동결 (출처: 연준 보도자료 11-18)" in text

@@ -22,6 +22,7 @@ def main(argv=None) -> int:
     what = rep.add_mutually_exclusive_group(required=True)
     what.add_argument("--month", help="월간 리포트 YYYY-MM (out/live 스냅샷)")
     what.add_argument("--backtest", help="백테스트 리포트. out/ 아래 폴더 이름(예 backtest-2025-01-01)")
+    rep.add_argument("--source", default="live", help="--month가 읽을 out/ 아래 스냅샷 폴더(live 또는 backtest-YYYY-MM-DD)")
     sub.add_parser("run", help="월 배치: fetch, 재생, 전월 리포트, briefing 게시")
     args = ap.parse_args(argv)
     warnings.filterwarnings("ignore", module="yfinance")
@@ -75,7 +76,7 @@ def main(argv=None) -> int:
     if args.cmd == "report":
         from paper import report
 
-        paths = report.write(args.month) if args.month else report.write_backtest(args.backtest)
+        paths = report.write(args.month, args.source) if args.month else report.write_backtest(args.backtest)
         for path in paths:
             print(path.relative_to(report.ROOT))
     return 0

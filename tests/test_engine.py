@@ -120,3 +120,30 @@ def test_replay_is_deterministic(tmp_path):
 def test_xirr_of_ten_percent_a_year():
     assert xirr([(D(2025, 1, 1), -100.0), (D(2026, 1, 1), 110.0)]) == pytest.approx(0.10, abs=1e-6)
     assert xirr([(D(2025, 1, 1), -100.0)]) is None
+
+
+def test_risk_metrics_by_hand():
+    import math
+
+    from paper.returns import risk
+
+    days = [D(2027, 1, 4) + dt.timedelta(days=i) for i in range(5)]
+    rets = list(zip(days, [0.01, -0.02, 0.03, -0.01, 0.0]))
+    r = risk(rets, [], rets, min_weeks=1)
+    xs = [0.01, -0.02, 0.03, -0.01, 0.0]
+    m = sum(xs) / 5
+    assert r.volatility == pytest.approx(math.sqrt(sum((x - m) ** 2 for x in xs) / 4) * math.sqrt(252))
+    assert r.max_drawdown == pytest.approx(1.01 * 0.98 / 1.01 - 1)  # 두 번째 날 낙폭이 가장 크다
+    assert r.sample_days == 5 and r.sample_weeks == 1
+    assert r.sharpe == pytest.approx(m * 252 / r.volatility)
+
+
+def test_risk_against_itself_has_beta_one_and_no_tracking_error():
+    from paper.returns import risk
+
+    days = [D(2027, 1, 4) + dt.timedelta(days=i) for i in range(0, 120, 1)]
+    rets = [(d, 0.001 * ((i % 7) - 3)) for i, d in enumerate(days)]
+    r = risk(rets, [], rets)
+    assert r.beta == pytest.approx(1.0) and r.tracking_error == pytest.approx(0.0, abs=1e-12)
+    short = risk(rets[:30], [], rets[:30])
+    assert short.sharpe is None and short.beta is None and short.volatility is not None

@@ -13,7 +13,7 @@ from paper.engine import (CASH_KRW, CASH_USD, BandBreach, Buy, Contribution, Div
                           Sell, Tax, month_end, priced_symbols, replay)
 from paper.rebalance import Bands, Policy
 from paper.model import CONFIG, AssetClass, Market, load_allocations, load_holdings
-from paper.returns import period, xirr
+from paper.returns import daily_returns, period, risk, xirr
 
 ROOT = Path(__file__).resolve().parents[1]
 BENCHMARKS = {"bench-sp500-krw": {"us_large": 100.0}, "bench-kr-baseline": {"kr_retail_bond": 100.0}}
@@ -34,7 +34,7 @@ def simulate(start: dt.date, through: dt.date | None = None, cache: market.Cache
     end = min(cutoff, through) if through else cutoff
     scenario = assumptions["contribution_scenario"]
     policy = Policy(assumptions["rebalance"]["policy"])
-    bands = Bands.from_config(assumptions["rebalance"], live)
+    bands = Bands.from_config(assumptions["rebalance"])
 
     runs = {}
     for a in load_allocations(holdings=holdings):
@@ -58,7 +58,8 @@ def simulate(start: dt.date, through: dt.date | None = None, cache: market.Cache
     return {"start": start, "end": end, "cutoff": cutoff, "scenario": scenario, "policy": policy.value,
             "cost_scenario": assumptions["costs"]["scenario"], "assumptions": assumptions,
             "runs": runs, "benches": benches, "sensitivity": sensitivity,
-            "allocations": allocations, "holdings": holdings, "data": data, "bands": bands}
+            "allocations": allocations, "holdings": holdings, "data": data, "bands": bands,
+            "live_from": assumptions["live_from"] if live else None}
 
 
 def months(start: dt.date, end: dt.date) -> list[tuple[int, int]]:
@@ -108,7 +109,22 @@ def market_moves(data: MarketData, holdings, y: int, m: int) -> dict:
                      "change": series.at(end) / series.at(prev) - 1}
     fx = data.prices["KRW=X"]
     out["fx"] = {"ticker": "KRW=X", "close": fx.at(end), "prev_close": fx.at(prev), "change": fx.at(end) / fx.at(prev) - 1}
+    out["indices"] = {}
+    for sym in market.INDICES:
+        s = data.prices.get(sym)
+        if s is None or s.days[0] > prev:
+            continue
+        close, before = s.at(end), s.at(prev)
+        out["indices"][sym] = {"close": close, "prev_close": before, "change": close / before - 1,
+                               "change_pp": close - before, "as_of": max(d for d in s.days if d <= end).isoformat()}
     return out
+
+
+def risk_snapshot(run: Run, benches: dict[str, Run], end: dt.date) -> dict:
+    """시작일부터 end까지. 무위험은 원화 기준선, 베타·추적오차는 S&P 500 원화 환산 대비."""
+    return dataclasses.asdict(risk(daily_returns(run.days, end),
+                                   daily_returns(benches["bench-kr-baseline"].days, end),
+                                   daily_returns(benches["bench-sp500-krw"].days, end)))
 
 
 def financial_income_ytd(run: Run, holdings, y: int, end: dt.date, tax: dict) -> float:
@@ -138,7 +154,8 @@ def sensitivity_snapshot(runs: dict[str, Run], end: dt.date) -> dict:
 
 
 def portfolio_snapshot(run: Run, allocation, holdings, y: int, m: int, cutoff: dt.date,
-                       sensitivity: dict[str, Run] | None = None, assumptions: dict | None = None) -> dict | None:
+                       sensitivity: dict[str, Run] | None = None, assumptions: dict | None = None,
+                       benches: dict[str, Run] | None = None) -> dict | None:
     end = month_end(y, m)
     last = _last_day(run, end)
     if last is None:
@@ -213,6 +230,7 @@ def portfolio_snapshot(run: Run, allocation, holdings, y: int, m: int, cutoff: d
             "taxes_krw": sum(e.krw for e in in_month if isinstance(e, Tax)),
         },
         "pending_rebalances": pending_rebalances(run, end),
+        "risk": risk_snapshot(run, benches, end) if benches else None,
         "fees_cumulative_krw": sum(getattr(e, "fee_krw", 0.0) for e in run.events if e.date <= end),
         "sensitivity": sensitivity_snapshot(sensitivity or {}, end),
         "financial_income_ytd_krw": financial_income_ytd(run, holdings, y, end, assumptions["tax"]) if assumptions else None,
@@ -221,11 +239,12 @@ def portfolio_snapshot(run: Run, allocation, holdings, y: int, m: int, cutoff: d
     }
 
 
-def bench_snapshot(run: Run, y: int, m: int) -> dict:
+def bench_snapshot(run: Run, y: int, m: int, benches: dict[str, Run] | None = None) -> dict:
     end = month_end(y, m)
     return {"month": period(run.days, _prev_month_end(y, m), end).twr,
             "ytd": period(run.days, dt.date(y - 1, 12, 31), end).twr,
-            "cumulative": period(run.days, None, end).twr}
+            "cumulative": period(run.days, None, end).twr,
+            "risk": risk_snapshot(run, benches, end) if benches else None}
 
 
 def snapshots(sim: dict) -> dict[str, dict]:
@@ -236,13 +255,14 @@ def snapshots(sim: dict) -> dict[str, dict]:
         review = sim["bands"].is_review(month_end(y, m)) and sim["end"] >= month_end(y, m)
         key = f"{y:04d}-{m:02d}"
         portfolios = {rid: portfolio_snapshot(run, sim["allocations"][rid], sim["holdings"], y, m, sim["cutoff"],
-                                              sim["sensitivity"].get(rid), sim["assumptions"])
+                                              sim["sensitivity"].get(rid), sim["assumptions"], sim["benches"])
                       for rid, run in sim["runs"].items()}
         out[key] = {"month": key, "start": sim["start"].isoformat(), "scenario": sim["scenario"], "policy": sim["policy"],
                     "cost_scenario": sim["cost_scenario"],
+                    "live": sim["live_from"] is not None and dt.date(y, m, 1) >= sim["live_from"],
                     "complete": sim["cutoff"] >= month_end(y, m),
                     "portfolios": {k: v for k, v in portfolios.items() if v},
-                    "benchmarks": {bid: bench_snapshot(run, y, m) for bid, run in sim["benches"].items()},
+                    "benchmarks": {bid: bench_snapshot(run, y, m, sim["benches"]) for bid, run in sim["benches"].items()},
                     "markets": market_moves(sim["data"], sim["holdings"], y, m),
                     "policy_comparison": compare(sim["start"], month_end(y, m), data=sim["data"], bands=sim["bands"])["portfolios"] if review else None}
     return out
