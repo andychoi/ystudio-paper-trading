@@ -107,8 +107,8 @@ def market_moves(data: MarketData, holdings, y: int, m: int) -> dict:
         series = data.prices[h.ticker]
         out[h.id] = {"ticker": h.ticker, "close": series.at(end), "prev_close": series.at(prev),
                      "change": series.at(end) / series.at(prev) - 1}
-    fx = data.prices["KRW=X"]
-    out["fx"] = {"ticker": "KRW=X", "close": fx.at(end), "prev_close": fx.at(prev), "change": fx.at(end) / fx.at(prev) - 1}
+    fx = data.prices[market.FX]
+    out["fx"] = {"ticker": market.FX, "close": fx.at(end), "prev_close": fx.at(prev), "change": fx.at(end) / fx.at(prev) - 1}
     out["indices"] = {}
     for sym in market.INDICES:
         s = data.prices.get(sym)

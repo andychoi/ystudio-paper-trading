@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="t d" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', 'Nanum Gothic', system-ui, sans-serif" font-weight="600">
 <title id="t">60대 이상 자산군별 평가액 구성</title>
-<desc id="d">60대 이상 보수·중립·공격안의 자산군별 월말 평가액을 주식, 채권, 현금 순으로 쌓은 그림, 2025년 1월 ~ 2025년 2월. 맨 위 경계가 계좌 평가액이다. 2025년 2월 말 보수안 주식 2,502만원, 채권 3,227만원, 현금(대기 분배금 포함) 1,433만원; 중립안 주식 3,581만원, 채권 2,513만원, 현금(대기 분배금 포함) 1,076만원; 공격안 주식 4,301만원, 채권 2,013만원, 현금(대기 분배금 포함) 861만원.</desc>
+<desc id="d">60대 이상 보수·중립·공격안의 자산군별 월말 평가액을 주식, 채권, 현금 순으로 쌓은 그림, 2025년 1월 ~ 2025년 2월. 맨 위 경계가 계좌 평가액이다. 2025년 2월 말 보수안 주식 2,520만원, 채권 3,237만원, 현금(대기 분배금 포함) 1,435만원; 중립안 주식 3,609만원, 채권 2,522만원, 현금(대기 분배금 포함) 1,077만원; 공격안 주식 4,337만원, 채권 2,020만원, 현금(대기 분배금 포함) 862만원.</desc>
 <rect width="960" height="540" fill="#ffffff"/>
 <text x="32.0" y="38.0" font-size="22" fill="#191919" text-anchor="start" font-weight="800">60대 이상 자산군별 평가액 구성</text>
 <text x="32.0" y="62.0" font-size="14" fill="#666666" text-anchor="start">2025년 1월 ~ 2025년 2월 월말, 세 안 같은 세로축</text>
@@ -17,9 +17,9 @@
 <text x="88.0" y="496.0" font-size="12" fill="#666666" text-anchor="middle">2025.1</text>
 <text x="324.0" y="496.0" font-size="12" fill="#666666" text-anchor="middle">2025.2</text>
 <text x="76.0" y="116.0" font-size="14" fill="#191919" text-anchor="start" font-weight="800">보수안</text>
-<polygon points="88.0,370.1 324.0,367.2 324.0,476.0 88.0,476.0" fill="#6a4ce2" fill-opacity="0.85" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/>
-<polygon points="88.0,235.4 324.0,226.8 324.0,367.2 88.0,370.1" fill="#f2a600" fill-opacity="0.85" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/>
-<polygon points="88.0,175.0 324.0,164.5 324.0,226.8 88.0,235.4" fill="#008a17" fill-opacity="0.85" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="88.0,368.9 324.0,366.4 324.0,476.0 88.0,476.0" fill="#6a4ce2" fill-opacity="0.85" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="88.0,233.7 324.0,225.6 324.0,366.4 88.0,368.9" fill="#f2a600" fill-opacity="0.85" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="88.0,173.2 324.0,163.2 324.0,225.6 88.0,233.7" fill="#008a17" fill-opacity="0.85" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/>
 <line x1="372.0" y1="476.0" x2="632.0" y2="476.0" stroke="#c2c2c2" stroke-width="1"/>
 <line x1="372.0" y1="389.0" x2="632.0" y2="389.0" stroke="#e7e7e7" stroke-width="1"/>
 <line x1="372.0" y1="302.0" x2="632.0" y2="302.0" stroke="#e7e7e7" stroke-width="1"/>
@@ -28,9 +28,9 @@
 <text x="384.0" y="496.0" font-size="12" fill="#666666" text-anchor="middle">2025.1</text>
 <text x="620.0" y="496.0" font-size="12" fill="#666666" text-anchor="middle">2025.2</text>
 <text x="372.0" y="116.0" font-size="14" fill="#191919" text-anchor="start" font-weight="800">중립안</text>
-<polygon points="384.0,324.7 620.0,320.2 620.0,476.0 384.0,476.0" fill="#6a4ce2" fill-opacity="0.85" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/>
-<polygon points="384.0,219.9 620.0,210.9 620.0,320.2 384.0,324.7" fill="#f2a600" fill-opacity="0.85" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/>
-<polygon points="384.0,174.6 620.0,164.1 620.0,210.9 384.0,219.9" fill="#008a17" fill-opacity="0.85" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="384.0,322.8 620.0,319.0 620.0,476.0 384.0,476.0" fill="#6a4ce2" fill-opacity="0.85" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="384.0,217.7 620.0,209.3 620.0,319.0 384.0,322.8" fill="#f2a600" fill-opacity="0.85" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="384.0,172.4 620.0,162.4 620.0,209.3 384.0,217.7" fill="#008a17" fill-opacity="0.85" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/>
 <line x1="668.0" y1="476.0" x2="928.0" y2="476.0" stroke="#c2c2c2" stroke-width="1"/>
 <line x1="668.0" y1="389.0" x2="928.0" y2="389.0" stroke="#e7e7e7" stroke-width="1"/>
 <line x1="668.0" y1="302.0" x2="928.0" y2="302.0" stroke="#e7e7e7" stroke-width="1"/>
@@ -39,14 +39,14 @@
 <text x="680.0" y="496.0" font-size="12" fill="#666666" text-anchor="middle">2025.1</text>
 <text x="916.0" y="496.0" font-size="12" fill="#666666" text-anchor="middle">2025.2</text>
 <text x="668.0" y="116.0" font-size="14" fill="#191919" text-anchor="start" font-weight="800">공격안</text>
-<polygon points="680.0,294.3 916.0,288.9 916.0,476.0 680.0,476.0" fill="#6a4ce2" fill-opacity="0.85" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/>
-<polygon points="680.0,210.6 916.0,201.3 916.0,288.9 680.0,294.3" fill="#f2a600" fill-opacity="0.85" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/>
-<polygon points="680.0,174.4 916.0,163.9 916.0,201.3 680.0,210.6" fill="#008a17" fill-opacity="0.85" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="680.0,292.1 916.0,287.4 916.0,476.0 680.0,476.0" fill="#6a4ce2" fill-opacity="0.85" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="680.0,208.0 916.0,199.5 916.0,287.4 680.0,292.1" fill="#f2a600" fill-opacity="0.85" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="680.0,171.8 916.0,162.0 916.0,199.5 680.0,208.0" fill="#008a17" fill-opacity="0.85" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/>
 <rect x="32.0" y="82.0" width="12" height="12" rx="2" fill="#6a4ce2"/>
 <text x="50.0" y="92.0" font-size="13" fill="#191919" text-anchor="start">주식</text>
 <rect x="98.0" y="82.0" width="12" height="12" rx="2" fill="#f2a600"/>
 <text x="116.0" y="92.0" font-size="13" fill="#191919" text-anchor="start">채권</text>
 <rect x="164.0" y="82.0" width="12" height="12" rx="2" fill="#008a17"/>
 <text x="182.0" y="92.0" font-size="13" fill="#191919" text-anchor="start">현금(대기 분배금 포함)</text>
-<text x="32.0" y="524.0" font-size="12" fill="#666666" text-anchor="start">가상투자(실제 매매 아님), 전 구간이 배분안을 과거에 적용한 백테스트. 자료: Yahoo 확정 종가와 원/달러 종가로 계산한 월말 평가액.</text>
+<text x="32.0" y="524.0" font-size="12" fill="#666666" text-anchor="start">가상투자(실제 매매 아님), 전 구간이 배분안을 과거에 적용한 백테스트. 자료: Yahoo 확정 종가와 네이버 원/달러 종가로 계산한 월말 평가액.</text>
 </svg>

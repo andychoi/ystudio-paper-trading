@@ -12,9 +12,9 @@
  {
   "id": "art.age30.bt.conservative.value",
   "label": "보수안 기말 평가액",
-  "value": 81715342,
+  "value": 81551125,
   "unit": "원",
-  "display": "8,172만원",
+  "display": "8,155만원",
   "as_of": "2026-11-30",
   "basis": "마지막 월말 평가액",
   "verdict": "✅"
@@ -32,9 +32,9 @@
  {
   "id": "art.age30.bt.conservative.gain",
   "label": "보수안 원금 대비 손익",
-  "value": 12765342,
+  "value": 12601125,
   "unit": "원",
-  "display": "+1,277만원",
+  "display": "+1,260만원",
   "as_of": "2026-11-30",
   "basis": "평가액 − 누적 불입",
   "verdict": "✅"
@@ -42,9 +42,9 @@
  {
   "id": "art.age30.bt.conservative.cum_krw",
   "label": "보수안 기간 누적 수익률(원화)",
-  "value": 21.72,
+  "value": 21.51,
   "unit": "%",
-  "display": "+21.72%",
+  "display": "+21.51%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결, 비용·세금 차감 후",
   "verdict": "✅"
@@ -52,9 +52,9 @@
  {
   "id": "art.age30.bt.conservative.cum_usd",
   "label": "보수안 기간 누적 수익률(달러)",
-  "value": 34.7,
+  "value": 34.74,
   "unit": "%",
-  "display": "+34.70%",
+  "display": "+34.74%",
   "as_of": "2026-11-30",
   "basis": "달러 TWR",
   "verdict": "✅"
@@ -62,9 +62,9 @@
  {
   "id": "art.age30.bt.moderate.value",
   "label": "중립안 기말 평가액",
-  "value": 82353162,
+  "value": 82103185,
   "unit": "원",
-  "display": "8,235만원",
+  "display": "8,210만원",
   "as_of": "2026-11-30",
   "basis": "마지막 월말 평가액",
   "verdict": "✅"
@@ -82,9 +82,9 @@
  {
   "id": "art.age30.bt.moderate.gain",
   "label": "중립안 원금 대비 손익",
-  "value": 13403162,
+  "value": 13153185,
   "unit": "원",
-  "display": "+1,340만원",
+  "display": "+1,315만원",
   "as_of": "2026-11-30",
   "basis": "평가액 − 누적 불입",
   "verdict": "✅"
@@ -92,9 +92,9 @@
  {
   "id": "art.age30.bt.moderate.cum_krw",
   "label": "중립안 기간 누적 수익률(원화)",
-  "value": 22.99,
+  "value": 22.65,
   "unit": "%",
-  "display": "+22.99%",
+  "display": "+22.65%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결, 비용·세금 차감 후",
   "verdict": "✅"
@@ -102,9 +102,9 @@
  {
   "id": "art.age30.bt.moderate.cum_usd",
   "label": "중립안 기간 누적 수익률(달러)",
-  "value": 36.11,
+  "value": 36.0,
   "unit": "%",
-  "display": "+36.11%",
+  "display": "+36.00%",
   "as_of": "2026-11-30",
   "basis": "달러 TWR",
   "verdict": "✅"
@@ -112,9 +112,9 @@
  {
   "id": "art.age30.bt.aggressive.value",
   "label": "공격안 기말 평가액",
-  "value": 83070419,
+  "value": 82797159,
   "unit": "원",
-  "display": "8,307만원",
+  "display": "8,280만원",
   "as_of": "2026-11-30",
   "basis": "마지막 월말 평가액",
   "verdict": "✅"
@@ -132,9 +132,9 @@
  {
   "id": "art.age30.bt.aggressive.gain",
   "label": "공격안 원금 대비 손익",
-  "value": 14120419,
+  "value": 13847159,
   "unit": "원",
-  "display": "+1,412만원",
+  "display": "+1,385만원",
   "as_of": "2026-11-30",
   "basis": "평가액 − 누적 불입",
   "verdict": "✅"
@@ -142,9 +142,9 @@
  {
   "id": "art.age30.bt.aggressive.cum_krw",
   "label": "공격안 기간 누적 수익률(원화)",
-  "value": 24.28,
+  "value": 23.9,
   "unit": "%",
-  "display": "+24.28%",
+  "display": "+23.90%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결, 비용·세금 차감 후",
   "verdict": "✅"
@@ -152,9 +152,9 @@
  {
   "id": "art.age30.bt.aggressive.cum_usd",
   "label": "공격안 기간 누적 수익률(달러)",
-  "value": 37.54,
+  "value": 37.4,
   "unit": "%",
-  "display": "+37.54%",
+  "display": "+37.40%",
   "as_of": "2026-11-30",
   "basis": "달러 TWR",
   "verdict": "✅"
@@ -172,9 +172,9 @@
  {
   "id": "art.age30.bt.bench.sp500_krw.cum",
   "label": "S&P 500 원화 환산 기간 누적",
-  "value": 14.94,
+  "value": 14.71,
   "unit": "%",
-  "display": "+14.94%",
+  "display": "+14.71%",
   "as_of": "2026-11-30",
   "basis": "같은 엔진, 1억원 일시 투자",
   "verdict": "✅"
@@ -182,9 +182,9 @@
  {
   "id": "art.age30.bt.conservative.month.2025-01",
   "label": "보수안 2025-01 월간 수익률",
-  "value": 0.58,
+  "value": 1.55,
   "unit": "%",
-  "display": "+0.58%",
+  "display": "+1.55%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -192,9 +192,9 @@
  {
   "id": "art.age30.bt.moderate.month.2025-01",
   "label": "중립안 2025-01 월간 수익률",
-  "value": 0.68,
+  "value": 1.75,
   "unit": "%",
-  "display": "+0.68%",
+  "display": "+1.75%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -202,9 +202,9 @@
  {
   "id": "art.age30.bt.aggressive.month.2025-01",
   "label": "공격안 2025-01 월간 수익률",
-  "value": 0.75,
+  "value": 1.92,
   "unit": "%",
-  "display": "+0.75%",
+  "display": "+1.92%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -212,9 +212,9 @@
  {
   "id": "art.age30.bt.fx.2025-01",
   "label": "2025-01 원/달러 월간 변화",
-  "value": -1.75,
+  "value": -1.22,
   "unit": "%",
-  "display": "-1.75%",
+  "display": "-1.22%",
   "as_of": "2026-11-30",
   "basis": "월말 ÷ 전월말 − 1",
   "verdict": "✅"
@@ -222,9 +222,9 @@
  {
   "id": "art.age30.bt.conservative.month.2025-02",
   "label": "보수안 2025-02 월간 수익률",
-  "value": 0.83,
+  "value": 0.57,
   "unit": "%",
-  "display": "+0.83%",
+  "display": "+0.57%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -232,9 +232,9 @@
  {
   "id": "art.age30.bt.moderate.month.2025-02",
   "label": "중립안 2025-02 월간 수익률",
-  "value": 0.47,
+  "value": 0.19,
   "unit": "%",
-  "display": "+0.47%",
+  "display": "+0.19%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -242,9 +242,9 @@
  {
   "id": "art.age30.bt.aggressive.month.2025-02",
   "label": "공격안 2025-02 월간 수익률",
-  "value": 0.35,
+  "value": 0.04,
   "unit": "%",
-  "display": "+0.35%",
+  "display": "+0.04%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -252,9 +252,9 @@
  {
   "id": "art.age30.bt.fx.2025-02",
   "label": "2025-02 원/달러 월간 변화",
-  "value": 0.57,
+  "value": 0.21,
   "unit": "%",
-  "display": "+0.57%",
+  "display": "+0.21%",
   "as_of": "2026-11-30",
   "basis": "월말 ÷ 전월말 − 1",
   "verdict": "✅"
@@ -262,9 +262,9 @@
  {
   "id": "art.age30.bt.conservative.month.2025-03",
   "label": "보수안 2025-03 월간 수익률",
-  "value": -1.0,
+  "value": -1.37,
   "unit": "%",
-  "display": "-1.00%",
+  "display": "-1.37%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -272,9 +272,9 @@
  {
   "id": "art.age30.bt.moderate.month.2025-03",
   "label": "중립안 2025-03 월간 수익률",
-  "value": -1.69,
+  "value": -2.09,
   "unit": "%",
-  "display": "-1.69%",
+  "display": "-2.09%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -282,9 +282,9 @@
  {
   "id": "art.age30.bt.aggressive.month.2025-03",
   "label": "공격안 2025-03 월간 수익률",
-  "value": -2.12,
+  "value": -2.56,
   "unit": "%",
-  "display": "-2.12%",
+  "display": "-2.56%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -292,9 +292,9 @@
  {
   "id": "art.age30.bt.fx.2025-03",
   "label": "2025-03 원/달러 월간 변화",
-  "value": 1.35,
+  "value": 0.82,
   "unit": "%",
-  "display": "+1.35%",
+  "display": "+0.82%",
   "as_of": "2026-11-30",
   "basis": "월말 ÷ 전월말 − 1",
   "verdict": "✅"
@@ -302,9 +302,9 @@
  {
   "id": "art.age30.bt.conservative.month.2025-04",
   "label": "보수안 2025-04 월간 수익률",
-  "value": -2.1,
+  "value": -2.01,
   "unit": "%",
-  "display": "-2.10%",
+  "display": "-2.01%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -312,9 +312,9 @@
  {
   "id": "art.age30.bt.moderate.month.2025-04",
   "label": "중립안 2025-04 월간 수익률",
-  "value": -1.84,
+  "value": -1.74,
   "unit": "%",
-  "display": "-1.84%",
+  "display": "-1.74%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -322,9 +322,9 @@
  {
   "id": "art.age30.bt.aggressive.month.2025-04",
   "label": "공격안 2025-04 월간 수익률",
-  "value": -2.04,
+  "value": -1.93,
   "unit": "%",
-  "display": "-2.04%",
+  "display": "-1.93%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -332,9 +332,9 @@
  {
   "id": "art.age30.bt.fx.2025-04",
   "label": "2025-04 원/달러 월간 변화",
-  "value": -2.6,
+  "value": -2.48,
   "unit": "%",
-  "display": "-2.60%",
+  "display": "-2.48%",
   "as_of": "2026-11-30",
   "basis": "월말 ÷ 전월말 − 1",
   "verdict": "✅"
@@ -342,9 +342,9 @@
  {
   "id": "art.age30.bt.conservative.month.2025-05",
   "label": "보수안 2025-05 월간 수익률",
-  "value": 0.41,
+  "value": 0.79,
   "unit": "%",
-  "display": "+0.41%",
+  "display": "+0.79%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -352,9 +352,9 @@
  {
   "id": "art.age30.bt.moderate.month.2025-05",
   "label": "중립안 2025-05 월간 수익률",
-  "value": 1.1,
+  "value": 1.53,
   "unit": "%",
-  "display": "+1.10%",
+  "display": "+1.53%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -362,9 +362,9 @@
  {
   "id": "art.age30.bt.aggressive.month.2025-05",
   "label": "공격안 2025-05 월간 수익률",
-  "value": 1.42,
+  "value": 1.88,
   "unit": "%",
-  "display": "+1.42%",
+  "display": "+1.88%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -372,9 +372,9 @@
  {
   "id": "art.age30.bt.fx.2025-05",
   "label": "2025-05 원/달러 월간 변화",
-  "value": -4.24,
+  "value": -3.75,
   "unit": "%",
-  "display": "-4.24%",
+  "display": "-3.75%",
   "as_of": "2026-11-30",
   "basis": "월말 ÷ 전월말 − 1",
   "verdict": "✅"
@@ -382,9 +382,9 @@
  {
   "id": "art.age30.bt.conservative.month.2025-06",
   "label": "보수안 2025-06 월간 수익률",
-  "value": 3.28,
+  "value": 2.06,
   "unit": "%",
-  "display": "+3.28%",
+  "display": "+2.06%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -392,9 +392,9 @@
  {
   "id": "art.age30.bt.moderate.month.2025-06",
   "label": "중립안 2025-06 월간 수익률",
-  "value": 3.91,
+  "value": 2.56,
   "unit": "%",
-  "display": "+3.91%",
+  "display": "+2.56%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -402,9 +402,9 @@
  {
   "id": "art.age30.bt.aggressive.month.2025-06",
   "label": "공격안 2025-06 월간 수익률",
-  "value": 4.36,
+  "value": 2.86,
   "unit": "%",
-  "display": "+4.36%",
+  "display": "+2.86%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -412,9 +412,9 @@
  {
   "id": "art.age30.bt.fx.2025-06",
   "label": "2025-06 원/달러 월간 변화",
-  "value": -0.5,
+  "value": -2.14,
   "unit": "%",
-  "display": "-0.50%",
+  "display": "-2.14%",
   "as_of": "2026-11-30",
   "basis": "월말 ÷ 전월말 − 1",
   "verdict": "✅"
@@ -422,9 +422,9 @@
  {
   "id": "art.age30.bt.conservative.month.2025-07",
   "label": "보수안 2025-07 월간 수익률",
-  "value": 2.5,
+  "value": 3.15,
   "unit": "%",
-  "display": "+2.50%",
+  "display": "+3.15%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -432,9 +432,9 @@
  {
   "id": "art.age30.bt.moderate.month.2025-07",
   "label": "중립안 2025-07 월간 수익률",
-  "value": 2.9,
+  "value": 3.62,
   "unit": "%",
-  "display": "+2.90%",
+  "display": "+3.62%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -442,9 +442,9 @@
  {
   "id": "art.age30.bt.aggressive.month.2025-07",
   "label": "공격안 2025-07 월간 수익률",
-  "value": 3.23,
+  "value": 4.02,
   "unit": "%",
-  "display": "+3.23%",
+  "display": "+4.02%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -452,9 +452,9 @@
  {
   "id": "art.age30.bt.fx.2025-07",
   "label": "2025-07 원/달러 월간 변화",
-  "value": 2.12,
+  "value": 3.03,
   "unit": "%",
-  "display": "+2.12%",
+  "display": "+3.03%",
   "as_of": "2026-11-30",
   "basis": "월말 ÷ 전월말 − 1",
   "verdict": "✅"
@@ -462,9 +462,9 @@
  {
   "id": "art.age30.bt.conservative.month.2025-08",
   "label": "보수안 2025-08 월간 수익률",
-  "value": 1.73,
+  "value": 1.97,
   "unit": "%",
-  "display": "+1.73%",
+  "display": "+1.97%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -472,9 +472,9 @@
  {
   "id": "art.age30.bt.moderate.month.2025-08",
   "label": "중립안 2025-08 월간 수익률",
-  "value": 1.65,
+  "value": 1.92,
   "unit": "%",
-  "display": "+1.65%",
+  "display": "+1.92%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -482,9 +482,9 @@
  {
   "id": "art.age30.bt.aggressive.month.2025-08",
   "label": "공격안 2025-08 월간 수익률",
-  "value": 1.76,
+  "value": 2.06,
   "unit": "%",
-  "display": "+1.76%",
+  "display": "+2.06%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -492,9 +492,9 @@
  {
   "id": "art.age30.bt.fx.2025-08",
   "label": "2025-08 원/달러 월간 변화",
-  "value": -0.58,
+  "value": -0.25,
   "unit": "%",
-  "display": "-0.58%",
+  "display": "-0.25%",
   "as_of": "2026-11-30",
   "basis": "월말 ÷ 전월말 − 1",
   "verdict": "✅"
@@ -502,9 +502,9 @@
  {
   "id": "art.age30.bt.conservative.month.2025-09",
   "label": "보수안 2025-09 월간 수익률",
-  "value": 3.12,
+  "value": 3.09,
   "unit": "%",
-  "display": "+3.12%",
+  "display": "+3.09%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -512,9 +512,9 @@
  {
   "id": "art.age30.bt.moderate.month.2025-09",
   "label": "중립안 2025-09 월간 수익률",
-  "value": 3.9,
+  "value": 3.87,
   "unit": "%",
-  "display": "+3.90%",
+  "display": "+3.87%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -522,9 +522,9 @@
  {
   "id": "art.age30.bt.aggressive.month.2025-09",
   "label": "공격안 2025-09 월간 수익률",
-  "value": 4.38,
+  "value": 4.34,
   "unit": "%",
-  "display": "+4.38%",
+  "display": "+4.34%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -532,9 +532,9 @@
  {
   "id": "art.age30.bt.fx.2025-09",
   "label": "2025-09 원/달러 월간 변화",
-  "value": 1.08,
+  "value": 1.04,
   "unit": "%",
-  "display": "+1.08%",
+  "display": "+1.04%",
   "as_of": "2026-11-30",
   "basis": "월말 ÷ 전월말 − 1",
   "verdict": "✅"
@@ -542,9 +542,9 @@
  {
   "id": "art.age30.bt.conservative.month.2025-10",
   "label": "보수안 2025-10 월간 수익률",
-  "value": 3.52,
+  "value": 3.54,
   "unit": "%",
-  "display": "+3.52%",
+  "display": "+3.54%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -552,9 +552,9 @@
  {
   "id": "art.age30.bt.moderate.month.2025-10",
   "label": "중립안 2025-10 월간 수익률",
-  "value": 4.22,
+  "value": 4.24,
   "unit": "%",
-  "display": "+4.22%",
+  "display": "+4.24%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -562,9 +562,9 @@
  {
   "id": "art.age30.bt.aggressive.month.2025-10",
   "label": "공격안 2025-10 월간 수익률",
-  "value": 4.62,
+  "value": 4.64,
   "unit": "%",
-  "display": "+4.62%",
+  "display": "+4.64%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -572,9 +572,9 @@
  {
   "id": "art.age30.bt.fx.2025-10",
   "label": "2025-10 원/달러 월간 변화",
-  "value": 1.76,
+  "value": 1.79,
   "unit": "%",
-  "display": "+1.76%",
+  "display": "+1.79%",
   "as_of": "2026-11-30",
   "basis": "월말 ÷ 전월말 − 1",
   "verdict": "✅"
@@ -582,9 +582,9 @@
  {
   "id": "art.age30.bt.conservative.month.2025-11",
   "label": "보수안 2025-11 월간 수익률",
-  "value": 2.29,
+  "value": 2.38,
   "unit": "%",
-  "display": "+2.29%",
+  "display": "+2.38%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -592,9 +592,9 @@
  {
   "id": "art.age30.bt.moderate.month.2025-11",
   "label": "중립안 2025-11 월간 수익률",
-  "value": 2.15,
+  "value": 2.24,
   "unit": "%",
-  "display": "+2.15%",
+  "display": "+2.24%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -602,9 +602,9 @@
  {
   "id": "art.age30.bt.aggressive.month.2025-11",
   "label": "공격안 2025-11 월간 수익률",
-  "value": 2.22,
+  "value": 2.32,
   "unit": "%",
-  "display": "+2.22%",
+  "display": "+2.32%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -612,9 +612,9 @@
  {
   "id": "art.age30.bt.fx.2025-11",
   "label": "2025-11 원/달러 월간 변화",
-  "value": 2.62,
+  "value": 2.75,
   "unit": "%",
-  "display": "+2.62%",
+  "display": "+2.75%",
   "as_of": "2026-11-30",
   "basis": "월말 ÷ 전월말 − 1",
   "verdict": "✅"
@@ -632,9 +632,9 @@
  {
   "id": "art.age30.bt.moderate.month.2025-12",
   "label": "중립안 2025-12 월간 수익률",
-  "value": -0.29,
+  "value": -0.28,
   "unit": "%",
-  "display": "-0.29%",
+  "display": "-0.28%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -642,9 +642,9 @@
  {
   "id": "art.age30.bt.aggressive.month.2025-12",
   "label": "공격안 2025-12 월간 수익률",
-  "value": -0.41,
+  "value": -0.4,
   "unit": "%",
-  "display": "-0.41%",
+  "display": "-0.40%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -652,9 +652,9 @@
  {
   "id": "art.age30.bt.fx.2025-12",
   "label": "2025-12 원/달러 월간 변화",
-  "value": -1.61,
+  "value": -1.6,
   "unit": "%",
-  "display": "-1.61%",
+  "display": "-1.60%",
   "as_of": "2026-11-30",
   "basis": "월말 ÷ 전월말 − 1",
   "verdict": "✅"
@@ -662,9 +662,9 @@
  {
   "id": "art.age30.bt.conservative.month.2026-01",
   "label": "보수안 2026-01 월간 수익률",
-  "value": 3.48,
+  "value": 4.14,
   "unit": "%",
-  "display": "+3.48%",
+  "display": "+4.14%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -672,9 +672,9 @@
  {
   "id": "art.age30.bt.moderate.month.2026-01",
   "label": "중립안 2026-01 월간 수익률",
-  "value": 3.32,
+  "value": 4.05,
   "unit": "%",
-  "display": "+3.32%",
+  "display": "+4.05%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -682,9 +682,9 @@
  {
   "id": "art.age30.bt.aggressive.month.2026-01",
   "label": "공격안 2026-01 월간 수익률",
-  "value": 3.47,
+  "value": 4.29,
   "unit": "%",
-  "display": "+3.47%",
+  "display": "+4.29%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -692,9 +692,9 @@
  {
   "id": "art.age30.bt.fx.2026-01",
   "label": "2026-01 원/달러 월간 변화",
-  "value": -0.64,
+  "value": 0.35,
   "unit": "%",
-  "display": "-0.64%",
+  "display": "+0.35%",
   "as_of": "2026-11-30",
   "basis": "월말 ÷ 전월말 − 1",
   "verdict": "✅"
@@ -702,9 +702,9 @@
  {
   "id": "art.age30.bt.conservative.month.2026-02",
   "label": "보수안 2026-02 월간 수익률",
-  "value": 2.96,
+  "value": 3.49,
   "unit": "%",
-  "display": "+2.96%",
+  "display": "+3.49%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -712,9 +712,9 @@
  {
   "id": "art.age30.bt.moderate.month.2026-02",
   "label": "중립안 2026-02 월간 수익률",
-  "value": 2.53,
+  "value": 3.1,
   "unit": "%",
-  "display": "+2.53%",
+  "display": "+3.10%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -722,9 +722,9 @@
  {
   "id": "art.age30.bt.aggressive.month.2026-02",
   "label": "공격안 2026-02 월간 수익률",
-  "value": 2.49,
+  "value": 3.12,
   "unit": "%",
-  "display": "+2.49%",
+  "display": "+3.12%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -732,9 +732,9 @@
  {
   "id": "art.age30.bt.fx.2026-02",
   "label": "2026-02 원/달러 월간 변화",
-  "value": 0.25,
+  "value": 1.0,
   "unit": "%",
-  "display": "+0.25%",
+  "display": "+1.00%",
   "as_of": "2026-11-30",
   "basis": "월말 ÷ 전월말 − 1",
   "verdict": "✅"
@@ -742,9 +742,9 @@
  {
   "id": "art.age30.bt.conservative.month.2026-03",
   "label": "보수안 2026-03 월간 수익률",
-  "value": -0.79,
+  "value": -2.73,
   "unit": "%",
-  "display": "-0.79%",
+  "display": "-2.73%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -752,9 +752,9 @@
  {
   "id": "art.age30.bt.moderate.month.2026-03",
   "label": "중립안 2026-03 월간 수익률",
-  "value": -1.05,
+  "value": -3.18,
   "unit": "%",
-  "display": "-1.05%",
+  "display": "-3.18%",
   "as_of": "2026-11-30",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -762,326 +762,6 @@
  {
   "id": "art.age30.bt.aggressive.month.2026-03",
   "label": "공격안 2026-03 월간 수익률",
-  "value": -1.15,
-  "unit": "%",
-  "display": "-1.15%",
-  "as_of": "2026-11-30",
-  "basis": "일별 TWR 연결",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.bt.fx.2026-03",
-  "label": "2026-03 원/달러 월간 변화",
-  "value": 5.85,
-  "unit": "%",
-  "display": "+5.85%",
-  "as_of": "2026-11-30",
-  "basis": "월말 ÷ 전월말 − 1",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.bt.conservative.month.2026-04",
-  "label": "보수안 2026-04 월간 수익률",
-  "value": 5.76,
-  "unit": "%",
-  "display": "+5.76%",
-  "as_of": "2026-11-30",
-  "basis": "일별 TWR 연결",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.bt.moderate.month.2026-04",
-  "label": "중립안 2026-04 월간 수익률",
-  "value": 7.22,
-  "unit": "%",
-  "display": "+7.22%",
-  "as_of": "2026-11-30",
-  "basis": "일별 TWR 연결",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.bt.aggressive.month.2026-04",
-  "label": "공격안 2026-04 월간 수익률",
-  "value": 8.18,
-  "unit": "%",
-  "display": "+8.18%",
-  "as_of": "2026-11-30",
-  "basis": "일별 TWR 연결",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.bt.fx.2026-04",
-  "label": "2026-04 원/달러 월간 변화",
-  "value": -1.9,
-  "unit": "%",
-  "display": "-1.90%",
-  "as_of": "2026-11-30",
-  "basis": "월말 ÷ 전월말 − 1",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.bt.conservative.month.2026-05",
-  "label": "보수안 2026-05 월간 수익률",
-  "value": 4.93,
-  "unit": "%",
-  "display": "+4.93%",
-  "as_of": "2026-11-30",
-  "basis": "일별 TWR 연결",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.bt.moderate.month.2026-05",
-  "label": "중립안 2026-05 월간 수익률",
-  "value": 5.99,
-  "unit": "%",
-  "display": "+5.99%",
-  "as_of": "2026-11-30",
-  "basis": "일별 TWR 연결",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.bt.aggressive.month.2026-05",
-  "label": "공격안 2026-05 월간 수익률",
-  "value": 6.67,
-  "unit": "%",
-  "display": "+6.67%",
-  "as_of": "2026-11-30",
-  "basis": "일별 TWR 연결",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.bt.fx.2026-05",
-  "label": "2026-05 원/달러 월간 변화",
-  "value": 0.53,
-  "unit": "%",
-  "display": "+0.53%",
-  "as_of": "2026-11-30",
-  "basis": "월말 ÷ 전월말 − 1",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.bt.conservative.month.2026-06",
-  "label": "보수안 2026-06 월간 수익률",
-  "value": 1.89,
-  "unit": "%",
-  "display": "+1.89%",
-  "as_of": "2026-11-30",
-  "basis": "일별 TWR 연결",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.bt.moderate.month.2026-06",
-  "label": "중립안 2026-06 월간 수익률",
-  "value": 2.09,
-  "unit": "%",
-  "display": "+2.09%",
-  "as_of": "2026-11-30",
-  "basis": "일별 TWR 연결",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.bt.aggressive.month.2026-06",
-  "label": "공격안 2026-06 월간 수익률",
-  "value": 2.24,
-  "unit": "%",
-  "display": "+2.24%",
-  "as_of": "2026-11-30",
-  "basis": "일별 TWR 연결",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.bt.fx.2026-06",
-  "label": "2026-06 원/달러 월간 변화",
-  "value": 3.11,
-  "unit": "%",
-  "display": "+3.11%",
-  "as_of": "2026-11-30",
-  "basis": "월말 ÷ 전월말 − 1",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.bt.conservative.month.2026-07",
-  "label": "보수안 2026-07 월간 수익률",
-  "value": -6.11,
-  "unit": "%",
-  "display": "-6.11%",
-  "as_of": "2026-11-30",
-  "basis": "일별 TWR 연결",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.bt.moderate.month.2026-07",
-  "label": "중립안 2026-07 월간 수익률",
-  "value": -7.34,
-  "unit": "%",
-  "display": "-7.34%",
-  "as_of": "2026-11-30",
-  "basis": "일별 TWR 연결",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.bt.aggressive.month.2026-07",
-  "label": "공격안 2026-07 월간 수익률",
-  "value": -8.18,
-  "unit": "%",
-  "display": "-8.18%",
-  "as_of": "2026-11-30",
-  "basis": "일별 TWR 연결",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.bt.fx.2026-07",
-  "label": "2026-07 원/달러 월간 변화",
-  "value": -7.86,
-  "unit": "%",
-  "display": "-7.86%",
-  "as_of": "2026-11-30",
-  "basis": "월말 ÷ 전월말 − 1",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.bt.conservative.month.2026-08",
-  "label": "보수안 2026-08 월간 수익률",
-  "value": -0.26,
-  "unit": "%",
-  "display": "-0.26%",
-  "as_of": "2026-11-30",
-  "basis": "일별 TWR 연결",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.bt.moderate.month.2026-08",
-  "label": "중립안 2026-08 월간 수익률",
-  "value": -0.2,
-  "unit": "%",
-  "display": "-0.20%",
-  "as_of": "2026-11-30",
-  "basis": "일별 TWR 연결",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.bt.aggressive.month.2026-08",
-  "label": "공격안 2026-08 월간 수익률",
-  "value": -0.16,
-  "unit": "%",
-  "display": "-0.16%",
-  "as_of": "2026-11-30",
-  "basis": "일별 TWR 연결",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.bt.fx.2026-08",
-  "label": "2026-08 원/달러 월간 변화",
-  "value": -3.06,
-  "unit": "%",
-  "display": "-3.06%",
-  "as_of": "2026-11-30",
-  "basis": "월말 ÷ 전월말 − 1",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.bt.conservative.month.2026-09",
-  "label": "보수안 2026-09 월간 수익률",
-  "value": -2.62,
-  "unit": "%",
-  "display": "-2.62%",
-  "as_of": "2026-11-30",
-  "basis": "일별 TWR 연결",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.bt.moderate.month.2026-09",
-  "label": "중립안 2026-09 월간 수익률",
-  "value": -2.26,
-  "unit": "%",
-  "display": "-2.26%",
-  "as_of": "2026-11-30",
-  "basis": "일별 TWR 연결",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.bt.aggressive.month.2026-09",
-  "label": "공격안 2026-09 월간 수익률",
-  "value": -2.36,
-  "unit": "%",
-  "display": "-2.36%",
-  "as_of": "2026-11-30",
-  "basis": "일별 TWR 연결",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.bt.fx.2026-09",
-  "label": "2026-09 원/달러 월간 변화",
-  "value": -1.93,
-  "unit": "%",
-  "display": "-1.93%",
-  "as_of": "2026-11-30",
-  "basis": "월말 ÷ 전월말 − 1",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.bt.conservative.month.2026-10",
-  "label": "보수안 2026-10 월간 수익률",
-  "value": -1.2,
-  "unit": "%",
-  "display": "-1.20%",
-  "as_of": "2026-11-30",
-  "basis": "일별 TWR 연결",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.bt.moderate.month.2026-10",
-  "label": "중립안 2026-10 월간 수익률",
-  "value": -2.46,
-  "unit": "%",
-  "display": "-2.46%",
-  "as_of": "2026-11-30",
-  "basis": "일별 TWR 연결",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.bt.aggressive.month.2026-10",
-  "label": "공격안 2026-10 월간 수익률",
-  "value": -2.92,
-  "unit": "%",
-  "display": "-2.92%",
-  "as_of": "2026-11-30",
-  "basis": "일별 TWR 연결",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.bt.fx.2026-10",
-  "label": "2026-10 원/달러 월간 변화",
-  "value": -0.93,
-  "unit": "%",
-  "display": "-0.93%",
-  "as_of": "2026-11-30",
-  "basis": "월말 ÷ 전월말 − 1",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.bt.conservative.month.2026-11",
-  "label": "보수안 2026-11 월간 수익률",
-  "value": -2.41,
-  "unit": "%",
-  "display": "-2.41%",
-  "as_of": "2026-11-30",
-  "basis": "일별 TWR 연결",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.bt.moderate.month.2026-11",
-  "label": "중립안 2026-11 월간 수익률",
-  "value": -3.05,
-  "unit": "%",
-  "display": "-3.05%",
-  "as_of": "2026-11-30",
-  "basis": "일별 TWR 연결",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.bt.aggressive.month.2026-11",
-  "label": "공격안 2026-11 월간 수익률",
   "value": -3.48,
   "unit": "%",
   "display": "-3.48%",
@@ -1090,11 +770,331 @@
   "verdict": "✅"
  },
  {
+  "id": "art.age30.bt.fx.2026-03",
+  "label": "2026-03 원/달러 월간 변화",
+  "value": 3.0,
+  "unit": "%",
+  "display": "+3.00%",
+  "as_of": "2026-11-30",
+  "basis": "월말 ÷ 전월말 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.bt.conservative.month.2026-04",
+  "label": "보수안 2026-04 월간 수익률",
+  "value": 5.44,
+  "unit": "%",
+  "display": "+5.44%",
+  "as_of": "2026-11-30",
+  "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.bt.moderate.month.2026-04",
+  "label": "중립안 2026-04 월간 수익률",
+  "value": 6.86,
+  "unit": "%",
+  "display": "+6.86%",
+  "as_of": "2026-11-30",
+  "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.bt.aggressive.month.2026-04",
+  "label": "공격안 2026-04 월간 수익률",
+  "value": 7.79,
+  "unit": "%",
+  "display": "+7.79%",
+  "as_of": "2026-11-30",
+  "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.bt.fx.2026-04",
+  "label": "2026-04 원/달러 월간 변화",
+  "value": -2.32,
+  "unit": "%",
+  "display": "-2.32%",
+  "as_of": "2026-11-30",
+  "basis": "월말 ÷ 전월말 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.bt.conservative.month.2026-05",
+  "label": "보수안 2026-05 월간 수익률",
+  "value": 6.16,
+  "unit": "%",
+  "display": "+6.16%",
+  "as_of": "2026-11-30",
+  "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.bt.moderate.month.2026-05",
+  "label": "중립안 2026-05 월간 수익률",
+  "value": 7.36,
+  "unit": "%",
+  "display": "+7.36%",
+  "as_of": "2026-11-30",
+  "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.bt.aggressive.month.2026-05",
+  "label": "공격안 2026-05 월간 수익률",
+  "value": 8.18,
+  "unit": "%",
+  "display": "+8.18%",
+  "as_of": "2026-11-30",
+  "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.bt.fx.2026-05",
+  "label": "2026-05 원/달러 월간 변화",
+  "value": 2.17,
+  "unit": "%",
+  "display": "+2.17%",
+  "as_of": "2026-11-30",
+  "basis": "월말 ÷ 전월말 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.bt.conservative.month.2026-06",
+  "label": "보수안 2026-06 월간 수익률",
+  "value": 1.59,
+  "unit": "%",
+  "display": "+1.59%",
+  "as_of": "2026-11-30",
+  "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.bt.moderate.month.2026-06",
+  "label": "중립안 2026-06 월간 수익률",
+  "value": 1.76,
+  "unit": "%",
+  "display": "+1.76%",
+  "as_of": "2026-11-30",
+  "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.bt.aggressive.month.2026-06",
+  "label": "공격안 2026-06 월간 수익률",
+  "value": 1.88,
+  "unit": "%",
+  "display": "+1.88%",
+  "as_of": "2026-11-30",
+  "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.bt.fx.2026-06",
+  "label": "2026-06 원/달러 월간 변화",
+  "value": 2.69,
+  "unit": "%",
+  "display": "+2.69%",
+  "as_of": "2026-11-30",
+  "basis": "월말 ÷ 전월말 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.bt.conservative.month.2026-07",
+  "label": "보수안 2026-07 월간 수익률",
+  "value": -5.46,
+  "unit": "%",
+  "display": "-5.46%",
+  "as_of": "2026-11-30",
+  "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.bt.moderate.month.2026-07",
+  "label": "중립안 2026-07 월간 수익률",
+  "value": -6.67,
+  "unit": "%",
+  "display": "-6.67%",
+  "as_of": "2026-11-30",
+  "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.bt.aggressive.month.2026-07",
+  "label": "공격안 2026-07 월간 수익률",
+  "value": -7.46,
+  "unit": "%",
+  "display": "-7.46%",
+  "as_of": "2026-11-30",
+  "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.bt.fx.2026-07",
+  "label": "2026-07 원/달러 월간 변화",
+  "value": -6.98,
+  "unit": "%",
+  "display": "-6.98%",
+  "as_of": "2026-11-30",
+  "basis": "월말 ÷ 전월말 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.bt.conservative.month.2026-08",
+  "label": "보수안 2026-08 월간 수익률",
+  "value": -1.6,
+  "unit": "%",
+  "display": "-1.60%",
+  "as_of": "2026-11-30",
+  "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.bt.moderate.month.2026-08",
+  "label": "중립안 2026-08 월간 수익률",
+  "value": -1.67,
+  "unit": "%",
+  "display": "-1.67%",
+  "as_of": "2026-11-30",
+  "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.bt.aggressive.month.2026-08",
+  "label": "공격안 2026-08 월간 수익률",
+  "value": -1.78,
+  "unit": "%",
+  "display": "-1.78%",
+  "as_of": "2026-11-30",
+  "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.bt.fx.2026-08",
+  "label": "2026-08 원/달러 월간 변화",
+  "value": -4.9,
+  "unit": "%",
+  "display": "-4.90%",
+  "as_of": "2026-11-30",
+  "basis": "월말 ÷ 전월말 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.bt.conservative.month.2026-09",
+  "label": "보수안 2026-09 월간 수익률",
+  "value": -1.86,
+  "unit": "%",
+  "display": "-1.86%",
+  "as_of": "2026-11-30",
+  "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.bt.moderate.month.2026-09",
+  "label": "중립안 2026-09 월간 수익률",
+  "value": -1.42,
+  "unit": "%",
+  "display": "-1.42%",
+  "as_of": "2026-11-30",
+  "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.bt.aggressive.month.2026-09",
+  "label": "공격안 2026-09 월간 수익률",
+  "value": -1.43,
+  "unit": "%",
+  "display": "-1.43%",
+  "as_of": "2026-11-30",
+  "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.bt.fx.2026-09",
+  "label": "2026-09 원/달러 월간 변화",
+  "value": -0.84,
+  "unit": "%",
+  "display": "-0.84%",
+  "as_of": "2026-11-30",
+  "basis": "월말 ÷ 전월말 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.bt.conservative.month.2026-10",
+  "label": "보수안 2026-10 월간 수익률",
+  "value": -1.71,
+  "unit": "%",
+  "display": "-1.71%",
+  "as_of": "2026-11-30",
+  "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.bt.moderate.month.2026-10",
+  "label": "중립안 2026-10 월간 수익률",
+  "value": -3.01,
+  "unit": "%",
+  "display": "-3.01%",
+  "as_of": "2026-11-30",
+  "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.bt.aggressive.month.2026-10",
+  "label": "공격안 2026-10 월간 수익률",
+  "value": -3.52,
+  "unit": "%",
+  "display": "-3.52%",
+  "as_of": "2026-11-30",
+  "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.bt.fx.2026-10",
+  "label": "2026-10 원/달러 월간 변화",
+  "value": -1.63,
+  "unit": "%",
+  "display": "-1.63%",
+  "as_of": "2026-11-30",
+  "basis": "월말 ÷ 전월말 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.bt.conservative.month.2026-11",
+  "label": "보수안 2026-11 월간 수익률",
+  "value": -2.5,
+  "unit": "%",
+  "display": "-2.50%",
+  "as_of": "2026-11-30",
+  "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.bt.moderate.month.2026-11",
+  "label": "중립안 2026-11 월간 수익률",
+  "value": -3.18,
+  "unit": "%",
+  "display": "-3.18%",
+  "as_of": "2026-11-30",
+  "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.bt.aggressive.month.2026-11",
+  "label": "공격안 2026-11 월간 수익률",
+  "value": -3.63,
+  "unit": "%",
+  "display": "-3.63%",
+  "as_of": "2026-11-30",
+  "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
   "id": "art.age30.bt.fx.2026-11",
   "label": "2026-11 원/달러 월간 변화",
-  "value": -0.49,
+  "value": -0.66,
   "unit": "%",
-  "display": "-0.49%",
+  "display": "-0.66%",
   "as_of": "2026-11-30",
   "basis": "월말 ÷ 전월말 − 1",
   "verdict": "✅"
@@ -1152,9 +1152,9 @@
  {
   "id": "art.age30.financial_income_ytd_max",
   "label": "2026년 이자·배당 누계(세전, 3안 중 최대)",
-  "value": 1132816,
+  "value": 1142105,
   "unit": "원",
-  "display": "113만원",
+  "display": "114만원",
   "as_of": "2026-11-30",
   "basis": "분배금 세전 + CMA 이자 세전, 개인투자용 국채 제외",
   "verdict": "✅"
@@ -1162,9 +1162,9 @@
  {
   "id": "art.age30.conservative.xirr",
   "label": "보수안 누적 XIRR(연율)",
-  "value": 10.37,
+  "value": 10.24,
   "unit": "%",
-  "display": "+10.37%",
+  "display": "+10.24%",
   "as_of": "2026-11-30",
   "basis": "불입 음수, 평가액 양수의 연율 내부수익률",
   "verdict": "✅"
@@ -1172,9 +1172,9 @@
  {
   "id": "art.age30.moderate.xirr",
   "label": "중립안 누적 XIRR(연율)",
-  "value": 10.87,
+  "value": 10.67,
   "unit": "%",
-  "display": "+10.87%",
+  "display": "+10.67%",
   "as_of": "2026-11-30",
   "basis": "불입 음수, 평가액 양수의 연율 내부수익률",
   "verdict": "✅"
@@ -1182,9 +1182,9 @@
  {
   "id": "art.age30.aggressive.xirr",
   "label": "공격안 누적 XIRR(연율)",
-  "value": 11.42,
+  "value": 11.21,
   "unit": "%",
-  "display": "+11.42%",
+  "display": "+11.21%",
   "as_of": "2026-11-30",
   "basis": "불입 음수, 평가액 양수의 연율 내부수익률",
   "verdict": "✅"

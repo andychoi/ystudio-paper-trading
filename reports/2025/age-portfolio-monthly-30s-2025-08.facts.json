@@ -12,19 +12,19 @@
  {
   "id": "art.age30.fx_close",
   "label": "월말 원/달러",
-  "value": 1384.41,
+  "value": 1391.5,
   "unit": "원",
-  "display": "1,384.4원",
+  "display": "1,391.5원",
   "as_of": "2025-08-29",
-  "basis": "Yahoo KRW=X 월말 종가",
+  "basis": "네이버 원/달러 월말 종가",
   "verdict": "✅"
  },
  {
   "id": "art.age30.conservative.value",
   "label": "보수안 평가액",
-  "value": 62880095,
+  "value": 63197140,
   "unit": "원",
-  "display": "6,288만원",
+  "display": "6,320만원",
   "as_of": "2025-08-29",
   "basis": "월말 종가 평가액",
   "verdict": "✅"
@@ -42,9 +42,9 @@
  {
   "id": "art.age30.conservative.gain",
   "label": "보수안 원금 대비 손익",
-  "value": 3680095,
+  "value": 3997140,
   "unit": "원",
-  "display": "+368만원",
+  "display": "+400만원",
   "as_of": "2025-08-29",
   "basis": "평가액 − 누적 불입",
   "verdict": "✅"
@@ -52,9 +52,9 @@
  {
   "id": "art.age30.conservative.return_month_krw",
   "label": "보수안 이번 달 수익률(원화)",
-  "value": 1.73,
+  "value": 1.97,
   "unit": "%",
-  "display": "+1.73%",
+  "display": "+1.97%",
   "as_of": "2025-08-29",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -62,9 +62,9 @@
  {
   "id": "art.age30.conservative.return_month_usd",
   "label": "보수안 이번 달 수익률(달러)",
-  "value": 2.32,
+  "value": 2.23,
   "unit": "%",
-  "display": "+2.32%",
+  "display": "+2.23%",
   "as_of": "2025-08-29",
   "basis": "평가액 ÷ 환율의 일별 TWR",
   "verdict": "✅"
@@ -72,9 +72,9 @@
  {
   "id": "art.age30.conservative.return_cum_krw",
   "label": "보수안 누적 수익률(원화)",
-  "value": 6.29,
+  "value": 6.8,
   "unit": "%",
-  "display": "+6.29%",
+  "display": "+6.80%",
   "as_of": "2025-08-29",
   "basis": "시작일부터 일별 TWR 연결",
   "verdict": "✅"
@@ -82,9 +82,9 @@
  {
   "id": "art.age30.conservative.return_cum_usd",
   "label": "보수안 누적 수익률(달러)",
-  "value": 13.13,
+  "value": 12.94,
   "unit": "%",
-  "display": "+13.13%",
+  "display": "+12.94%",
   "as_of": "2025-08-29",
   "basis": "시작일부터 달러 TWR",
   "verdict": "✅"
@@ -92,9 +92,9 @@
  {
   "id": "art.age30.moderate.value",
   "label": "중립안 평가액",
-  "value": 63471810,
+  "value": 63819299,
   "unit": "원",
-  "display": "6,347만원",
+  "display": "6,382만원",
   "as_of": "2025-08-29",
   "basis": "월말 종가 평가액",
   "verdict": "✅"
@@ -112,9 +112,9 @@
  {
   "id": "art.age30.moderate.gain",
   "label": "중립안 원금 대비 손익",
-  "value": 4271810,
+  "value": 4619299,
   "unit": "원",
-  "display": "+427만원",
+  "display": "+462만원",
   "as_of": "2025-08-29",
   "basis": "평가액 − 누적 불입",
   "verdict": "✅"
@@ -122,9 +122,9 @@
  {
   "id": "art.age30.moderate.return_month_krw",
   "label": "중립안 이번 달 수익률(원화)",
-  "value": 1.65,
+  "value": 1.92,
   "unit": "%",
-  "display": "+1.65%",
+  "display": "+1.92%",
   "as_of": "2025-08-29",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -132,9 +132,9 @@
  {
   "id": "art.age30.moderate.return_month_usd",
   "label": "중립안 이번 달 수익률(달러)",
-  "value": 2.24,
+  "value": 2.17,
   "unit": "%",
-  "display": "+2.24%",
+  "display": "+2.17%",
   "as_of": "2025-08-29",
   "basis": "평가액 ÷ 환율의 일별 TWR",
   "verdict": "✅"
@@ -142,9 +142,9 @@
  {
   "id": "art.age30.moderate.return_cum_krw",
   "label": "중립안 누적 수익률(원화)",
-  "value": 7.29,
+  "value": 7.85,
   "unit": "%",
-  "display": "+7.29%",
+  "display": "+7.85%",
   "as_of": "2025-08-29",
   "basis": "시작일부터 일별 TWR 연결",
   "verdict": "✅"
@@ -152,9 +152,9 @@
  {
   "id": "art.age30.moderate.return_cum_usd",
   "label": "중립안 누적 수익률(달러)",
-  "value": 14.19,
+  "value": 14.05,
   "unit": "%",
-  "display": "+14.19%",
+  "display": "+14.05%",
   "as_of": "2025-08-29",
   "basis": "시작일부터 달러 TWR",
   "verdict": "✅"
@@ -162,9 +162,9 @@
  {
   "id": "art.age30.aggressive.value",
   "label": "공격안 평가액",
-  "value": 63774808,
+  "value": 64155740,
   "unit": "원",
-  "display": "6,377만원",
+  "display": "6,416만원",
   "as_of": "2025-08-29",
   "basis": "월말 종가 평가액",
   "verdict": "✅"
@@ -182,9 +182,9 @@
  {
   "id": "art.age30.aggressive.gain",
   "label": "공격안 원금 대비 손익",
-  "value": 4574808,
+  "value": 4955740,
   "unit": "원",
-  "display": "+457만원",
+  "display": "+496만원",
   "as_of": "2025-08-29",
   "basis": "평가액 − 누적 불입",
   "verdict": "✅"
@@ -192,9 +192,9 @@
  {
   "id": "art.age30.aggressive.return_month_krw",
   "label": "공격안 이번 달 수익률(원화)",
-  "value": 1.76,
+  "value": 2.06,
   "unit": "%",
-  "display": "+1.76%",
+  "display": "+2.06%",
   "as_of": "2025-08-29",
   "basis": "일별 TWR 연결",
   "verdict": "✅"
@@ -202,9 +202,9 @@
  {
   "id": "art.age30.aggressive.return_month_usd",
   "label": "공격안 이번 달 수익률(달러)",
-  "value": 2.36,
+  "value": 2.32,
   "unit": "%",
-  "display": "+2.36%",
+  "display": "+2.32%",
   "as_of": "2025-08-29",
   "basis": "평가액 ÷ 환율의 일별 TWR",
   "verdict": "✅"
@@ -212,9 +212,9 @@
  {
   "id": "art.age30.aggressive.return_cum_krw",
   "label": "공격안 누적 수익률(원화)",
-  "value": 7.78,
+  "value": 8.4,
   "unit": "%",
-  "display": "+7.78%",
+  "display": "+8.40%",
   "as_of": "2025-08-29",
   "basis": "시작일부터 일별 TWR 연결",
   "verdict": "✅"
@@ -222,9 +222,9 @@
  {
   "id": "art.age30.aggressive.return_cum_usd",
   "label": "공격안 누적 수익률(달러)",
-  "value": 14.72,
+  "value": 14.63,
   "unit": "%",
-  "display": "+14.72%",
+  "display": "+14.63%",
   "as_of": "2025-08-29",
   "basis": "시작일부터 달러 TWR",
   "verdict": "✅"
@@ -252,9 +252,9 @@
  {
   "id": "art.age30.bench.sp500_krw.month",
   "label": "S&P 500 원화 환산 이번 달",
-  "value": 1.48,
+  "value": 1.82,
   "unit": "%",
-  "display": "+1.48%",
+  "display": "+1.82%",
   "as_of": "2025-08-29",
   "basis": "같은 엔진, 1억원 일시 투자",
   "verdict": "✅"
@@ -262,9 +262,9 @@
  {
   "id": "art.age30.bench.sp500_krw.cum",
   "label": "S&P 500 원화 환산 누적",
-  "value": 4.08,
+  "value": 4.76,
   "unit": "%",
-  "display": "+4.08%",
+  "display": "+4.76%",
   "as_of": "2025-08-29",
   "basis": "같은 엔진, 시작일부터",
   "verdict": "✅"
@@ -272,19 +272,19 @@
  {
   "id": "art.age30.fx_prev_close",
   "label": "전월말 원/달러",
-  "value": 1392.52,
+  "value": 1395.0,
   "unit": "원",
-  "display": "1,392.5원",
+  "display": "1,395.0원",
   "as_of": "2025-08-29",
-  "basis": "Yahoo KRW=X 전월말 종가",
+  "basis": "네이버 원/달러 전월말 종가",
   "verdict": "✅"
  },
  {
   "id": "art.age30.fx_change",
   "label": "원/달러 월간 변화율",
-  "value": -0.58,
+  "value": -0.25,
   "unit": "%",
-  "display": "-0.58%",
+  "display": "-0.25%",
   "as_of": "2025-08-29",
   "basis": "월말 ÷ 전월말 − 1",
   "verdict": "✅"
@@ -292,9 +292,9 @@
  {
   "id": "art.age30.conservative.attr_local",
   "label": "보수안 현지 가격 몫",
-  "value": 2.15,
+  "value": 2.16,
   "unit": "%p",
-  "display": "+2.15%p",
+  "display": "+2.16%p",
   "as_of": "2025-08-29",
   "basis": "일별 기여 연결, 환율 고정",
   "verdict": "✅"
@@ -302,9 +302,9 @@
  {
   "id": "art.age30.conservative.attr_fx",
   "label": "보수안 환율 몫",
-  "value": -0.43,
+  "value": -0.16,
   "unit": "%p",
-  "display": "-0.43%p",
+  "display": "-0.16%p",
   "as_of": "2025-08-29",
   "basis": "보유 단위 × 전일 가격 × 환율 변화",
   "verdict": "✅"
@@ -312,9 +312,9 @@
  {
   "id": "art.age30.conservative.attr_cross",
   "label": "보수안 교차항",
-  "value": 0.01,
+  "value": -0.02,
   "unit": "%p",
-  "display": "+0.01%p",
+  "display": "-0.02%p",
   "as_of": "2025-08-29",
   "basis": "가격 변화 × 환율 변화",
   "verdict": "✅"
@@ -322,9 +322,9 @@
  {
   "id": "art.age30.conservative.usd_exposure",
   "label": "보수안 달러 노출 비중",
-  "value": 52.2,
+  "value": 52.3,
   "unit": "%",
-  "display": "52.2%",
+  "display": "52.3%",
   "as_of": "2025-08-29",
   "basis": "월말 평가액 기준",
   "verdict": "✅"
@@ -332,9 +332,9 @@
  {
   "id": "art.age30.moderate.attr_local",
   "label": "중립안 현지 가격 몫",
-  "value": 2.11,
+  "value": 2.12,
   "unit": "%p",
-  "display": "+2.11%p",
+  "display": "+2.12%p",
   "as_of": "2025-08-29",
   "basis": "일별 기여 연결, 환율 고정",
   "verdict": "✅"
@@ -342,9 +342,9 @@
  {
   "id": "art.age30.moderate.attr_fx",
   "label": "중립안 환율 몫",
-  "value": -0.48,
+  "value": -0.18,
   "unit": "%p",
-  "display": "-0.48%p",
+  "display": "-0.18%p",
   "as_of": "2025-08-29",
   "basis": "보유 단위 × 전일 가격 × 환율 변화",
   "verdict": "✅"
@@ -352,9 +352,9 @@
  {
   "id": "art.age30.moderate.attr_cross",
   "label": "중립안 교차항",
-  "value": 0.01,
+  "value": -0.03,
   "unit": "%p",
-  "display": "+0.01%p",
+  "display": "-0.03%p",
   "as_of": "2025-08-29",
   "basis": "가격 변화 × 환율 변화",
   "verdict": "✅"
@@ -372,9 +372,9 @@
  {
   "id": "art.age30.aggressive.attr_local",
   "label": "공격안 현지 가격 몫",
-  "value": 2.27,
+  "value": 2.28,
   "unit": "%p",
-  "display": "+2.27%p",
+  "display": "+2.28%p",
   "as_of": "2025-08-29",
   "basis": "일별 기여 연결, 환율 고정",
   "verdict": "✅"
@@ -382,9 +382,9 @@
  {
   "id": "art.age30.aggressive.attr_fx",
   "label": "공격안 환율 몫",
-  "value": -0.52,
+  "value": -0.19,
   "unit": "%p",
-  "display": "-0.52%p",
+  "display": "-0.19%p",
   "as_of": "2025-08-29",
   "basis": "보유 단위 × 전일 가격 × 환율 변화",
   "verdict": "✅"
@@ -392,9 +392,9 @@
  {
   "id": "art.age30.aggressive.attr_cross",
   "label": "공격안 교차항",
-  "value": 0.01,
+  "value": -0.03,
   "unit": "%p",
-  "display": "+0.01%p",
+  "display": "-0.03%p",
   "as_of": "2025-08-29",
   "basis": "가격 변화 × 환율 변화",
   "verdict": "✅"
@@ -402,9 +402,9 @@
  {
   "id": "art.age30.aggressive.usd_exposure",
   "label": "공격안 달러 노출 비중",
-  "value": 61.9,
+  "value": 62.0,
   "unit": "%",
-  "display": "61.9%",
+  "display": "62.0%",
   "as_of": "2025-08-29",
   "basis": "월말 평가액 기준",
   "verdict": "✅"
@@ -412,9 +412,9 @@
  {
   "id": "art.age30.fx_effect_min",
   "label": "환율 몫+교차항 최소(3안)",
-  "value": -0.51,
+  "value": -0.22,
   "unit": "%p",
-  "display": "-0.51%p",
+  "display": "-0.22%p",
   "as_of": "2025-08-29",
   "basis": "attr_fx + attr_cross",
   "verdict": "✅"
@@ -422,9 +422,9 @@
  {
   "id": "art.age30.fx_effect_max",
   "label": "환율 몫+교차항 최대(3안)",
-  "value": -0.43,
+  "value": -0.19,
   "unit": "%p",
-  "display": "-0.43%p",
+  "display": "-0.19%p",
   "as_of": "2025-08-29",
   "basis": "attr_fx + attr_cross",
   "verdict": "✅"
@@ -502,9 +502,9 @@
  {
   "id": "art.age30.conservative.top_contrib",
   "label": "보수안 이번 달 기여 1위 금액(VXUS (선진+신흥))",
-  "value": 443513,
+  "value": 487762,
   "unit": "원",
-  "display": "+443,513원",
+  "display": "+487,762원",
   "as_of": "2025-08-29",
   "basis": "행별 일별 손익 합",
   "verdict": "✅"
@@ -512,9 +512,9 @@
  {
   "id": "art.age30.conservative.bottom_contrib",
   "label": "보수안 이번 달 기여 최하위 금액(KODEX 200 (069500))",
-  "value": -57925,
+  "value": -57918,
   "unit": "원",
-  "display": "-57,925원",
+  "display": "-57,918원",
   "as_of": "2025-08-29",
   "basis": "행별 일별 손익 합",
   "verdict": "✅"
@@ -522,9 +522,9 @@
  {
   "id": "art.age30.moderate.top_contrib",
   "label": "중립안 이번 달 기여 1위 금액(VXUS (선진+신흥))",
-  "value": 513853,
+  "value": 565118,
   "unit": "원",
-  "display": "+513,853원",
+  "display": "+565,118원",
   "as_of": "2025-08-29",
   "basis": "행별 일별 손익 합",
   "verdict": "✅"
@@ -532,9 +532,9 @@
  {
   "id": "art.age30.moderate.bottom_contrib",
   "label": "중립안 이번 달 기여 최하위 금액(KODEX 200 (069500))",
-  "value": -58035,
+  "value": -58024,
   "unit": "원",
-  "display": "-58,035원",
+  "display": "-58,024원",
   "as_of": "2025-08-29",
   "basis": "행별 일별 손익 합",
   "verdict": "✅"
@@ -542,9 +542,9 @@
  {
   "id": "art.age30.aggressive.top_contrib",
   "label": "공격안 이번 달 기여 1위 금액(VXUS (선진+신흥))",
-  "value": 559510,
+  "value": 615500,
   "unit": "원",
-  "display": "+559,510원",
+  "display": "+615,500원",
   "as_of": "2025-08-29",
   "basis": "행별 일별 손익 합",
   "verdict": "✅"
@@ -552,9 +552,9 @@
  {
   "id": "art.age30.aggressive.bottom_contrib",
   "label": "공격안 이번 달 기여 최하위 금액(KODEX 200 (069500))",
-  "value": -57899,
+  "value": -57884,
   "unit": "원",
-  "display": "-57,899원",
+  "display": "-57,884원",
   "as_of": "2025-08-29",
   "basis": "행별 일별 손익 합",
   "verdict": "✅"
@@ -612,9 +612,9 @@
  {
   "id": "art.age30.conservative.attr.us_large",
   "label": "보수안 VOO (S&P 500) 기여",
-  "value": 0.52,
+  "value": 0.64,
   "unit": "%p",
-  "display": "+0.52%p",
+  "display": "+0.64%p",
   "as_of": "2025-08-29",
   "basis": "일별 기여를 누적 성장률로 연결",
   "verdict": "✅"
@@ -622,76 +622,6 @@
  {
   "id": "art.age30.moderate.attr.us_large",
   "label": "중립안 VOO (S&P 500) 기여",
-  "value": 0.59,
-  "unit": "%p",
-  "display": "+0.59%p",
-  "as_of": "2025-08-29",
-  "basis": "일별 기여를 누적 성장률로 연결",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.aggressive.attr.us_large",
-  "label": "공격안 VOO (S&P 500) 기여",
-  "value": 0.66,
-  "unit": "%p",
-  "display": "+0.66%p",
-  "as_of": "2025-08-29",
-  "basis": "일별 기여를 누적 성장률로 연결",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.moderate.attr.us_growth",
-  "label": "중립안 QQQM (나스닥100) 기여",
-  "value": 0.03,
-  "unit": "%p",
-  "display": "+0.03%p",
-  "as_of": "2025-08-29",
-  "basis": "일별 기여를 누적 성장률로 연결",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.aggressive.attr.us_growth",
-  "label": "공격안 QQQM (나스닥100) 기여",
-  "value": 0.04,
-  "unit": "%p",
-  "display": "+0.04%p",
-  "as_of": "2025-08-29",
-  "basis": "일별 기여를 누적 성장률로 연결",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.conservative.attr.us_dividend",
-  "label": "보수안 SCHD 기여",
-  "value": 0.47,
-  "unit": "%p",
-  "display": "+0.47%p",
-  "as_of": "2025-08-29",
-  "basis": "일별 기여를 누적 성장률로 연결",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.moderate.attr.us_dividend",
-  "label": "중립안 SCHD 기여",
-  "value": 0.23,
-  "unit": "%p",
-  "display": "+0.23%p",
-  "as_of": "2025-08-29",
-  "basis": "일별 기여를 누적 성장률로 연결",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.aggressive.attr.us_dividend",
-  "label": "공격안 SCHD 기여",
-  "value": 0.23,
-  "unit": "%p",
-  "display": "+0.23%p",
-  "as_of": "2025-08-29",
-  "basis": "일별 기여를 누적 성장률로 연결",
-  "verdict": "✅"
- },
- {
-  "id": "art.age30.conservative.attr.intl_equity",
-  "label": "보수안 VXUS (선진+신흥) 기여",
   "value": 0.72,
   "unit": "%p",
   "display": "+0.72%p",
@@ -700,8 +630,8 @@
   "verdict": "✅"
  },
  {
-  "id": "art.age30.moderate.attr.intl_equity",
-  "label": "중립안 VXUS (선진+신흥) 기여",
+  "id": "art.age30.aggressive.attr.us_large",
+  "label": "공격안 VOO (S&P 500) 기여",
   "value": 0.82,
   "unit": "%p",
   "display": "+0.82%p",
@@ -710,11 +640,81 @@
   "verdict": "✅"
  },
  {
+  "id": "art.age30.moderate.attr.us_growth",
+  "label": "중립안 QQQM (나스닥100) 기여",
+  "value": 0.05,
+  "unit": "%p",
+  "display": "+0.05%p",
+  "as_of": "2025-08-29",
+  "basis": "일별 기여를 누적 성장률로 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.aggressive.attr.us_growth",
+  "label": "공격안 QQQM (나스닥100) 기여",
+  "value": 0.07,
+  "unit": "%p",
+  "display": "+0.07%p",
+  "as_of": "2025-08-29",
+  "basis": "일별 기여를 누적 성장률로 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.conservative.attr.us_dividend",
+  "label": "보수안 SCHD 기여",
+  "value": 0.5,
+  "unit": "%p",
+  "display": "+0.50%p",
+  "as_of": "2025-08-29",
+  "basis": "일별 기여를 누적 성장률로 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.moderate.attr.us_dividend",
+  "label": "중립안 SCHD 기여",
+  "value": 0.25,
+  "unit": "%p",
+  "display": "+0.25%p",
+  "as_of": "2025-08-29",
+  "basis": "일별 기여를 누적 성장률로 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.aggressive.attr.us_dividend",
+  "label": "공격안 SCHD 기여",
+  "value": 0.25,
+  "unit": "%p",
+  "display": "+0.25%p",
+  "as_of": "2025-08-29",
+  "basis": "일별 기여를 누적 성장률로 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.conservative.attr.intl_equity",
+  "label": "보수안 VXUS (선진+신흥) 기여",
+  "value": 0.79,
+  "unit": "%p",
+  "display": "+0.79%p",
+  "as_of": "2025-08-29",
+  "basis": "일별 기여를 누적 성장률로 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age30.moderate.attr.intl_equity",
+  "label": "중립안 VXUS (선진+신흥) 기여",
+  "value": 0.9,
+  "unit": "%p",
+  "display": "+0.90%p",
+  "as_of": "2025-08-29",
+  "basis": "일별 기여를 누적 성장률로 연결",
+  "verdict": "✅"
+ },
+ {
   "id": "art.age30.aggressive.attr.intl_equity",
   "label": "공격안 VXUS (선진+신흥) 기여",
-  "value": 0.89,
+  "value": 0.98,
   "unit": "%p",
-  "display": "+0.89%p",
+  "display": "+0.98%p",
   "as_of": "2025-08-29",
   "basis": "일별 기여를 누적 성장률로 연결",
   "verdict": "✅"
@@ -812,9 +812,9 @@
  {
   "id": "art.age30.conservative.attr.us_treasury",
   "label": "보수안 VGIT (미 중기국채) 기여",
-  "value": 0.06,
+  "value": 0.09,
   "unit": "%p",
-  "display": "+0.06%p",
+  "display": "+0.09%p",
   "as_of": "2025-08-29",
   "basis": "일별 기여를 누적 성장률로 연결",
   "verdict": "✅"
@@ -822,9 +822,9 @@
  {
   "id": "art.age30.moderate.attr.us_treasury",
   "label": "중립안 VGIT (미 중기국채) 기여",
-  "value": 0.04,
+  "value": 0.05,
   "unit": "%p",
-  "display": "+0.04%p",
+  "display": "+0.05%p",
   "as_of": "2025-08-29",
   "basis": "일별 기여를 누적 성장률로 연결",
   "verdict": "✅"
@@ -902,9 +902,9 @@
  {
   "id": "art.age30.conservative.vol",
   "label": "보수안 변동성(연율)",
-  "value": 15.19,
+  "value": 11.73,
   "unit": "%",
-  "display": "15.19%",
+  "display": "11.73%",
   "as_of": "2025-08-29",
   "basis": "일별 수익률 표준편차 × √252",
   "verdict": "✅"
@@ -912,9 +912,9 @@
  {
   "id": "art.age30.conservative.mdd",
   "label": "보수안 최대낙폭",
-  "value": -9.31,
+  "value": -8.72,
   "unit": "%",
-  "display": "-9.31%",
+  "display": "-8.72%",
   "as_of": "2025-08-29",
   "basis": "수익률 지수 고점 대비",
   "verdict": "✅"
@@ -922,9 +922,9 @@
  {
   "id": "art.age30.conservative.sharpe",
   "label": "보수안 샤프지수",
-  "value": 0.37,
+  "value": 0.5,
   "unit": "배",
-  "display": "0.37",
+  "display": "0.50",
   "as_of": "2025-08-29",
   "basis": "원화 기준선 대비 초과수익 ÷ 변동성",
   "verdict": "✅"
@@ -942,9 +942,9 @@
  {
   "id": "art.age30.conservative.te",
   "label": "보수안 추적오차(연율)",
-  "value": 9.6,
+  "value": 9.03,
   "unit": "%",
-  "display": "9.60%",
+  "display": "9.03%",
   "as_of": "2025-08-29",
   "basis": "주간 초과수익률 표준편차 × √52",
   "verdict": "✅"
@@ -952,9 +952,9 @@
  {
   "id": "art.age30.moderate.vol",
   "label": "중립안 변동성(연율)",
-  "value": 17.97,
+  "value": 13.98,
   "unit": "%",
-  "display": "17.97%",
+  "display": "13.98%",
   "as_of": "2025-08-29",
   "basis": "일별 수익률 표준편차 × √252",
   "verdict": "✅"
@@ -962,9 +962,9 @@
  {
   "id": "art.age30.moderate.mdd",
   "label": "중립안 최대낙폭",
-  "value": -11.59,
+  "value": -10.91,
   "unit": "%",
-  "display": "-11.59%",
+  "display": "-10.91%",
   "as_of": "2025-08-29",
   "basis": "수익률 지수 고점 대비",
   "verdict": "✅"
@@ -972,9 +972,9 @@
  {
   "id": "art.age30.moderate.sharpe",
   "label": "중립안 샤프지수",
-  "value": 0.41,
+  "value": 0.54,
   "unit": "배",
-  "display": "0.41",
+  "display": "0.54",
   "as_of": "2025-08-29",
   "basis": "원화 기준선 대비 초과수익 ÷ 변동성",
   "verdict": "✅"
@@ -992,9 +992,9 @@
  {
   "id": "art.age30.moderate.te",
   "label": "중립안 추적오차(연율)",
-  "value": 7.22,
+  "value": 6.84,
   "unit": "%",
-  "display": "7.22%",
+  "display": "6.84%",
   "as_of": "2025-08-29",
   "basis": "주간 초과수익률 표준편차 × √52",
   "verdict": "✅"
@@ -1002,9 +1002,9 @@
  {
   "id": "art.age30.aggressive.vol",
   "label": "공격안 변동성(연율)",
-  "value": 20.47,
+  "value": 16.01,
   "unit": "%",
-  "display": "20.47%",
+  "display": "16.01%",
   "as_of": "2025-08-29",
   "basis": "일별 수익률 표준편차 × √252",
   "verdict": "✅"
@@ -1012,9 +1012,9 @@
  {
   "id": "art.age30.aggressive.mdd",
   "label": "공격안 최대낙폭",
-  "value": -13.38,
+  "value": -12.62,
   "unit": "%",
-  "display": "-13.38%",
+  "display": "-12.62%",
   "as_of": "2025-08-29",
   "basis": "수익률 지수 고점 대비",
   "verdict": "✅"
@@ -1022,9 +1022,9 @@
  {
   "id": "art.age30.aggressive.sharpe",
   "label": "공격안 샤프지수",
-  "value": 0.42,
+  "value": 0.54,
   "unit": "배",
-  "display": "0.42",
+  "display": "0.54",
   "as_of": "2025-08-29",
   "basis": "원화 기준선 대비 초과수익 ÷ 변동성",
   "verdict": "✅"
@@ -1032,9 +1032,9 @@
  {
   "id": "art.age30.aggressive.beta",
   "label": "공격안 베타",
-  "value": 0.78,
+  "value": 0.77,
   "unit": "배",
-  "display": "0.78",
+  "display": "0.77",
   "as_of": "2025-08-29",
   "basis": "주간 수익률, S&P 500 원화 환산 대비",
   "verdict": "✅"
@@ -1042,9 +1042,9 @@
  {
   "id": "art.age30.aggressive.te",
   "label": "공격안 추적오차(연율)",
-  "value": 5.42,
+  "value": 5.21,
   "unit": "%",
-  "display": "5.42%",
+  "display": "5.21%",
   "as_of": "2025-08-29",
   "basis": "주간 초과수익률 표준편차 × √52",
   "verdict": "✅"
@@ -1052,9 +1052,9 @@
  {
   "id": "art.age30.bench.sp500_krw.vol",
   "label": "S&P 500 원화 환산 변동성(연율)",
-  "value": 25.73,
+  "value": 20.81,
   "unit": "%",
-  "display": "25.73%",
+  "display": "20.81%",
   "as_of": "2025-08-29",
   "basis": "일별 수익률 표준편차 × √252",
   "verdict": "✅"
@@ -1062,9 +1062,9 @@
  {
   "id": "art.age30.bench.sp500_krw.mdd",
   "label": "S&P 500 원화 환산 최대낙폭",
-  "value": -17.7,
+  "value": -17.23,
   "unit": "%",
-  "display": "-17.70%",
+  "display": "-17.23%",
   "as_of": "2025-08-29",
   "basis": "수익률 지수 고점 대비",
   "verdict": "✅"
@@ -1072,9 +1072,9 @@
  {
   "id": "art.age30.bench.sp500_krw.sharpe",
   "label": "S&P 500 원화 환산 샤프지수",
-  "value": 0.18,
+  "value": 0.22,
   "unit": "배",
-  "display": "0.18",
+  "display": "0.22",
   "as_of": "2025-08-29",
   "basis": "원화 기준선 대비 초과수익 ÷ 변동성",
   "verdict": "✅"
@@ -1142,9 +1142,9 @@
  {
   "id": "art.age30.bench.kr_baseline.te",
   "label": "원화 기준선 추적오차(연율)",
-  "value": 21.15,
+  "value": 19.7,
   "unit": "%",
-  "display": "21.15%",
+  "display": "19.70%",
   "as_of": "2025-08-29",
   "basis": "주간 초과수익률 표준편차 × √52",
   "verdict": "✅"
@@ -1182,9 +1182,9 @@
  {
   "id": "art.age30.moderate.actual.us_large",
   "label": "중립안 VOO (S&P 500) 월말 비중",
-  "value": 40.1,
+  "value": 40.2,
   "unit": "%",
-  "display": "40.1%",
+  "display": "40.2%",
   "as_of": "2025-08-29",
   "basis": "월말 평가액 ÷ 총 평가액",
   "verdict": "✅"
@@ -1262,9 +1262,9 @@
  {
   "id": "art.age30.conservative.actual.us_dividend",
   "label": "보수안 SCHD 월말 비중",
-  "value": 10.1,
+  "value": 10.2,
   "unit": "%",
-  "display": "10.1%",
+  "display": "10.2%",
   "as_of": "2025-08-29",
   "basis": "월말 평가액 ÷ 총 평가액",
   "verdict": "✅"
@@ -1682,9 +1682,9 @@
  {
   "id": "art.age30.conservative.class_actual.equity",
   "label": "보수안 주식 월말",
-  "value": 71.0,
+  "value": 71.1,
   "unit": "%",
-  "display": "71.0%",
+  "display": "71.1%",
   "as_of": "2025-08-29",
   "basis": "월말 평가액 집계",
   "verdict": "✅"
@@ -1702,9 +1702,9 @@
  {
   "id": "art.age30.moderate.class_actual.equity",
   "label": "중립안 주식 월말",
-  "value": 80.7,
+  "value": 80.8,
   "unit": "%",
-  "display": "80.7%",
+  "display": "80.8%",
   "as_of": "2025-08-29",
   "basis": "월말 평가액 집계",
   "verdict": "✅"
@@ -1862,9 +1862,9 @@
  {
   "id": "art.age30.conservative.class_actual.usd_exposure",
   "label": "보수안 달러 노출 월말",
-  "value": 52.2,
+  "value": 52.3,
   "unit": "%",
-  "display": "52.2%",
+  "display": "52.3%",
   "as_of": "2025-08-29",
   "basis": "월말 평가액 집계",
   "verdict": "✅"
@@ -1902,9 +1902,9 @@
  {
   "id": "art.age30.aggressive.class_actual.usd_exposure",
   "label": "공격안 달러 노출 월말",
-  "value": 61.9,
+  "value": 62.0,
   "unit": "%",
-  "display": "61.9%",
+  "display": "62.0%",
   "as_of": "2025-08-29",
   "basis": "월말 평가액 집계",
   "verdict": "✅"
@@ -1922,9 +1922,9 @@
  {
   "id": "art.age30.conservative.contrib_buy.intl_equity",
   "label": "보수안 불입 매수 VXUS (선진+신흥)",
-  "value": 176834,
+  "value": 189931,
   "unit": "원",
-  "display": "176,834원",
+  "display": "189,931원",
   "as_of": "2025-08-29",
   "basis": "불입일 매수 금액",
   "verdict": "✅"
@@ -1932,9 +1932,9 @@
  {
   "id": "art.age30.conservative.contrib_buy.kr_cash",
   "label": "보수안 불입 매수 원화 CMA·MMF",
-  "value": 147021,
+  "value": 136561,
   "unit": "원",
-  "display": "147,021원",
+  "display": "136,561원",
   "as_of": "2025-08-29",
   "basis": "불입일 매수 금액",
   "verdict": "✅"
@@ -1942,9 +1942,9 @@
  {
   "id": "art.age30.conservative.fees_month",
   "label": "보수안 이번 달 비용",
-  "value": 573,
+  "value": 613,
   "unit": "원",
-  "display": "573원",
+  "display": "613원",
   "as_of": "2025-08-29",
   "basis": "불입 매수 수수료 + 환전 스프레드",
   "verdict": "✅"
@@ -1962,9 +1962,9 @@
  {
   "id": "art.age30.moderate.contrib_buy.intl_equity",
   "label": "중립안 불입 매수 VXUS (선진+신흥)",
-  "value": 256914,
+  "value": 264684,
   "unit": "원",
-  "display": "256,914원",
+  "display": "264,684원",
   "as_of": "2025-08-29",
   "basis": "불입일 매수 금액",
   "verdict": "✅"
@@ -1972,9 +1972,9 @@
  {
   "id": "art.age30.moderate.contrib_buy.kr_cash",
   "label": "중립안 불입 매수 원화 CMA·MMF",
-  "value": 138585,
+  "value": 126324,
   "unit": "원",
-  "display": "138,585원",
+  "display": "126,324원",
   "as_of": "2025-08-29",
   "basis": "불입일 매수 금액",
   "verdict": "✅"
@@ -1982,9 +1982,9 @@
  {
   "id": "art.age30.moderate.fees_month",
   "label": "중립안 이번 달 비용",
-  "value": 668,
+  "value": 710,
   "unit": "원",
-  "display": "668원",
+  "display": "710원",
   "as_of": "2025-08-29",
   "basis": "불입 매수 수수료 + 환전 스프레드",
   "verdict": "✅"
@@ -2002,9 +2002,9 @@
  {
   "id": "art.age30.aggressive.contrib_buy.intl_equity",
   "label": "공격안 불입 매수 VXUS (선진+신흥)",
-  "value": 316571,
+  "value": 320804,
   "unit": "원",
-  "display": "316,571원",
+  "display": "320,804원",
   "as_of": "2025-08-29",
   "basis": "불입일 매수 금액",
   "verdict": "✅"
@@ -2012,9 +2012,9 @@
  {
   "id": "art.age30.aggressive.contrib_buy.us_large",
   "label": "공격안 불입 매수 VOO (S&P 500)",
-  "value": 95075,
+  "value": 103751,
   "unit": "원",
-  "display": "95,075원",
+  "display": "103,751원",
   "as_of": "2025-08-29",
   "basis": "불입일 매수 금액",
   "verdict": "✅"
@@ -2022,9 +2022,9 @@
  {
   "id": "art.age30.aggressive.fees_month",
   "label": "공격안 이번 달 비용",
-  "value": 873,
+  "value": 897,
   "unit": "원",
-  "display": "873원",
+  "display": "897원",
   "as_of": "2025-08-29",
   "basis": "불입 매수 수수료 + 환전 스프레드",
   "verdict": "✅"
@@ -2032,9 +2032,9 @@
  {
   "id": "art.age30.conservative.policy.daily_5_25_plus_quarterly.twr",
   "label": "보수안 매일 5/25 + 분기 점검(기본) 순수익률",
-  "value": 6.29,
+  "value": 6.8,
   "unit": "%",
-  "display": "+6.29%",
+  "display": "+6.80%",
   "as_of": "2025-08-29",
   "basis": "같은 구간·같은 엔진, 비용·세금 차감 후",
   "verdict": "✅"
@@ -2042,9 +2042,9 @@
  {
   "id": "art.age30.conservative.policy.daily_5_25_plus_quarterly.turnover",
   "label": "보수안 매일 5/25 + 분기 점검(기본) 매도 회전율",
-  "value": 0.99,
+  "value": 0.94,
   "unit": "%",
-  "display": "0.99%",
+  "display": "0.94%",
   "as_of": "2025-08-29",
   "basis": "매도 금액 ÷ 평균 평가액",
   "verdict": "✅"
@@ -2052,9 +2052,9 @@
  {
   "id": "art.age30.conservative.policy.daily_5_25_plus_quarterly.max_drift",
   "label": "보수안 매일 5/25 + 분기 점검(기본) 최대 이탈",
-  "value": 1.88,
+  "value": 1.83,
   "unit": "%p",
-  "display": "1.88%p",
+  "display": "1.83%p",
   "as_of": "2025-08-29",
   "basis": "일별 행 비중 − 목표 최대",
   "verdict": "✅"
@@ -2072,9 +2072,9 @@
  {
   "id": "art.age30.conservative.policy.monthly_flat_5.twr",
   "label": "보수안 월간 일괄 ±5%p 순수익률",
-  "value": 6.38,
+  "value": 6.9,
   "unit": "%",
-  "display": "+6.38%",
+  "display": "+6.90%",
   "as_of": "2025-08-29",
   "basis": "같은 구간·같은 엔진, 비용·세금 차감 후",
   "verdict": "✅"
@@ -2092,9 +2092,9 @@
  {
   "id": "art.age30.conservative.policy.monthly_flat_5.max_drift",
   "label": "보수안 월간 일괄 ±5%p 최대 이탈",
-  "value": 2.31,
+  "value": 2.25,
   "unit": "%p",
-  "display": "2.31%p",
+  "display": "2.25%p",
   "as_of": "2025-08-29",
   "basis": "일별 행 비중 − 목표 최대",
   "verdict": "✅"
@@ -2112,9 +2112,9 @@
  {
   "id": "art.age30.conservative.policy.quarterly_fixed.twr",
   "label": "보수안 분기 고정 순수익률",
-  "value": 6.29,
+  "value": 6.8,
   "unit": "%",
-  "display": "+6.29%",
+  "display": "+6.80%",
   "as_of": "2025-08-29",
   "basis": "같은 구간·같은 엔진, 비용·세금 차감 후",
   "verdict": "✅"
@@ -2122,9 +2122,9 @@
  {
   "id": "art.age30.conservative.policy.quarterly_fixed.turnover",
   "label": "보수안 분기 고정 매도 회전율",
-  "value": 0.99,
+  "value": 0.94,
   "unit": "%",
-  "display": "0.99%",
+  "display": "0.94%",
   "as_of": "2025-08-29",
   "basis": "매도 금액 ÷ 평균 평가액",
   "verdict": "✅"
@@ -2132,9 +2132,9 @@
  {
   "id": "art.age30.conservative.policy.quarterly_fixed.max_drift",
   "label": "보수안 분기 고정 최대 이탈",
-  "value": 1.88,
+  "value": 1.83,
   "unit": "%p",
-  "display": "1.88%p",
+  "display": "1.83%p",
   "as_of": "2025-08-29",
   "basis": "일별 행 비중 − 목표 최대",
   "verdict": "✅"
@@ -2152,9 +2152,9 @@
  {
   "id": "art.age30.moderate.policy.daily_5_25_plus_quarterly.twr",
   "label": "중립안 매일 5/25 + 분기 점검(기본) 순수익률",
-  "value": 7.29,
+  "value": 7.85,
   "unit": "%",
-  "display": "+7.29%",
+  "display": "+7.85%",
   "as_of": "2025-08-29",
   "basis": "같은 구간·같은 엔진, 비용·세금 차감 후",
   "verdict": "✅"
@@ -2172,9 +2172,9 @@
  {
   "id": "art.age30.moderate.policy.daily_5_25_plus_quarterly.max_drift",
   "label": "중립안 매일 5/25 + 분기 점검(기본) 최대 이탈",
-  "value": 1.85,
+  "value": 1.81,
   "unit": "%p",
-  "display": "1.85%p",
+  "display": "1.81%p",
   "as_of": "2025-08-29",
   "basis": "일별 행 비중 − 목표 최대",
   "verdict": "✅"
@@ -2192,9 +2192,9 @@
  {
   "id": "art.age30.moderate.policy.monthly_flat_5.twr",
   "label": "중립안 월간 일괄 ±5%p 순수익률",
-  "value": 7.39,
+  "value": 7.95,
   "unit": "%",
-  "display": "+7.39%",
+  "display": "+7.95%",
   "as_of": "2025-08-29",
   "basis": "같은 구간·같은 엔진, 비용·세금 차감 후",
   "verdict": "✅"
@@ -2212,9 +2212,9 @@
  {
   "id": "art.age30.moderate.policy.monthly_flat_5.max_drift",
   "label": "중립안 월간 일괄 ±5%p 최대 이탈",
-  "value": 2.46,
+  "value": 2.41,
   "unit": "%p",
-  "display": "2.46%p",
+  "display": "2.41%p",
   "as_of": "2025-08-29",
   "basis": "일별 행 비중 − 목표 최대",
   "verdict": "✅"
@@ -2232,9 +2232,9 @@
  {
   "id": "art.age30.moderate.policy.quarterly_fixed.twr",
   "label": "중립안 분기 고정 순수익률",
-  "value": 7.29,
+  "value": 7.85,
   "unit": "%",
-  "display": "+7.29%",
+  "display": "+7.85%",
   "as_of": "2025-08-29",
   "basis": "같은 구간·같은 엔진, 비용·세금 차감 후",
   "verdict": "✅"
@@ -2252,9 +2252,9 @@
  {
   "id": "art.age30.moderate.policy.quarterly_fixed.max_drift",
   "label": "중립안 분기 고정 최대 이탈",
-  "value": 1.85,
+  "value": 1.81,
   "unit": "%p",
-  "display": "1.85%p",
+  "display": "1.81%p",
   "as_of": "2025-08-29",
   "basis": "일별 행 비중 − 목표 최대",
   "verdict": "✅"
@@ -2272,9 +2272,9 @@
  {
   "id": "art.age30.aggressive.policy.daily_5_25_plus_quarterly.twr",
   "label": "공격안 매일 5/25 + 분기 점검(기본) 순수익률",
-  "value": 7.78,
+  "value": 8.4,
   "unit": "%",
-  "display": "+7.78%",
+  "display": "+8.40%",
   "as_of": "2025-08-29",
   "basis": "같은 구간·같은 엔진, 비용·세금 차감 후",
   "verdict": "✅"
@@ -2282,9 +2282,9 @@
  {
   "id": "art.age30.aggressive.policy.daily_5_25_plus_quarterly.turnover",
   "label": "공격안 매일 5/25 + 분기 점검(기본) 매도 회전율",
-  "value": 1.28,
+  "value": 1.29,
   "unit": "%",
-  "display": "1.28%",
+  "display": "1.29%",
   "as_of": "2025-08-29",
   "basis": "매도 금액 ÷ 평균 평가액",
   "verdict": "✅"
@@ -2292,9 +2292,9 @@
  {
   "id": "art.age30.aggressive.policy.daily_5_25_plus_quarterly.max_drift",
   "label": "공격안 매일 5/25 + 분기 점검(기본) 최대 이탈",
-  "value": 1.65,
+  "value": 1.61,
   "unit": "%p",
-  "display": "1.65%p",
+  "display": "1.61%p",
   "as_of": "2025-08-29",
   "basis": "일별 행 비중 − 목표 최대",
   "verdict": "✅"
@@ -2312,9 +2312,9 @@
  {
   "id": "art.age30.aggressive.policy.monthly_flat_5.twr",
   "label": "공격안 월간 일괄 ±5%p 순수익률",
-  "value": 7.88,
+  "value": 8.5,
   "unit": "%",
-  "display": "+7.88%",
+  "display": "+8.50%",
   "as_of": "2025-08-29",
   "basis": "같은 구간·같은 엔진, 비용·세금 차감 후",
   "verdict": "✅"
@@ -2332,9 +2332,9 @@
  {
   "id": "art.age30.aggressive.policy.monthly_flat_5.max_drift",
   "label": "공격안 월간 일괄 ±5%p 최대 이탈",
-  "value": 2.36,
+  "value": 2.33,
   "unit": "%p",
-  "display": "2.36%p",
+  "display": "2.33%p",
   "as_of": "2025-08-29",
   "basis": "일별 행 비중 − 목표 최대",
   "verdict": "✅"
@@ -2352,9 +2352,9 @@
  {
   "id": "art.age30.aggressive.policy.quarterly_fixed.twr",
   "label": "공격안 분기 고정 순수익률",
-  "value": 7.78,
+  "value": 8.4,
   "unit": "%",
-  "display": "+7.78%",
+  "display": "+8.40%",
   "as_of": "2025-08-29",
   "basis": "같은 구간·같은 엔진, 비용·세금 차감 후",
   "verdict": "✅"
@@ -2362,9 +2362,9 @@
  {
   "id": "art.age30.aggressive.policy.quarterly_fixed.turnover",
   "label": "공격안 분기 고정 매도 회전율",
-  "value": 1.28,
+  "value": 1.29,
   "unit": "%",
-  "display": "1.28%",
+  "display": "1.29%",
   "as_of": "2025-08-29",
   "basis": "매도 금액 ÷ 평균 평가액",
   "verdict": "✅"
@@ -2372,9 +2372,9 @@
  {
   "id": "art.age30.aggressive.policy.quarterly_fixed.max_drift",
   "label": "공격안 분기 고정 최대 이탈",
-  "value": 1.65,
+  "value": 1.61,
   "unit": "%p",
-  "display": "1.65%p",
+  "display": "1.61%p",
   "as_of": "2025-08-29",
   "basis": "일별 행 비중 − 목표 최대",
   "verdict": "✅"
@@ -2402,9 +2402,9 @@
  {
   "id": "art.age30.conservative.sens.contribution_low.value",
   "label": "보수안 월 불입 저 평가액",
-  "value": 59936260,
+  "value": 60228561,
   "unit": "원",
-  "display": "5,994만원",
+  "display": "6,023만원",
   "as_of": "2025-08-29",
   "basis": "같은 엔진, 불입만 변경",
   "verdict": "✅"
@@ -2412,9 +2412,9 @@
  {
   "id": "art.age30.conservative.sens.contribution_low.gain",
   "label": "보수안 월 불입 저 원금 대비 손익",
-  "value": 3536260,
+  "value": 3828561,
   "unit": "원",
-  "display": "+354만원",
+  "display": "+383만원",
   "as_of": "2025-08-29",
   "basis": "같은 엔진, 불입만 변경",
   "verdict": "✅"
@@ -2422,9 +2422,9 @@
  {
   "id": "art.age30.moderate.sens.contribution_low.value",
   "label": "중립안 월 불입 저 평가액",
-  "value": 60498130,
+  "value": 60819650,
   "unit": "원",
-  "display": "6,050만원",
+  "display": "6,082만원",
   "as_of": "2025-08-29",
   "basis": "같은 엔진, 불입만 변경",
   "verdict": "✅"
@@ -2432,9 +2432,9 @@
  {
   "id": "art.age30.moderate.sens.contribution_low.gain",
   "label": "중립안 월 불입 저 원금 대비 손익",
-  "value": 4098130,
+  "value": 4419650,
   "unit": "원",
-  "display": "+410만원",
+  "display": "+442만원",
   "as_of": "2025-08-29",
   "basis": "같은 엔진, 불입만 변경",
   "verdict": "✅"
@@ -2442,9 +2442,9 @@
  {
   "id": "art.age30.aggressive.sens.contribution_low.value",
   "label": "공격안 월 불입 저 평가액",
-  "value": 60781253,
+  "value": 61134602,
   "unit": "원",
-  "display": "6,078만원",
+  "display": "6,113만원",
   "as_of": "2025-08-29",
   "basis": "같은 엔진, 불입만 변경",
   "verdict": "✅"
@@ -2452,9 +2452,9 @@
  {
   "id": "art.age30.aggressive.sens.contribution_low.gain",
   "label": "공격안 월 불입 저 원금 대비 손익",
-  "value": 4381253,
+  "value": 4734602,
   "unit": "원",
-  "display": "+438만원",
+  "display": "+473만원",
   "as_of": "2025-08-29",
   "basis": "같은 엔진, 불입만 변경",
   "verdict": "✅"
@@ -2472,9 +2472,9 @@
  {
   "id": "art.age30.conservative.sens.contribution_mid.value",
   "label": "보수안 월 불입 중 평가액",
-  "value": 62880095,
+  "value": 63197140,
   "unit": "원",
-  "display": "6,288만원",
+  "display": "6,320만원",
   "as_of": "2025-08-29",
   "basis": "같은 엔진, 불입만 변경",
   "verdict": "✅"
@@ -2482,9 +2482,9 @@
  {
   "id": "art.age30.conservative.sens.contribution_mid.gain",
   "label": "보수안 월 불입 중 원금 대비 손익",
-  "value": 3680095,
+  "value": 3997140,
   "unit": "원",
-  "display": "+368만원",
+  "display": "+400만원",
   "as_of": "2025-08-29",
   "basis": "같은 엔진, 불입만 변경",
   "verdict": "✅"
@@ -2492,9 +2492,9 @@
  {
   "id": "art.age30.moderate.sens.contribution_mid.value",
   "label": "중립안 월 불입 중 평가액",
-  "value": 63471810,
+  "value": 63819299,
   "unit": "원",
-  "display": "6,347만원",
+  "display": "6,382만원",
   "as_of": "2025-08-29",
   "basis": "같은 엔진, 불입만 변경",
   "verdict": "✅"
@@ -2502,9 +2502,9 @@
  {
   "id": "art.age30.moderate.sens.contribution_mid.gain",
   "label": "중립안 월 불입 중 원금 대비 손익",
-  "value": 4271810,
+  "value": 4619299,
   "unit": "원",
-  "display": "+427만원",
+  "display": "+462만원",
   "as_of": "2025-08-29",
   "basis": "같은 엔진, 불입만 변경",
   "verdict": "✅"
@@ -2512,9 +2512,9 @@
  {
   "id": "art.age30.aggressive.sens.contribution_mid.value",
   "label": "공격안 월 불입 중 평가액",
-  "value": 63774808,
+  "value": 64155740,
   "unit": "원",
-  "display": "6,377만원",
+  "display": "6,416만원",
   "as_of": "2025-08-29",
   "basis": "같은 엔진, 불입만 변경",
   "verdict": "✅"
@@ -2522,9 +2522,9 @@
  {
   "id": "art.age30.aggressive.sens.contribution_mid.gain",
   "label": "공격안 월 불입 중 원금 대비 손익",
-  "value": 4574808,
+  "value": 4955740,
   "unit": "원",
-  "display": "+457만원",
+  "display": "+496만원",
   "as_of": "2025-08-29",
   "basis": "같은 엔진, 불입만 변경",
   "verdict": "✅"
@@ -2542,9 +2542,9 @@
  {
   "id": "art.age30.conservative.sens.contribution_high.value",
   "label": "보수안 월 불입 고 평가액",
-  "value": 65826841,
+  "value": 66165614,
   "unit": "원",
-  "display": "6,583만원",
+  "display": "6,617만원",
   "as_of": "2025-08-29",
   "basis": "같은 엔진, 불입만 변경",
   "verdict": "✅"
@@ -2552,9 +2552,9 @@
  {
   "id": "art.age30.conservative.sens.contribution_high.gain",
   "label": "보수안 월 불입 고 원금 대비 손익",
-  "value": 3826841,
+  "value": 4165614,
   "unit": "원",
-  "display": "+383만원",
+  "display": "+417만원",
   "as_of": "2025-08-29",
   "basis": "같은 엔진, 불입만 변경",
   "verdict": "✅"
@@ -2562,9 +2562,9 @@
  {
   "id": "art.age30.moderate.sens.contribution_high.value",
   "label": "중립안 월 불입 고 평가액",
-  "value": 66448626,
+  "value": 66819385,
   "unit": "원",
-  "display": "6,645만원",
+  "display": "6,682만원",
   "as_of": "2025-08-29",
   "basis": "같은 엔진, 불입만 변경",
   "verdict": "✅"
@@ -2572,9 +2572,9 @@
  {
   "id": "art.age30.moderate.sens.contribution_high.gain",
   "label": "중립안 월 불입 고 원금 대비 손익",
-  "value": 4448626,
+  "value": 4819385,
   "unit": "원",
-  "display": "+445만원",
+  "display": "+482만원",
   "as_of": "2025-08-29",
   "basis": "같은 엔진, 불입만 변경",
   "verdict": "✅"
@@ -2582,9 +2582,9 @@
  {
   "id": "art.age30.aggressive.sens.contribution_high.value",
   "label": "공격안 월 불입 고 평가액",
-  "value": 66769861,
+  "value": 67175838,
   "unit": "원",
-  "display": "6,677만원",
+  "display": "6,718만원",
   "as_of": "2025-08-29",
   "basis": "같은 엔진, 불입만 변경",
   "verdict": "✅"
@@ -2592,9 +2592,9 @@
  {
   "id": "art.age30.aggressive.sens.contribution_high.gain",
   "label": "공격안 월 불입 고 원금 대비 손익",
-  "value": 4769861,
+  "value": 5175838,
   "unit": "원",
-  "display": "+477만원",
+  "display": "+518만원",
   "as_of": "2025-08-29",
   "basis": "같은 엔진, 불입만 변경",
   "verdict": "✅"
@@ -2602,9 +2602,9 @@
  {
   "id": "art.age30.conservative.sens.costs_low.twr",
   "label": "보수안 비용 이벤트 적용 누적 수익률",
-  "value": 6.43,
+  "value": 6.95,
   "unit": "%",
-  "display": "+6.43%",
+  "display": "+6.95%",
   "as_of": "2025-08-29",
   "basis": "같은 엔진, 비용률만 변경",
   "verdict": "✅"
@@ -2622,9 +2622,9 @@
  {
   "id": "art.age30.moderate.sens.costs_low.twr",
   "label": "중립안 비용 이벤트 적용 누적 수익률",
-  "value": 7.45,
+  "value": 8.01,
   "unit": "%",
-  "display": "+7.45%",
+  "display": "+8.01%",
   "as_of": "2025-08-29",
   "basis": "같은 엔진, 비용률만 변경",
   "verdict": "✅"
@@ -2642,9 +2642,9 @@
  {
   "id": "art.age30.aggressive.sens.costs_low.twr",
   "label": "공격안 비용 이벤트 적용 누적 수익률",
-  "value": 7.96,
+  "value": 8.58,
   "unit": "%",
-  "display": "+7.96%",
+  "display": "+8.58%",
   "as_of": "2025-08-29",
   "basis": "같은 엔진, 비용률만 변경",
   "verdict": "✅"
@@ -2662,9 +2662,9 @@
  {
   "id": "art.age30.conservative.sens.costs_base.twr",
   "label": "보수안 비용 우대 적용 누적 수익률",
-  "value": 6.29,
+  "value": 6.8,
   "unit": "%",
-  "display": "+6.29%",
+  "display": "+6.80%",
   "as_of": "2025-08-29",
   "basis": "같은 엔진, 비용률만 변경",
   "verdict": "✅"
@@ -2672,9 +2672,9 @@
  {
   "id": "art.age30.conservative.sens.costs_base.fees",
   "label": "보수안 비용 우대 적용 누적 비용",
-  "value": 75949,
+  "value": 75804,
   "unit": "원",
-  "display": "75,949원",
+  "display": "75,804원",
   "as_of": "2025-08-29",
   "basis": "수수료 + 환전 스프레드 합",
   "verdict": "✅"
@@ -2682,9 +2682,9 @@
  {
   "id": "art.age30.moderate.sens.costs_base.twr",
   "label": "중립안 비용 우대 적용 누적 수익률",
-  "value": 7.29,
+  "value": 7.85,
   "unit": "%",
-  "display": "+7.29%",
+  "display": "+7.85%",
   "as_of": "2025-08-29",
   "basis": "같은 엔진, 비용률만 변경",
   "verdict": "✅"
@@ -2692,9 +2692,9 @@
  {
   "id": "art.age30.moderate.sens.costs_base.fees",
   "label": "중립안 비용 우대 적용 누적 비용",
-  "value": 82899,
+  "value": 82886,
   "unit": "원",
-  "display": "82,899원",
+  "display": "82,886원",
   "as_of": "2025-08-29",
   "basis": "수수료 + 환전 스프레드 합",
   "verdict": "✅"
@@ -2702,9 +2702,9 @@
  {
   "id": "art.age30.aggressive.sens.costs_base.twr",
   "label": "공격안 비용 우대 적용 누적 수익률",
-  "value": 7.78,
+  "value": 8.4,
   "unit": "%",
-  "display": "+7.78%",
+  "display": "+8.40%",
   "as_of": "2025-08-29",
   "basis": "같은 엔진, 비용률만 변경",
   "verdict": "✅"
@@ -2712,9 +2712,9 @@
  {
   "id": "art.age30.aggressive.sens.costs_base.fees",
   "label": "공격안 비용 우대 적용 누적 비용",
-  "value": 91225,
+  "value": 91241,
   "unit": "원",
-  "display": "91,225원",
+  "display": "91,241원",
   "as_of": "2025-08-29",
   "basis": "수수료 + 환전 스프레드 합",
   "verdict": "✅"
@@ -2722,9 +2722,9 @@
  {
   "id": "art.age30.conservative.sens.costs_high.twr",
   "label": "보수안 비용 우대 없음 누적 수익률",
-  "value": 5.36,
+  "value": 5.87,
   "unit": "%",
-  "display": "+5.36%",
+  "display": "+5.87%",
   "as_of": "2025-08-29",
   "basis": "같은 엔진, 비용률만 변경",
   "verdict": "✅"
@@ -2732,9 +2732,9 @@
  {
   "id": "art.age30.conservative.sens.costs_high.fees",
   "label": "보수안 비용 우대 없음 누적 비용",
-  "value": 554075,
+  "value": 553068,
   "unit": "원",
-  "display": "554,075원",
+  "display": "553,068원",
   "as_of": "2025-08-29",
   "basis": "수수료 + 환전 스프레드 합",
   "verdict": "✅"
@@ -2742,9 +2742,9 @@
  {
   "id": "art.age30.moderate.sens.costs_high.twr",
   "label": "중립안 비용 우대 없음 누적 수익률",
-  "value": 6.26,
+  "value": 6.82,
   "unit": "%",
-  "display": "+6.26%",
+  "display": "+6.82%",
   "as_of": "2025-08-29",
   "basis": "같은 엔진, 비용률만 변경",
   "verdict": "✅"
@@ -2752,9 +2752,9 @@
  {
   "id": "art.age30.moderate.sens.costs_high.fees",
   "label": "중립안 비용 우대 없음 누적 비용",
-  "value": 605959,
+  "value": 605911,
   "unit": "원",
-  "display": "605,959원",
+  "display": "605,911원",
   "as_of": "2025-08-29",
   "basis": "수수료 + 환전 스프레드 합",
   "verdict": "✅"
@@ -2762,9 +2762,9 @@
  {
   "id": "art.age30.aggressive.sens.costs_high.twr",
   "label": "공격안 비용 우대 없음 누적 수익률",
-  "value": 6.65,
+  "value": 7.26,
   "unit": "%",
-  "display": "+6.65%",
+  "display": "+7.26%",
   "as_of": "2025-08-29",
   "basis": "같은 엔진, 비용률만 변경",
   "verdict": "✅"
@@ -2772,9 +2772,9 @@
  {
   "id": "art.age30.aggressive.sens.costs_high.fees",
   "label": "공격안 비용 우대 없음 누적 비용",
-  "value": 667295,
+  "value": 667443,
   "unit": "원",
-  "display": "667,295원",
+  "display": "667,443원",
   "as_of": "2025-08-29",
   "basis": "수수료 + 환전 스프레드 합",
   "verdict": "✅"
@@ -2782,9 +2782,9 @@
  {
   "id": "art.age30.sens.costs_high.max_drag",
   "label": "우대 없음 비용일 때 누적 수익률이 낮아지는 폭(3안 중 최대)",
-  "value": 1.13,
+  "value": 1.14,
   "unit": "%p",
-  "display": "1.13%p",
+  "display": "1.14%p",
   "as_of": "2025-08-29",
   "basis": "기본 − 비용 우대 없음",
   "verdict": "✅"
@@ -2792,9 +2792,9 @@
  {
   "id": "art.age30.conservative.next_fill.kr_cash",
   "label": "보수안 다음 불입 배분 추정 원화 CMA·MMF",
-  "value": 202475,
+  "value": 212761,
   "unit": "원",
-  "display": "202,475원",
+  "display": "212,761원",
   "as_of": "2025-08-29",
   "basis": "월말 평가액 기준 부족분 비례 배분(가격 변동 전 추정)",
   "verdict": "⚠️"
@@ -2802,9 +2802,9 @@
  {
   "id": "art.age30.conservative.next_fill.kr_retail_bond",
   "label": "보수안 다음 불입 배분 추정 개인투자용 국채 10년",
-  "value": 153799,
+  "value": 162129,
   "unit": "원",
-  "display": "153,799원",
+  "display": "162,129원",
   "as_of": "2025-08-29",
   "basis": "월말 평가액 기준 부족분 비례 배분(가격 변동 전 추정)",
   "verdict": "⚠️"
@@ -2812,19 +2812,19 @@
  {
   "id": "art.age30.moderate.next_fill.kr_cash",
   "label": "중립안 다음 불입 배분 추정 원화 CMA·MMF",
-  "value": 177021,
+  "value": 190746,
   "unit": "원",
-  "display": "177,021원",
+  "display": "190,746원",
   "as_of": "2025-08-29",
   "basis": "월말 평가액 기준 부족분 비례 배분(가격 변동 전 추정)",
   "verdict": "⚠️"
  },
  {
-  "id": "art.age30.moderate.next_fill.us_large",
-  "label": "중립안 다음 불입 배분 추정 VOO (S&P 500)",
-  "value": 123896,
+  "id": "art.age30.moderate.next_fill.kr_retail_bond",
+  "label": "중립안 다음 불입 배분 추정 개인투자용 국채 10년",
+  "value": 113934,
   "unit": "원",
-  "display": "123,896원",
+  "display": "113,934원",
   "as_of": "2025-08-29",
   "basis": "월말 평가액 기준 부족분 비례 배분(가격 변동 전 추정)",
   "verdict": "⚠️"
@@ -2832,9 +2832,9 @@
  {
   "id": "art.age30.aggressive.next_fill.us_large",
   "label": "공격안 다음 불입 배분 추정 VOO (S&P 500)",
-  "value": 222546,
+  "value": 214099,
   "unit": "원",
-  "display": "222,546원",
+  "display": "214,099원",
   "as_of": "2025-08-29",
   "basis": "월말 평가액 기준 부족분 비례 배분(가격 변동 전 추정)",
   "verdict": "⚠️"
@@ -2842,9 +2842,9 @@
  {
   "id": "art.age30.aggressive.next_fill.intl_equity",
   "label": "공격안 다음 불입 배분 추정 VXUS (선진+신흥)",
-  "value": 120761,
+  "value": 113396,
   "unit": "원",
-  "display": "120,761원",
+  "display": "113,396원",
   "as_of": "2025-08-29",
   "basis": "월말 평가액 기준 부족분 비례 배분(가격 변동 전 추정)",
   "verdict": "⚠️"
@@ -2862,9 +2862,9 @@
  {
   "id": "art.age30.equity_gap_max",
   "label": "주식 비중 목표 대비 최대 이탈(3안)",
-  "value": 1.03,
+  "value": 1.07,
   "unit": "%p",
-  "display": "1.03%p",
+  "display": "1.07%p",
   "as_of": "2025-08-29",
   "basis": "자산군 집계 월말 − 목표",
   "verdict": "✅"
@@ -2892,9 +2892,9 @@
  {
   "id": "art.age30.financial_income_ytd_max",
   "label": "2025년 이자·배당 누계(세전, 3안 중 최대)",
-  "value": 688034,
+  "value": 688799,
   "unit": "원",
-  "display": "688,034원",
+  "display": "688,799원",
   "as_of": "2025-08-29",
   "basis": "분배금 세전 + CMA 이자 세전, 개인투자용 국채 제외",
   "verdict": "✅"

@@ -87,7 +87,7 @@ def fixture_closes():
     kr_days = [dt.date(2026, 11, 25), dt.date(2026, 11, 26), dt.date(2026, 11, 27), dt.date(2026, 11, 30),
                dt.date(2026, 12, 1), dt.date(2026, 12, 2)]
     closes = {s: {d: 100.0 for d in us_days} for s in SYMS}
-    closes[market.FX] = {d: 1340.0 for d in kr_days}
+    closes[market.YAHOO_FX] = {d: 1340.0 for d in kr_days}
     closes["069500.KS"] = {d: 80000.0 for d in kr_days}
     closes["114820.KS"] = {dt.date(2026, 11, 25): 107025.0, dt.date(2026, 11, 26): 106980.0,
                            dt.date(2026, 11, 27): 103875.0, dt.date(2026, 11, 30): 104030.0,
@@ -143,12 +143,36 @@ def test_ystudio_contract():
     assert "state_dir" in inspect.signature(market.yahoo.yfinance).parameters
 
 
-def test_fx_gap_against_naver_reference_is_recorded(tmp_path):
+def test_fx_gap_compares_naver_day_with_the_next_yahoo_bar(tmp_path):
     cache = market.Cache(tmp_path)
-    cache.merge("prices", market.FX, {dt.date(2026, 12, 1): 1323.98, dt.date(2026, 11, 30): 1400.0})
-    market._cross_check_fx(cache, lambda since: {dt.date(2026, 12, 1): 1329.0, dt.date(2026, 11, 30): 1327.0},
-                            dt.date(2026, 11, 1))
-    assert [(c.date, c.kind) for c in cache.checks] == [(dt.date(2026, 11, 30), "fx_gap")]
+    # 2025-05-02 실측. Yahoo 05-02 봉은 서울 05-02 0시 시세라 원화 급등 전 값이다. 다음 봉과 비교하면 차이가 1.5% 안쪽이다.
+    cache.merge("prices", market.YAHOO_FX, {dt.date(2025, 5, 2): 1435.10, dt.date(2025, 5, 5): 1398.90})
+    cache.merge("prices", market.FX, {dt.date(2025, 5, 2): 1382.0})
+    market._cross_check_fx(cache, dt.date(2025, 5, 1))
+    assert cache.checks == []
+    cache.merge("prices", market.FX, {dt.date(2025, 5, 2): 1382.0, dt.date(2025, 4, 30): 1300.0})
+    cache.merge("prices", market.YAHOO_FX, {dt.date(2025, 5, 1): 1423.75})
+    market._cross_check_fx(cache, dt.date(2025, 4, 1))
+    assert [(c.date, c.kind) for c in cache.checks] == [(dt.date(2025, 4, 30), "fx_gap")]
+
+
+def test_us_session_on_a_korean_holiday_settles_at_the_next_korean_business_day():
+    naver = {dt.date(2025, 4, 30): 1437.5, dt.date(2025, 5, 2): 1382.0, dt.date(2025, 5, 7): 1398.5}
+    got = market.settlement_fx(naver)
+    assert got[dt.date(2025, 5, 1)] == 1382.0  # 근로자의 날
+    assert got[dt.date(2025, 5, 5)] == got[dt.date(2025, 5, 6)] == 1398.5  # 어린이날, 대체공휴일
+    assert dt.date(2025, 5, 3) not in got  # 주말은 채우지 않는다
+
+
+def test_holiday_session_stays_empty_until_the_next_business_day_rate_exists():
+    got = market.settlement_fx({dt.date(2025, 4, 30): 1437.5})
+    assert max(got) == dt.date(2025, 4, 30)
+
+
+def test_naver_fx_close_is_final_the_next_seoul_morning():
+    day = dt.date(2026, 12, 1)
+    assert not market.is_final(day, "NAVER_FX", dt.datetime(2026, 12, 2, 4, 0, tzinfo=market.SEOUL))
+    assert market.is_final(day, "NAVER_FX", dt.datetime(2026, 12, 2, 9, 0, tzinfo=market.SEOUL))
 
 
 def test_kr_closes_are_cross_checked_on_every_day_since_the_last_dividend_step(tmp_path):

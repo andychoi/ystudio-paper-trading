@@ -214,7 +214,7 @@ def build(snap: dict, age: str, assumptions: dict | None = None, holdings=None,
     monthly_in = _monthly_inputs(snap["month"])
 
     fx = snap["markets"]["fx"]
-    v["FX_CLOSE"] = F.rate("fx_close", "월말 원/달러", fx["close"], "Yahoo KRW=X 월말 종가")
+    v["FX_CLOSE"] = F.rate("fx_close", "월말 원/달러", fx["close"], "네이버 원/달러 월말 종가")
 
     # 수익률
     first_year = start.year == y
@@ -269,7 +269,7 @@ def build(snap: dict, age: str, assumptions: dict | None = None, holdings=None,
                                f"원화 기준선({bdisp['bench-kr-baseline'][0]})보다 나은 안 {above_kr}개")
 
     # 환율
-    prev_fx = F.rate("fx_prev_close", "전월말 원/달러", fx["prev_close"], "Yahoo KRW=X 전월말 종가")
+    prev_fx = F.rate("fx_prev_close", "전월말 원/달러", fx["prev_close"], "네이버 원/달러 전월말 종가")
     fx_chg = F.pct("fx_change", "원/달러 월간 변화율", fx["change"], "월말 ÷ 전월말 − 1")
     fx_rows, fx_effects = [], []
     for p in PROFILES:
@@ -632,6 +632,7 @@ def _assumptions(F, age, age_cfg, scenario, assumptions, snap, ports, label, hol
     return "\n".join([
         f"- 시작금액 {start_krw}, 월 불입 {monthly}은 공식 통계가 아닌 추정치다. 실제 개인의 금액이 아니다. 증권계좌 안의 투자 자산만 다룬다.",
         "- 가상투자이며 실제 매매가 아니다. 매수·매도·평가는 모두 확정 종가와 그날 원/달러 종가로 한다. 소수 단위 매수를 허용한다.",
+        "- 원/달러는 네이버 원/달러 종가(서울 날짜별)다. 미국 D일 종가에는 같은 날짜 값을 쓴다. 한국 휴일이라 그 값이 없는 미국 거래일은 연휴 뒤 첫 영업일 값으로 정산한 것으로 본다. 국내 증권사가 휴일 해외 매매를 임시 환율로 결제한 뒤 첫 영업일 환율로 차액을 정산하는 방식을 따른 것이다.",
         f"- 월 불입은 매월 1일 이후 미국·한국이 모두 열리는 첫 거래일에 넣는다. 분배금은 원천징수(미국 {tax['us_dividend_withholding_rate']:.0%}, 국내 {tax['kr_dividend_rate']:.1%}) 후 다음 불입일에 재투자한다.",
         f"- 비용은 '{cost['label']}' 시나리오다. 국내 수수료 {cost['kr_commission_rate']:.4%}, 해외 수수료 {cost['us_commission_rate']:.2%}, 환전 스프레드 {cost['fx_spread_rate']:.1%}. 국내 ETF는 증권거래세가 없다. 증권사마다 다르므로 추정치다.",
         f"- 세금은 일반 규정 기준 추정치다. 해외 ETF 매매차익은 연 250만원 공제 후 {tax['foreign_etf_gain_rate']:.0%}를 다음 해 첫 거래일에 낸 것으로 계산한다. 실제 신고·납부는 다음 해 5월이다. 국내 주식형 ETF 매매차익은 비과세, 국내 채권형 ETF 매매차익은 {tax['kr_bond_etf_gain_rate']:.1%}다.",

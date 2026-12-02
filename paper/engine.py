@@ -15,7 +15,7 @@ from paper import market
 from paper.model import Currency, Holding, Market
 from paper.rebalance import Bands, Policy, decide, rebalance_targets
 
-FX = "KRW=X"
+FX = market.FX
 FEES_TAXES = "fees_taxes"
 NO_COSTS = {"kr_commission_rate": 0.0, "us_commission_rate": 0.0, "fx_spread_rate": 0.0,
             "kr_etf_transaction_tax_rate": 0.0}
