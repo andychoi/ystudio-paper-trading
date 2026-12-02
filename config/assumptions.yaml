@@ -31,7 +31,6 @@ rebalance:
   review_months: [2, 5, 8, 11]
 
 fx:
-  base_krw_per_usd: 1343
   trigger_low: 1280
   trigger_high: 1410
 
