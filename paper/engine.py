@@ -11,6 +11,7 @@ import datetime as dt
 from dataclasses import dataclass, field
 from typing import Literal, Union
 
+from paper import market
 from paper.model import Currency, Holding, Market
 from paper.rebalance import Bands, Policy, decide, rebalance_targets
 
@@ -208,6 +209,7 @@ class Run:
     targets: dict[str, float]
     events: list[Event]
     days: list[Day]
+    pending: tuple[str, dt.date] | None = None  # 마지막 날까지 판정만 되고 실행되지 않은 리밸런싱 (사유, 판정일)
 
 
 def _price_krw(h: Holding, data: MarketData, day: dt.date, fx: float) -> float:
@@ -320,7 +322,7 @@ def replay(run_id: str, targets: dict[str, float], holdings: dict[str, Holding],
             pending = None
 
         if policy is not None and pending is None:
-            month_ends = i + 1 < len(days) and days[i + 1].month != day.month
+            month_ends = _last_session_of_month(day, days[i + 1] if i + 1 < len(days) else None)
             reason, found = decide(policy, values, targets, bands, day, month_ends)
             events.extend(BandBreach(day, b.holding, b.target_pct, b.actual_pct, b.rule) for b in found)
             if reason:
@@ -336,7 +338,16 @@ def replay(run_id: str, targets: dict[str, float], holdings: dict[str, Holding],
 
     if prev_day is not None:
         _close_month(events, month_accrual, prev_day)
-    return Run(run_id, dict(targets), events, out)
+    return Run(run_id, dict(targets), events, out, pending)
+
+
+def _last_session_of_month(day: dt.date, next_day: dt.date | None) -> bool:
+    """다음 거래일이 다음 달이면 월말이다. 데이터가 그날에서 끝나면 미국·한국 캘린더에 그달 남은 세션이 없을 때 월말이다."""
+    if next_day is not None:
+        return next_day.month != day.month
+    last = month_end(day.year, day.month)
+    return day == last or not any(market.sessions_between(day + dt.timedelta(days=1), last, m.value)
+                                  for m in (Market.XNYS, Market.XKRX))
 
 
 def _fee_rate(h: Holding, costs: dict, selling: bool = False) -> float:

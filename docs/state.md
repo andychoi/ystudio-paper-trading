@@ -6,6 +6,8 @@
 |---|---|---|
 | 라이브 | `uv run python -m paper simulate [--through YYYY-MM-DD]` | `out/live/` |
 | 백테스트 | `uv run python -m paper backtest --from YYYY-MM-DD [--through ...]` | `out/backtest-<시작일>/` |
+| 월간 리포트 | `uv run python -m paper report --month YYYY-MM` | `reports/age-portfolio-monthly-<연령>-YYYY-MM.md`, `.facts.json` |
+| 백테스트 리포트 | `uv run python -m paper report --backtest backtest-<시작일>` | `reports/backtest/` |
 
 ## 계산 범위
 
@@ -61,14 +63,17 @@ portfolios.<age>-<profile>:
   financial_income_ytd_krw              올해 이자·배당 세전 합(개인투자용 국채 제외). 종합과세 기준 점검용
   sensitivity.<case>.{value_krw, gain_krw, contributed_krw, twr_cumulative, fees_krw}
                                         case는 contribution_low/high, costs_low/high. 나머지 조건은 기본값
+  pending_rebalances[]                  월말까지 판정됐지만 월말 뒤에 실행되는 리밸런싱. {decided, reason, executes_on, executed}
   foreign_gain_ytd_krw                  올해 해외 ETF 실현 손익. 세금은 새해 첫 거래일에 낸다
+markets.<holding>.{ticker, close, prev_close, change}   그달 현지 종가 변화(분배 제외). markets.fx는 KRW=X
+policy_comparison                       분기 점검월에만. <portfolio>.<정책>의 compare 지표(시작일부터 그달 말까지)
 ```
 
 수익률은 모두 비율이다(0.0123 = 1.23%).
 
 ## 수익률 정의
 
-- **TWR.** 하루 수익률 r(t) = 불입 전 평가액(t) / 평가액(t−1) − 1을 곱으로 연결한다. 불입은 종가 뒤라 그날 수익률에 들어가지 않는다.
+- **TWR.** 하루 수익률 r(t) = 불입 전 평가액(t) / 평가액(t−1) − 1을 곱으로 연결한다. 불입은 종가 뒤라 그날 수익률에 들어가지 않는다. 첫 불입일은 전날 평가액이 없으므로 불입액을 기초로 둔다. 그날 매수 비용이 수익률에 들어간다(P5에서 고침. 그 전에는 첫날 비용이 빠져 수익률이 약 0.1~0.2%p 높았다).
 - **달러 TWR.** 같은 계산을 평가액 ÷ 환율로 한다. (1 + 원화 TWR) = (1 + 달러 TWR) × (기말 환율 / 기초 환율)이 정확히 성립한다.
 - **기여도 연결.** 행별 기여는 G(t−1) × contrib(t) / 평가액(t−1)을 더한다. G(t−1)은 전날까지의 누적 성장률이다. 망원합이라 행별 기여의 합이 기간 TWR과 잔차 없이 같다.
 - **환율 몫.** 달러 행의 하루 원화 변화를 셋으로 나눈다. 현지 가격 몫은 u × Δp × f(t−1), 순수 환율 몫(`fx`)은 u × p(t−1) × Δf, 교차항(`cross`)은 u × Δp × Δf다. 달러 현금의 환율 변화는 전부 `fx`다. 여러 날을 연결하면 각 날의 가격 변화가 그 전날 환율로 평가되므로, 기간 전체의 "달러 수익률 × 기초 환율"과는 다르다.

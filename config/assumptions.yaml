@@ -28,6 +28,7 @@ rebalance:
   core_band_pp: 5             # 핵심: 절대 ±5%p
   satellite_band_rel: 0.25    # 위성: 상대 ±25%
   review_months: [2, 5, 8, 11]
+  live_reviews_from: 2027-02-01  # 라이브 분기 점검 시작(시리즈 §6 "2027년 2월·5월·8월·11월 말"). 백테스트는 전 구간 적용
 
 fx:
   base_krw_per_usd: 1343

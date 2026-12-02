@@ -18,6 +18,10 @@ def main(argv=None) -> int:
     cmp_ = sub.add_parser("compare", help="세 리밸런싱 정책을 같은 구간으로 비교한다")
     cmp_.add_argument("--from", dest="start", type=dt.date.fromisoformat)
     cmp_.add_argument("--through", type=dt.date.fromisoformat)
+    rep = sub.add_parser("report", help="월간 스냅샷으로 연령별 리포트 5개를 만든다")
+    what = rep.add_mutually_exclusive_group(required=True)
+    what.add_argument("--month", help="월간 리포트 YYYY-MM (out/live 스냅샷)")
+    what.add_argument("--backtest", help="백테스트 리포트. out/ 아래 폴더 이름(예 backtest-2025-01-01)")
     args = ap.parse_args(argv)
     warnings.filterwarnings("ignore", module="yfinance")
     if args.cmd == "fetch":
@@ -33,7 +37,7 @@ def main(argv=None) -> int:
 
         start = args.start if args.cmd == "backtest" else snapshot.load_assumptions()["start_date"]
         out = snapshot.ROOT / "out" / ("live" if args.cmd == "simulate" else f"backtest-{start.isoformat()}")
-        sim = snapshot.simulate(start, args.through)
+        sim = snapshot.simulate(start, args.through, live=args.cmd == "simulate")
         paths = snapshot.write(sim, out)
         print(f"start={sim['start']} end={sim['end']} cutoff={sim['cutoff']} scenario={sim['scenario']}")
         if not sim["runs"]["40s-conservative"].days:
@@ -63,6 +67,12 @@ def main(argv=None) -> int:
             print(f"{pid:18} " + " | ".join(cells))
         print("columns:", " | ".join(next(iter(result["portfolios"].values())).keys()))
         print(f"wrote {out.relative_to(snapshot.ROOT)}")
+    if args.cmd == "report":
+        from paper import report
+
+        paths = report.write(args.month) if args.month else report.write_backtest(args.backtest)
+        for path in paths:
+            print(path.relative_to(report.ROOT))
     return 0
 
 

@@ -1,0 +1,13 @@
+# 분기 점검월(라이브는 2027-02부터 2·5·8·11월) 리포트가 읽는 수동 입력. 파일 이름은 YYYY-MM.yaml.
+# 값은 확인한 출처의 수치만 적는다. 리포트는 이 값을 그대로 옮기고 새 수치를 만들지 않는다.
+as_of: 2027-02-26
+fx_outlook_range: "예: 1,300~1,420원 (기관 전망 범위)"
+bok_rate: "예: 2.50%"
+fed_rate: "예: 3.50~3.75%"
+kr_treasury_3y_yield: "예: 2.80%"
+outlook_changed: false
+views:
+  - {side: "공격 유지 쪽", summary: "한 줄 요약", source: "기관명, 자료명, 날짜"}
+  - {side: "방어 강화 쪽", summary: "한 줄 요약", source: "기관명, 자료명, 날짜"}
+sources:
+  - "기관명, 자료명, 날짜"

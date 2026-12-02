@@ -40,11 +40,12 @@ def metrics(run, bands: Bands) -> dict:
     }
 
 
-def compare(start: dt.date, through: dt.date | None = None, cache=None) -> dict:
+def compare(start: dt.date, through: dt.date | None = None, cache=None, data: MarketData | None = None,
+            bands: Bands | None = None) -> dict:
     holdings = load_holdings()
     assumptions = load_assumptions()
-    bands = Bands.from_config(assumptions["rebalance"])
-    data = MarketData.build(market.load_prices(cache), market.load_dividends(cache), assumptions)
+    bands = bands or Bands.from_config(assumptions["rebalance"])
+    data = data or MarketData.build(market.load_prices(cache), market.load_dividends(cache), assumptions)
     cutoff = data.cutoff(priced_symbols(holdings))
     end = min(cutoff, through) if through else cutoff
     scenario = assumptions["contribution_scenario"]

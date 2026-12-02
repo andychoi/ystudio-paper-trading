@@ -137,3 +137,32 @@ def test_financial_income_counts_gross_dividends_and_cma_interest_but_not_the_re
     r = engine.Run("x", {}, events, [])
     got = financial_income_ytd(r, load_holdings(), 2027, d, {"kr_interest_rate": 0.154})
     assert got == pytest.approx(100.0 * 1300 + 1000.0)
+
+
+def test_month_end_review_is_decided_even_when_the_data_ends_on_that_day():
+    assert engine._last_session_of_month(dt.date(2026, 11, 30), None)
+    assert not engine._last_session_of_month(dt.date(2026, 11, 27), None)
+    assert engine._last_session_of_month(dt.date(2026, 11, 27), dt.date(2026, 12, 1)) is True
+
+
+def test_live_quarterly_reviews_start_on_the_series_schedule():
+    from paper.snapshot import load_assumptions
+
+    cfg = load_assumptions()["rebalance"]
+    live, backtest = Bands.from_config(cfg, live=True), Bands.from_config(cfg)
+    targets, inside = {"a": 50.0, "b": 50.0}, vals(a=50.0, b=50.0)
+    assert decide(Policy.DAILY_5_25, inside, targets, live, dt.date(2026, 11, 30), True) == (None, [])
+    assert decide(Policy.DAILY_5_25, inside, targets, live, dt.date(2027, 2, 26), True) == ("quarterly", [])
+    assert decide(Policy.DAILY_5_25, inside, targets, backtest, dt.date(2026, 11, 30), True) == ("quarterly", [])
+
+
+def test_first_day_purchase_costs_count_in_twr():
+    md = data()
+    md = engine.MarketData(md.prices, md.dividends, md.rates, md.tax,
+                           {"kr_commission_rate": 0.001, "us_commission_rate": 0.001, "fx_spread_rate": 0.0,
+                            "kr_etf_transaction_tax_rate": 0.0})
+    r = run({"us_large": 50.0, "kr_equity": 50.0}, md, start_krw=1_000_000)
+    p = period(r.days, None, DAYS[-1])
+    assert p.twr == pytest.approx(-0.001)  # 가격이 그대로면 손실은 첫날 매수 비용 0.1%뿐이다
+    assert p.twr == pytest.approx(r.days[-1].value / 1_000_000 - 1)
+    assert sum(p.contrib.values()) == pytest.approx(p.twr, abs=1e-12)

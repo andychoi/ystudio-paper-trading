@@ -147,29 +147,30 @@
 
 **파일.**
 
-- [ ] `templates/age-monthly-report-template.md`(포맷 전부, 숫자·표·서술은 `{{플레이스홀더}}`).
-- [ ] `paper/report.py`, `paper/guards.py`(남은 플레이스홀더, 금지어, 다른 연령 숫자 혼입 검사).
-- [ ] `reports/age-portfolio-monthly-{20s..60s}-YYYY-MM.md`, 같은 이름의 `.facts.json`.
+- [x] `templates/age-monthly-report-template.md`(포맷 전부, 숫자·표·서술은 `{{플레이스홀더}}`).
+- [x] `paper/report.py`, `paper/guards.py`(남은 플레이스홀더, 금지어, 다른 연령 숫자 혼입 검사).
+- [x] `reports/age-portfolio-monthly-{20s..60s}-YYYY-MM.md`, 같은 이름의 `.facts.json`.
 
 **만든다.**
 
-- [ ] 스냅샷만 읽어 템플릿을 채운다. 섹션 순서, 제목, 라벨은 템플릿에만 있다.
-- [ ] 각 파일 끝에 `## 검증 대조표`, 부록(가정·한계), 고정 라벨을 넣는다. 국내 분배금 "미확인"과 종가 교차 확인 불일치도 대조표에 표시한다. 부록에 114260 → 114820 대체 사실을 적는다.
-- [ ] 분기 점검월에는 `inputs/quarterly/YYYY-MM.yaml`과 규칙 비교 표를 넣는다. 입력 파일이 없으면 실패한다.
-- [ ] 백테스트 리포트 템플릿(`templates/age-backtest-report-template.md`)으로 연령별 5개 파일을 만든다. 기간 수익률, 월별 경로, 리밸런싱 발동 내역, 세 가지 한계를 싣는다.
+- [x] 스냅샷만 읽어 템플릿을 채운다. 섹션 순서, 제목, 라벨은 템플릿에만 있다.
+- [x] 각 파일 끝에 `## 검증 대조표`, 부록(가정·한계), 고정 라벨을 넣는다. 국내 분배금 "미확인"과 종가 교차 확인 불일치도 대조표에 표시한다. 부록에 114260 → 114820 대체 사실을 적는다.
+- [x] 분기 점검월에는 `inputs/quarterly/YYYY-MM.yaml`과 규칙 비교 표를 넣는다. 입력 파일이 없으면 실패한다. 라이브 첫 점검월은 2027-02다(형식은 `inputs/quarterly/example.yaml`).
+- [x] 백테스트 리포트 템플릿(`templates/age-backtest-report-template.md`)으로 연령별 5개 파일을 만든다. 기간 수익률, 월별 경로, 리밸런싱 발동 내역, 세 가지 한계를 싣는다.
 
 **보인다.**
 
-- [ ] `uv run python -m paper report --month 2026-12`가 5개 경로를 출력한다.
+- [x] `uv run python -m paper report --month 2026-11`이 5개 경로를 출력한다. 시작일 변경으로 첫 월이 11월이다.
 
 **검증, 단위.**
 
-- [ ] `tests/test_report.py`. 남은 `{{...}}` 0. 템플릿의 섹션 제목 하나를 바꾸면 코드 수정 없이 출력이 바뀐다. 40대 파일에 다른 연령 포트폴리오 id가 없다. 금지어(`Andy`, `GitHub`, 권유 표현) 0건.
-- [ ] 파일당 숫자 3개를 스냅샷 JSON에서 다시 계산해 대조한다.
+- [x] `tests/test_report.py`. 남은 `{{...}}` 0. 템플릿의 섹션 제목 하나를 바꾸면 코드 수정 없이 출력이 바뀐다. 40대 파일에 다른 연령 포트폴리오 id가 없다. 금지어(`Andy`, `GitHub`, 권유 표현) 0건.
+- [x] 파일당 숫자 3개를 스냅샷 JSON에서 다시 계산해 대조한다.
 
 **검증, live.**
 
-- [ ] 2026-11월분을 실데이터로 생성하고, 40대 파일을 ystudio `/draft`에 넣어 `draft.py check`가 통과하는지 본다.
+- [x] 2026-11월분을 실데이터로 생성했다(`reports/age-portfolio-monthly-*-2026-11.md`).
+- [ ] 40대 파일로 ystudio `/draft`를 돌려 `draft.py check`가 통과하는지 본다. `check`는 `/draft`가 쓴 대본 파일을 검사하고, 대본은 사람 승인 단계를 거친다. 그래서 P5에서는 돌리지 않았다. 대신 `guards.py`가 `draft.py`의 비공개 용어 목록을 그대로 import해 리포트 단계에서 같은 검사를 한다.
 
 ## 배치와 게시를 연결한다 (P6)
 

@@ -29,14 +29,22 @@ def period(days: list[Day], start: dt.date | None, end: dt.date) -> Period:
             prev_fx = d.fx
             continue
         if d.prev_value > 0:
-            r = d.pre_flow / d.prev_value - 1
-            for k, v in d.contrib.items():
-                contrib[k] = contrib.get(k, 0.0) + g * v / d.prev_value
-                won[k] = won.get(k, 0.0) + v
-            fx += g * d.fx_part / d.prev_value
-            cross += g * d.cross_part / d.prev_value
-            g *= 1 + r
-            g_usd *= (d.pre_flow / d.fx) / (d.prev_value / prev_fx)
+            base, r = d.prev_value, d.pre_flow / d.prev_value - 1
+            r_usd = (d.pre_flow / d.fx) / (d.prev_value / prev_fx) - 1
+        elif d.flow > 0:
+            # 첫 불입일. 불입액을 기초로 두어 그날 매수 비용이 수익률에 들어가게 한다. 같은 날이라 환율 효과는 없다.
+            base = d.flow
+            r = r_usd = (d.flow + d.pre_flow) / d.flow - 1
+        else:
+            prev_fx = d.fx
+            continue
+        for k, v in d.contrib.items():
+            contrib[k] = contrib.get(k, 0.0) + g * v / base
+            won[k] = won.get(k, 0.0) + v
+        fx += g * d.fx_part / base
+        cross += g * d.cross_part / base
+        g *= 1 + r
+        g_usd *= 1 + r_usd
         prev_fx = d.fx
     return Period(g - 1, g_usd - 1, contrib, fx, cross, won)
 
