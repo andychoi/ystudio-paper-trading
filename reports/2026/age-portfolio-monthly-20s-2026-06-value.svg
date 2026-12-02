@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="t d" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', 'Nanum Gothic', system-ui, sans-serif" font-weight="600">
 <title id="t">20대 가상투자 계좌 평가액</title>
-<desc id="d">20대 보수·중립·공격안의 월말 평가액과 누적 불입액, 2025년 1월 ~ 2026년 6월. 2026년 6월 말 평가액은 보수안 6,647만원, 중립안 6,947만원, 공격안 7,038만원. 누적 불입은 누적 불입 4,740만원.</desc>
+<desc id="d">20대 보수·중립·공격안의 월말 평가액과 누적 불입액, 2025년 1월 ~ 2026년 6월. 2026년 6월 말 평가액은 보수안 6,670만원, 중립안 6,972만원, 공격안 7,065만원. 누적 불입은 누적 불입 4,740만원.</desc>
 <rect width="960" height="540" fill="#ffffff"/>
 <text x="32.0" y="38.0" font-size="22" fill="#191919" text-anchor="start" font-weight="800">20대 가상투자 계좌 평가액</text>
 <text x="32.0" y="62.0" font-size="14" fill="#666666" text-anchor="start">2025년 1월 ~ 2026년 6월 월말 평가액, 점선은 누적 불입액</text>
@@ -18,68 +18,68 @@
 <text x="576.5" y="496.0" font-size="12" fill="#666666" text-anchor="middle">2026.1</text>
 <text x="780.0" y="496.0" font-size="12" fill="#666666" text-anchor="middle">2026.6</text>
 <path d="M88.0,455.1 L128.7,452.3 L169.4,449.6 L210.1,446.9 L250.8,444.1 L291.5,441.4 L332.2,438.7 L372.9,436.0 L413.6,433.2 L454.4,430.5 L495.1,427.8 L535.8,425.0 L576.5,422.3 L617.2,419.6 L657.9,416.9 L698.6,414.1 L739.3,411.4 L780.0,408.7" fill="none" stroke="#666666" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M88.0,452.6 L128.7,447.1 L169.4,450.3 L210.1,457.1 L250.8,451.8 L291.5,434.6 L332.2,420.1 L372.9,409.5 L413.6,391.5 L454.4,371.3 L495.1,356.8 L535.8,355.6 L576.5,335.9 L617.2,318.8 L657.9,320.5 L698.6,283.2 L739.3,249.7 L780.0,235.1" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="88.0" cy="452.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="128.7" cy="447.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="169.4" cy="450.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="210.1" cy="457.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="250.8" cy="451.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="291.5" cy="434.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="332.2" cy="420.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="372.9" cy="409.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="413.6" cy="391.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="454.4" cy="371.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="495.1" cy="356.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="535.8" cy="355.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="576.5" cy="335.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="617.2" cy="318.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="657.9" cy="320.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="698.6" cy="283.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="739.3" cy="249.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="780.0" cy="235.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<path d="M88.0,452.2 L128.7,448.1 L169.4,453.7 L210.1,458.9 L250.8,450.7 L291.5,430.9 L332.2,414.9 L372.9,404.6 L413.6,382.6 L454.4,358.6 L495.1,344.8 L535.8,344.1 L576.5,324.0 L617.2,308.5 L657.9,311.8 L698.6,265.7 L739.3,224.4 L780.0,207.9" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="88.0" cy="452.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
-<circle cx="128.7" cy="448.1" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
-<circle cx="169.4" cy="453.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
-<circle cx="210.1" cy="458.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
-<circle cx="250.8" cy="450.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
-<circle cx="291.5" cy="430.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
-<circle cx="332.2" cy="414.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
-<circle cx="372.9" cy="404.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
-<circle cx="413.6" cy="382.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
-<circle cx="454.4" cy="358.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
-<circle cx="495.1" cy="344.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
-<circle cx="535.8" cy="344.1" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
-<circle cx="576.5" cy="324.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
-<circle cx="617.2" cy="308.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
-<circle cx="657.9" cy="311.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
-<circle cx="698.6" cy="265.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
-<circle cx="739.3" cy="224.4" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
-<circle cx="780.0" cy="207.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
-<path d="M88.0,452.1 L128.7,448.4 L169.4,455.1 L210.1,460.8 L250.8,451.9 L291.5,431.3 L332.2,414.4 L372.9,404.0 L413.6,380.9 L454.4,355.8 L495.1,342.0 L535.8,341.7 L576.5,321.5 L617.2,306.3 L657.9,309.8 L698.6,260.6 L739.3,216.8 L780.0,199.6" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="88.0" cy="452.1" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
-<circle cx="128.7" cy="448.4" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
-<circle cx="169.4" cy="455.1" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
-<circle cx="210.1" cy="460.8" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
-<circle cx="250.8" cy="451.9" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
-<circle cx="291.5" cy="431.3" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
-<circle cx="332.2" cy="414.4" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
-<circle cx="372.9" cy="404.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
-<circle cx="413.6" cy="380.9" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
-<circle cx="454.4" cy="355.8" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
-<circle cx="495.1" cy="342.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
-<circle cx="535.8" cy="341.7" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
-<circle cx="576.5" cy="321.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
-<circle cx="617.2" cy="306.3" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
-<circle cx="657.9" cy="309.8" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
-<circle cx="698.6" cy="260.6" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
-<circle cx="739.3" cy="216.8" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
-<circle cx="780.0" cy="199.6" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<path d="M88.0,448.4 L128.7,444.1 L169.4,448.9 L210.1,455.4 L250.8,448.3 L291.5,436.3 L332.2,418.9 L372.9,407.2 L413.6,389.2 L454.4,368.8 L495.1,354.0 L535.8,352.8 L576.5,329.0 L617.2,308.7 L657.9,321.8 L698.6,286.5 L739.3,245.7 L780.0,233.0" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="88.0" cy="448.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="128.7" cy="444.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="169.4" cy="448.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="210.1" cy="455.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="250.8" cy="448.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="291.5" cy="436.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="332.2" cy="418.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="372.9" cy="407.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="413.6" cy="389.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="454.4" cy="368.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="495.1" cy="354.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="535.8" cy="352.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="576.5" cy="329.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="617.2" cy="308.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="657.9" cy="321.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="698.6" cy="286.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="739.3" cy="245.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="780.0" cy="233.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<path d="M88.0,447.7 L128.7,444.8 L169.4,452.2 L210.1,457.0 L250.8,446.9 L291.5,432.8 L332.2,413.6 L372.9,402.0 L413.6,380.1 L454.4,355.9 L495.1,341.5 L535.8,340.7 L576.5,316.5 L617.2,297.3 L657.9,313.5 L698.6,269.6 L739.3,220.0 L780.0,205.6" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="88.0" cy="447.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="128.7" cy="444.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="169.4" cy="452.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="210.1" cy="457.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="250.8" cy="446.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="291.5" cy="432.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="332.2" cy="413.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="372.9" cy="402.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="413.6" cy="380.1" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="454.4" cy="355.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="495.1" cy="341.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="535.8" cy="340.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="576.5" cy="316.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="617.2" cy="297.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="657.9" cy="313.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="698.6" cy="269.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="739.3" cy="220.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="780.0" cy="205.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<path d="M88.0,447.4 L128.7,444.9 L169.4,453.5 L210.1,458.8 L250.8,448.0 L291.5,433.3 L332.2,413.1 L372.9,401.3 L413.6,378.3 L454.4,352.9 L495.1,338.5 L535.8,338.2 L576.5,313.5 L617.2,294.5 L657.9,311.5 L698.6,264.7 L739.3,212.0 L780.0,197.1" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="88.0" cy="447.4" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="128.7" cy="444.9" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="169.4" cy="453.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="210.1" cy="458.8" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="250.8" cy="448.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="291.5" cy="433.3" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="332.2" cy="413.1" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="372.9" cy="401.3" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="413.6" cy="378.3" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="454.4" cy="352.9" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="495.1" cy="338.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="535.8" cy="338.2" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="576.5" cy="313.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="617.2" cy="294.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="657.9" cy="311.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="698.6" cy="264.7" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="739.3" cy="212.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="780.0" cy="197.1" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
 <text x="796.0" y="412.7" font-size="12" fill="#191919" text-anchor="start">누적 불입 4,740만원</text>
-<text x="796.0" y="239.1" font-size="12" fill="#191919" text-anchor="start">보수안 6,647만원</text>
-<line x1="787.0" y1="207.9" x2="794.0" y2="215.6" stroke="#c2c2c2" stroke-width="1"/>
-<text x="796.0" y="219.6" font-size="12" fill="#191919" text-anchor="start">중립안 6,947만원</text>
-<text x="796.0" y="203.6" font-size="12" fill="#191919" text-anchor="start">공격안 7,038만원</text>
+<text x="796.0" y="237.0" font-size="12" fill="#191919" text-anchor="start">보수안 6,670만원</text>
+<line x1="787.0" y1="205.6" x2="794.0" y2="213.1" stroke="#c2c2c2" stroke-width="1"/>
+<text x="796.0" y="217.1" font-size="12" fill="#191919" text-anchor="start">중립안 6,972만원</text>
+<text x="796.0" y="201.1" font-size="12" fill="#191919" text-anchor="start">공격안 7,065만원</text>
 <line x1="32.0" y1="88.0" x2="54.0" y2="88.0" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
 <text x="60.0" y="92.0" font-size="13" fill="#191919" text-anchor="start">보수안</text>
 <line x1="121.0" y1="88.0" x2="143.0" y2="88.0" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
@@ -88,5 +88,5 @@
 <text x="238.0" y="92.0" font-size="13" fill="#191919" text-anchor="start">공격안</text>
 <line x1="299.0" y1="88.0" x2="321.0" y2="88.0" stroke="#666666" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 4"/>
 <text x="327.0" y="92.0" font-size="13" fill="#191919" text-anchor="start">누적 불입</text>
-<text x="32.0" y="524.0" font-size="12" fill="#666666" text-anchor="start">가상투자(실제 매매 아님), 전 구간이 배분안을 과거에 적용한 백테스트. 자료: Yahoo 확정 종가와 원/달러 종가로 계산한 월말 평가액.</text>
+<text x="32.0" y="524.0" font-size="12" fill="#666666" text-anchor="start">가상투자(실제 매매 아님), 전 구간이 배분안을 과거에 적용한 백테스트. 자료: Yahoo 확정 종가와 네이버 원/달러 종가로 계산한 월말 평가액.</text>
 </svg>

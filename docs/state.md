@@ -18,7 +18,7 @@
 ## 하루 처리 순서
 
 1. 발생 처리 행에 이자를 붙인다. 잔액 × (1 + 연이율)^(경과 일수 / 365). CMA는 연이율에서 이자소득세 15.4%를 뺀다.
-2. 종가로 평가한다. 달러 행은 그날 `KRW=X`로 원화 환산한다.
+2. 종가로 평가한다. 달러 행은 그날 네이버 원/달러 종가(`USDKRW`)로 원화 환산한다. 한국 휴일의 미국 거래일은 연휴 뒤 첫 영업일 값이다.
 3. 분배 기준일(ex-date)이면 원천징수 후 금액을 현금 자리(`cash_usd`, `cash_krw`)에 넣는다. 미국 15%, 국내 15.4%.
 4. 새해 첫 거래일이면 지난해 해외 ETF 양도세를 현금에서 낸다.
 5. 불입일이면 불입금과 현금 자리 전부를 목표 대비 부족분에 비례해 매수한다. 부족분을 다 채우고 남으면 목표 비중대로 나눈다. 체결은 그날 종가와 환율이다.
@@ -67,7 +67,7 @@ portfolios.<age>-<profile>:
                                         시작일부터 그달 말까지. 표본 부족이면 null. benchmarks.<id>.risk도 같다
   pending_rebalances[]                  월말까지 판정됐지만 월말 뒤에 실행되는 리밸런싱. {decided, reason, executes_on, executed}
   foreign_gain_ytd_krw                  올해 해외 ETF 실현 손익. 세금은 새해 첫 거래일에 낸다
-markets.<holding>.{ticker, close, prev_close, change}   그달 현지 종가 변화(분배 제외). markets.fx는 KRW=X
+markets.<holding>.{ticker, close, prev_close, change}   그달 현지 종가 변화(분배 제외). markets.fx는 USDKRW(네이버)
 markets.indices.<^GSPC|^IXIC|^KS11|^TNX>.{close, prev_close, change, change_pp, as_of}   시장 리뷰용
 policy_comparison                       분기 점검월에만. <portfolio>.<정책>의 compare 지표(시작일부터 그달 말까지)
 ```

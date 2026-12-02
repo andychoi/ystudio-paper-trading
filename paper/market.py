@@ -4,6 +4,7 @@
 """
 from __future__ import annotations
 
+import bisect
 import csv
 import datetime as dt
 import os
@@ -25,7 +26,10 @@ YSTUDIO = Path(os.environ.get("YSTUDIO_DIR", Path.home() / "project" / "ystudio"
 sys.path.insert(0, str(YSTUDIO / "engine"))
 from market import sessions, yahoo  # noqa: E402
 
-FX = "KRW=X"
+# 평가 환율은 네이버 원/달러 종가다. 서울 D+1일 새벽 2~4시 시세라 뉴욕 D일 종가와 3~4시간 차이다.
+# Yahoo KRW=X의 D일 봉은 서울 D일 새벽 시세(전날 미국 시간대)라 교차 확인에만 쓴다(docs/data-sources.md).
+FX = "USDKRW"
+YAHOO_FX = "KRW=X"
 HISTORY_START = dt.date(2024, 12, 1)
 REFETCH_DAYS = 10
 GRACE = dt.timedelta(minutes=30)
@@ -33,6 +37,7 @@ SEOUL = ZoneInfo("Asia/Seoul")
 DIVIDEND_TOLERANCE = 0.03  # 네이버 조정 계수 역산은 분배금의 0.03~1.6% 어긋난다(docs/data-sources.md)
 RATIO_JUMP = 1e-4
 FX_FINAL_UTC = dt.time(22, 0)  # Yahoo FX 일봉의 마감 시각을 확인하지 못해 다음 날 뉴욕 장 마감 뒤에 확정한다
+NAVER_FX_FINAL_KST = dt.time(9, 0)  # 네이버 D일 종가는 D+1일 새벽 시세와 맞는다. 여유를 두고 D+1일 09시에 확정한다
 FX_GAP = 0.015
 NAVER_FX = "https://m.stock.naver.com/front-api/marketIndex/prices"
 
@@ -50,9 +55,9 @@ INDICES = {"^GSPC": "XNYS", "^IXIC": "XNYS", "^KS11": "XKRX", "^TNX": "XNYS"}
 
 
 def symbols() -> dict[str, str]:
-    """{심볼: 캘린더}. 환율은 거래소 캘린더 대신 FX 확정 규칙(is_final)을 쓴다."""
+    """Yahoo에서 받는 {심볼: 캘린더}. Yahoo 환율은 거래소 캘린더 대신 FX 확정 규칙(is_final)을 쓴다."""
     out = {h.ticker: h.market.value for h in load_holdings().values() if h.market is not Market.ACCRUAL}
-    out[FX] = "FX"
+    out[YAHOO_FX] = "FX"
     out.update(INDICES)
     return out
 
@@ -69,6 +74,8 @@ def close_of(day: dt.date, calendar: str) -> dt.datetime | None:
 def is_final(day: dt.date, calendar: str, now: dt.datetime) -> bool:
     if calendar == "FX":
         return now >= dt.datetime.combine(day + dt.timedelta(days=1), FX_FINAL_UTC, dt.timezone.utc)
+    if calendar == "NAVER_FX":
+        return now >= dt.datetime.combine(day + dt.timedelta(days=1), NAVER_FX_FINAL_KST, SEOUL)
     close = close_of(day, calendar)
     return close is not None and now >= close + GRACE
 
@@ -165,8 +172,8 @@ def download_naver(code: str, start: dt.date, end: dt.date) -> dict[dt.date, flo
     return {ts.date(): float(v) for ts, v in frame["Close"].dropna().items()}
 
 
-def download_naver_fx(since: dt.date, max_pages: int = 60) -> dict[dt.date, float]:
-    """네이버의 원/달러 매매기준율(서울 날짜별). since까지 거슬러 페이지를 넘긴다. 교차 확인에만 쓴다."""
+def download_naver_fx(since: dt.date, max_pages: int = 200) -> dict[dt.date, float]:
+    """네이버의 원/달러 종가(서울 날짜별). since까지 거슬러 페이지를 넘긴다. 평가 환율의 원천이다."""
     import json
     import urllib.parse
     import urllib.request
@@ -201,7 +208,7 @@ def fetch(now: dt.datetime, cache: Cache | None = None, gate=None, yf=None, nave
     cache = cache or Cache()
     cal = symbols()
     today = now.astimezone(SEOUL).date()
-    lasts = [cache.last_date(s) for s in cal]
+    lasts = [cache.last_date(s) for s in [*cal, FX]]
     start = HISTORY_START if None in lasts else min(lasts) - dt.timedelta(days=REFETCH_DAYS)
     frame = download_yahoo(list(cal), start, today, gate=gate, yf=yf)
 
@@ -210,7 +217,7 @@ def fetch(now: dt.datetime, cache: Cache | None = None, gate=None, yf=None, nave
         closes = {d: v for d, v in _column(frame, "Close", sym).items() if is_final(d, calendar, now)}
         added = cache.merge("prices", sym, closes)
         divs = {}
-        if sym != FX and sym not in INDICES:
+        if sym != YAHOO_FX and sym not in INDICES:
             divs = {d: v for d, v in _column(frame, "Dividends", sym).items() if v > 0 and is_final(d, calendar, now)}
             cache.merge("dividends", sym, divs)
         summary[sym] = {"added": added, "last": cache.last_date(sym), "source": "yahoo"}
@@ -222,22 +229,36 @@ def fetch(now: dt.datetime, cache: Cache | None = None, gate=None, yf=None, nave
             for day in sessions_between(start, today, calendar):
                 if is_final(day, calendar, now) and day not in cached:
                     cache.checks.append(Check(day, sym, "missing_bar", f"{calendar} session without a Yahoo close"))
-    _cross_check_fx(cache, naver_fx, start)
+    summary[FX] = _fetch_naver_fx(cache, naver_fx, start, now)
+    _cross_check_fx(cache, start)
     cache.write_checks()
     return summary
 
 
-def _cross_check_fx(cache, naver_fx, since: dt.date):
+def _fetch_naver_fx(cache, naver_fx, since: dt.date, now: dt.datetime) -> dict:
+    """네이버가 죽으면 캐시가 그대로라 cutoff가 멈추고, 그달 리포트는 다음 실행까지 기다린다."""
     try:
-        reference = naver_fx(since)
-    except Exception as e:  # 교차 확인 소스가 죽어도 fetch는 끝까지 간다
-        cache.checks.append(Check(dt.date.today(), FX, "crosscheck_unavailable", f"naver fx: {e}"[:200]))
-        return
-    yahoo_fx = cache.read("prices", FX)
-    for day, ref in reference.items():
-        got = yahoo_fx.get(day)
-        if got is not None and abs(got - ref) / ref > FX_GAP:
-            cache.checks.append(Check(day, FX, "fx_gap", f"yahoo {got} naver 매매기준율 {ref}"))
+        rows = naver_fx(since)
+    except Exception as e:
+        cache.checks.append(Check(now.astimezone(SEOUL).date(), FX, "fx_unavailable", f"naver fx: {e}"[:200]))
+        rows = {}
+    added = cache.merge("prices", FX, {d: v for d, v in rows.items() if is_final(d, "NAVER_FX", now)})
+    return {"added": added, "last": cache.last_date(FX), "source": "naver"}
+
+
+def _cross_check_fx(cache, since: dt.date):
+    """네이버 D일 종가를 Yahoo의 다음 봉과 비교한다. 둘 다 뉴욕 D일 종가 무렵의 시세다."""
+    yahoo_fx = cache.read("prices", YAHOO_FX)
+    yahoo_days = sorted(yahoo_fx)
+    for day, ref in sorted(cache.read("prices", FX).items()):
+        if day < since:
+            continue
+        i = bisect.bisect_right(yahoo_days, day)
+        if i == len(yahoo_days):
+            break
+        got = yahoo_fx[yahoo_days[i]]
+        if abs(got - ref) / ref > FX_GAP:
+            cache.checks.append(Check(day, FX, "fx_gap", f"naver {ref} yahoo {yahoo_days[i]} 봉 {got}"))
 
 
 def _cross_check_kr(sym, start, today, now, cache, naver):
@@ -274,11 +295,24 @@ def load_overrides(path: Path = DATA / "dividend_overrides.yaml") -> dict[str, d
 
 def load_prices(cache: Cache | None = None) -> dict[str, dict[dt.date, float]]:
     cache = cache or Cache()
-    return {s: cache.read("prices", s) for s in symbols()}
+    return {**{s: cache.read("prices", s) for s in symbols()}, FX: settlement_fx(cache.read("prices", FX))}
+
+
+def settlement_fx(naver: dict[dt.date, float]) -> dict[dt.date, float]:
+    """한국 휴일의 미국 거래일은 연휴 뒤 첫 영업일 환율로 정산된다. 그 값을 그날에 붙인다.
+    아직 첫 영업일 값이 없으면 그날을 비워 둔다. 그러면 cutoff가 그 앞에서 멈춘다."""
+    if not naver:
+        return {}
+    days = sorted(naver)
+    out = dict(naver)
+    for d in sessions_between(days[0], days[-1], "XNYS"):
+        if d not in out:
+            out[d] = naver[days[bisect.bisect_right(days, d)]]
+    return out
 
 
 def load_dividends(cache: Cache | None = None) -> dict[str, dict[dt.date, float]]:
     """원장에 쓰는 분배금. 오버라이드가 Yahoo보다 우선한다."""
     cache = cache or Cache()
     overrides = load_overrides(cache.root / "dividend_overrides.yaml")
-    return {s: {**cache.read("dividends", s), **overrides.get(s, {})} for s in symbols() if s != FX}
+    return {s: {**cache.read("dividends", s), **overrides.get(s, {})} for s in symbols() if s != YAHOO_FX}

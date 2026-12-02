@@ -34,7 +34,7 @@ W, H = 960, 540
 INK, INK2, GRID, AXIS, SURFACE = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#ffffff"
 # render_png는 Pretendard 600~900만 싣는다. 기본 굵기를 600으로 두어 PNG와 SVG가 같은 굵기로 보이게 한다.
 FONT = "Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', 'Nanum Gothic', system-ui, sans-serif"
-SOURCE = "자료: Yahoo 확정 종가와 원/달러 종가로 계산한 월말 평가액"
+SOURCE = "자료: Yahoo 확정 종가와 네이버 원/달러 종가로 계산한 월말 평가액"
 
 
 class ChartError(RuntimeError):
