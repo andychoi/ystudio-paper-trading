@@ -11,11 +11,14 @@ import datetime as dt
 from dataclasses import dataclass, field
 from typing import Literal, Union
 
+from paper import market
 from paper.model import Currency, Holding, Market
 from paper.rebalance import Bands, Policy, decide, rebalance_targets
 
 FX = "KRW=X"
 FEES_TAXES = "fees_taxes"
+NO_COSTS = {"kr_commission_rate": 0.0, "us_commission_rate": 0.0, "fx_spread_rate": 0.0,
+            "kr_etf_transaction_tax_rate": 0.0}
 CASH_KRW, CASH_USD = "cash_krw", "cash_usd"  # 분배금이 다음 불입일까지 머무는 자리
 
 
@@ -130,14 +133,16 @@ class MarketData:
     dividends: dict[str, dict[dt.date, float]]
     rates: dict[str, list[tuple[dt.date, float]]]  # key → [(effective_from, 연 %)]
     tax: dict
-    costs: dict = field(default_factory=lambda: {"commission_rate": 0.0, "fx_spread_rate": 0.0})
+    costs: dict = field(default_factory=lambda: dict(NO_COSTS))
 
     @classmethod
-    def build(cls, prices, dividends, assumptions) -> "MarketData":
+    def build(cls, prices, dividends, assumptions, cost_scenario: str | None = None) -> "MarketData":
         rates = {k: sorted((r["effective_from"], float(r["annual_pct"])) for r in rows)
                  for k, rows in assumptions["rates"].items()}
-        return cls({s: Series(c) for s, c in prices.items() if c}, dividends, rates, assumptions["tax"],
-                   assumptions["costs"])
+        cfg = assumptions["costs"]
+        costs = {**cfg["scenarios"][cost_scenario or cfg["scenario"]],
+                 "kr_etf_transaction_tax_rate": cfg["kr_etf_transaction_tax_rate"]}
+        return cls({s: Series(c) for s, c in prices.items() if c}, dividends, rates, assumptions["tax"], costs)
 
     def cutoff(self, symbols) -> dt.date:
         """모든 시리즈가 확정된 마지막 날. 이 날 이후는 계산하지 않는다."""
@@ -204,6 +209,7 @@ class Run:
     targets: dict[str, float]
     events: list[Event]
     days: list[Day]
+    pending: tuple[str, dt.date] | None = None  # 마지막 날까지 판정만 되고 실행되지 않은 리밸런싱 (사유, 판정일)
 
 
 def _price_krw(h: Holding, data: MarketData, day: dt.date, fx: float) -> float:
@@ -316,7 +322,7 @@ def replay(run_id: str, targets: dict[str, float], holdings: dict[str, Holding],
             pending = None
 
         if policy is not None and pending is None:
-            month_ends = i + 1 < len(days) and days[i + 1].month != day.month
+            month_ends = _last_session_of_month(day, days[i + 1] if i + 1 < len(days) else None)
             reason, found = decide(policy, values, targets, bands, day, month_ends)
             events.extend(BandBreach(day, b.holding, b.target_pct, b.actual_pct, b.rule) for b in found)
             if reason:
@@ -332,13 +338,24 @@ def replay(run_id: str, targets: dict[str, float], holdings: dict[str, Holding],
 
     if prev_day is not None:
         _close_month(events, month_accrual, prev_day)
-    return Run(run_id, dict(targets), events, out)
+    return Run(run_id, dict(targets), events, out, pending)
 
 
-def _fee_rate(h: Holding, costs: dict) -> float:
+def _last_session_of_month(day: dt.date, next_day: dt.date | None) -> bool:
+    """다음 거래일이 다음 달이면 월말이다. 데이터가 그날에서 끝나면 미국·한국 캘린더에 그달 남은 세션이 없을 때 월말이다."""
+    if next_day is not None:
+        return next_day.month != day.month
+    last = month_end(day.year, day.month)
+    return day == last or not any(market.sessions_between(day + dt.timedelta(days=1), last, m.value)
+                                  for m in (Market.XNYS, Market.XKRX))
+
+
+def _fee_rate(h: Holding, costs: dict, selling: bool = False) -> float:
     if h.market is Market.ACCRUAL:
         return 0.0
-    return costs["commission_rate"] + (costs["fx_spread_rate"] if h.currency is Currency.USD else 0.0)
+    if h.currency is Currency.USD:
+        return costs["us_commission_rate"] + costs["fx_spread_rate"]
+    return costs["kr_commission_rate"] + (costs["kr_etf_transaction_tax_rate"] if selling else 0.0)
 
 
 def _buy(book: Book, h: Holding, data: MarketData, day: dt.date, fx: float, krw: float, reason: str) -> Buy:
@@ -358,7 +375,7 @@ def _buy(book: Book, h: Holding, data: MarketData, day: dt.date, fx: float, krw:
 def _sell(book: Book, h: Holding, data: MarketData, day: dt.date, fx: float, krw: float, reason: str,
           events: list) -> float:
     """krw어치를 판다. 비용·세금을 뺀 현금을 cash_krw에 넣고, 비용과 즉시 내는 세금의 합을 돌려준다."""
-    fee = krw * _fee_rate(h, data.costs)
+    fee = krw * _fee_rate(h, data.costs, selling=True)
     if h.market is Market.ACCRUAL:
         share = krw / book.balances[h.id]
         book.balances[h.id] -= krw

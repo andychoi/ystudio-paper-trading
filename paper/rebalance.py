@@ -24,11 +24,16 @@ class Bands:
     core_band_pp: float = 5.0
     satellite_band_rel: float = 0.25
     review_months: tuple[int, ...] = (2, 5, 8, 11)
+    reviews_from: dt.date | None = None
 
     @classmethod
-    def from_config(cls, cfg: dict) -> "Bands":
+    def from_config(cls, cfg: dict, live: bool = False) -> "Bands":
         return cls(cfg["core_threshold_pct"], cfg["core_band_pp"], cfg["satellite_band_rel"],
-                   tuple(cfg["review_months"]))
+                   tuple(cfg["review_months"]), cfg.get("live_reviews_from") if live else None)
+
+    def is_review(self, day: dt.date) -> bool:
+        """day가 월말일 때 분기 점검 대상인가."""
+        return day.month in self.review_months and (self.reviews_from is None or day >= self.reviews_from)
 
 
 @dataclass(frozen=True)
@@ -67,7 +72,7 @@ def flat_breaches(values: dict[str, float], targets: dict[str, float], band_pp: 
 
 def decide(policy: Policy, values, targets, bands: Bands, day: dt.date, month_ends: bool) -> tuple[str | None, list[Breach]]:
     """그날 종가 뒤의 판정. (실행 사유 또는 None, 기록할 이탈 목록)."""
-    review = month_ends and day.month in bands.review_months
+    review = month_ends and bands.is_review(day)
     if policy is Policy.DAILY_5_25:
         found = band_breaches(values, targets, bands)
         if found:
