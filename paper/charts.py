@@ -1,5 +1,6 @@
-"""월간 리포트의 차트 두 장. 시작 월부터 리포트 월까지의 월말 스냅샷으로 연령별 SVG를 만든다.
+"""리포트 차트. 연령별 분기 리포트의 평가액·구성 차트와 통합 월간 리포트의 히트맵·경로 차트를 만든다.
 
+연령별 차트는 두 종류를 기간마다 그린다(periods). 전체 기간은 시작 월부터, 최근 1년은 1년 전 같은 달부터 리포트 월까지다.
 - value: 3안 평가액 선과 누적 불입 점선. 불입이 수익으로 읽히지 않게 같이 그린다.
 - composition: 3안을 나란히 둔 자산군별 평가액 누적 영역(같은 y축). 맨 위가 평가액이다.
 
@@ -33,6 +34,23 @@ CLASSES = ("equity", "bond", "cash")
 CLASS_LABEL = {"equity": "주식", "bond": "채권", "cash": "현금(대기 분배금 포함)"}
 CLASS_COLOR = {"equity": "#0f4a96", "bond": "#257de0", "cash": "#84b9f3"}
 KINDS = ("value", "composition")
+
+
+@dataclass(frozen=True)
+class Period:
+    """차트 하나가 덮는 기간. suffix는 종류 뒤에 붙는 파일 이름 꼬리다(value, value-1y)."""
+    suffix: str
+    label: str
+    first: str
+    last: str
+
+
+def periods(first: str, last: str) -> list[Period]:
+    """그릴 기간. 최근 1년 창(1년 전 같은 달 ~ last, 13개 월말)이 시작 월에 닿으면 전체 기간과 같은 그림이라 뺀다."""
+    y, m = (int(x) for x in last.split("-"))
+    year_ago = f"{y - 1:04d}-{m:02d}"
+    full = Period("", "전체 기간", first, last)
+    return [full] if year_ago <= first else [full, Period("-1y", "최근 1년", year_ago, last)]
 
 W, H = 960, 540
 PNG_SCALE = 2
@@ -70,6 +88,13 @@ class AgeSeries:
     def switch(self) -> int | None:
         """백테스트에서 라이브로 넘어가는 첫 라이브 월의 위치. 구간 안에 전환이 없으면 None."""
         return next((i for i in range(1, len(self.live)) if self.live[i] and not self.live[i - 1]), None)
+
+    def since(self, first: str) -> AgeSeries:
+        """first 월부터의 구간. first가 시작 월보다 앞이면 시작 월에서 자른다."""
+        i = next(i for i, mo in enumerate(self.months) if mo >= first)
+        return AgeSeries(self.age, self.months[i:], self.live[i:],
+                         {p: ProfileSeries(ps.value[i:], ps.contributed[i:], {c: v[i:] for c, v in ps.classes.items()})
+                          for p, ps in self.profiles.items()})
 
 
 def months_between(start: str, end: str) -> list[str]:
@@ -151,8 +176,8 @@ def _month_label(mo: str) -> str:
 
 
 def _x_ticks(months: tuple[str, ...], xs: list[float], min_gap: float) -> list[int]:
-    """첫 달, 매년 1월, 마지막 달. 붙으면 마지막 달과 첫 달을 남긴다."""
-    cand = sorted({0, len(months) - 1, *(i for i, mo in enumerate(months) if mo.endswith("-01"))})
+    """첫 달, 매년 1월과 7월, 마지막 달. 붙으면 마지막 달과 첫 달을 남긴다."""
+    cand = sorted({0, len(months) - 1, *(i for i, mo in enumerate(months) if mo.endswith(("-01", "-07")))})
     kept: list[int] = []
     for i in cand:
         if kept and xs[i] - xs[kept[-1]] < min_gap:
@@ -264,7 +289,7 @@ def _dodge(ys: list[float], gap: float, lo: float, hi: float) -> list[float]:
     return [max(lo, v) for v in out]
 
 
-def value_svg(s: AgeSeries, age_label: str) -> str:
+def value_svg(s: AgeSeries, age_label: str, period: str) -> str:
     shared = s.shared_contribution
     contribs = ([("누적 불입", shared, INK2)] if shared else
                 [(f"{PROFILE_LABEL[p]} 누적 불입", s.profiles[p].contributed, PROFILE_COLOR[p]) for p in PROFILES])
@@ -302,14 +327,14 @@ def value_svg(s: AgeSeries, age_label: str) -> str:
     body += _legend(legend, 32, 92)
     last = s.months[-1]
     y, m = last.split("-")
-    desc = (f"{age_label} 보수·중립·공격안의 월말 평가액과 누적 불입액, {_range_label(s.months)}. "
+    desc = (f"{age_label} 보수·중립·공격안의 월말 평가액과 누적 불입액, {period}({_range_label(s.months)}). "
             f"{y}년 {int(m)}월 말 평가액은 " + ", ".join(f"{PROFILE_LABEL[p]} {_man(s.profiles[p].value[-1])}" for p in PROFILES)
             + ". 누적 불입은 " + ", ".join(f"{lbl} {_man(c[-1])}" for lbl, c, _ in contribs) + ".")
-    return _doc(f"{age_label} 가상투자 계좌 평가액", f"{_range_label(s.months)} 월말 평가액, 점선은 누적 불입액", desc,
+    return _doc(f"{age_label} 가상투자 계좌 평가액, {period}", f"{_range_label(s.months)} 월말 평가액, 점선은 누적 불입액", desc,
                 f"{_status(s)}. {SOURCE}.", body)
 
 
-def composition_svg(s: AgeSeries, age_label: str) -> str:
+def composition_svg(s: AgeSeries, age_label: str, period: str) -> str:
     _, y_hi, step = _nice(0, max(v for p in PROFILES for v in s.profiles[p].value), count=6)
     left, right, gap = 76, W - 32, 36
     width = (right - left - 2 * gap) / 3
@@ -335,16 +360,21 @@ def composition_svg(s: AgeSeries, age_label: str) -> str:
     body += _legend([(f"box:{CLASS_COLOR[c]}", CLASS_LABEL[c]) for c in CLASSES], 32, 92)
     last = s.months[-1]
     y, m = last.split("-")
-    desc = (f"{age_label} 보수·중립·공격안의 자산군별 월말 평가액을 주식, 채권, 현금 순으로 쌓은 그림, {_range_label(s.months)}. "
+    desc = (f"{age_label} 보수·중립·공격안의 자산군별 월말 평가액을 주식, 채권, 현금 순으로 쌓은 그림, {period}({_range_label(s.months)}). "
             f"맨 위 경계가 계좌 평가액이다. {y}년 {int(m)}월 말 " + "; ".join(
                 f"{PROFILE_LABEL[p]} " + ", ".join(f"{CLASS_LABEL[c]} {_man(s.profiles[p].classes[c][-1])}" for c in CLASSES)
                 for p in PROFILES) + ".")
-    return _doc(f"{age_label} 자산군별 평가액 구성", f"{_range_label(s.months)} 월말, 세 안 같은 세로축", desc,
+    return _doc(f"{age_label} 자산군별 평가액 구성, {period}", f"{_range_label(s.months)} 월말, 세 안 같은 세로축", desc,
                 f"{_status(s)}. {SOURCE}.", body)
 
 
+DRAW = {"value": value_svg, "composition": composition_svg}
+
+
 def render(s: AgeSeries, age_label: str) -> dict[str, str]:
-    return {"value": value_svg(s, age_label), "composition": composition_svg(s, age_label)}
+    """파일 이름 꼬리(value, value-1y, composition, composition-1y) → SVG. 차례는 리포트가 링크하는 차례다."""
+    spans = periods(s.months[0], s.months[-1])
+    return {f"{k}{p.suffix}": DRAW[k](s.since(p.first), age_label, p.label) for k in KINDS for p in spans}
 
 
 def png(svg_path: Path, png_path: Path) -> None:
@@ -364,11 +394,11 @@ def png(svg_path: Path, png_path: Path) -> None:
         shutil.move(out, png_path)
 
 
-def alt(kind: str, age_label: str, first: str, last: str) -> str:
-    rng = _range_label((first, last))
+def alt(kind: str, age_label: str, period: Period) -> str:
+    span = f"{period.label}, {_range_label((period.first, period.last))}"
     if kind == "value":
-        return f"{age_label} 보수·중립·공격안 월말 평가액과 누적 불입액 추이({rng})"
-    return f"{age_label} 보수·중립·공격안 자산군별(주식·채권·현금) 평가액 구성 추이({rng})"
+        return f"{age_label} 보수·중립·공격안 월말 평가액과 누적 불입액 추이({span})"
+    return f"{age_label} 보수·중립·공격안 자산군별(주식·채권·현금) 평가액 구성 추이({span})"
 
 
 # ---- 15개 계좌 통합 월간 리포트의 차트 ----

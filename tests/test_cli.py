@@ -34,8 +34,10 @@ def test_second_run_changes_nothing(tmp_path, briefing, chromium):
     first = go(tmp_path, briefing, now)
     assert first["status"] == "ok" and first["month"] == "2026-11"
     changed = [p.rsplit("/", 1)[1] for p in first["publish"]["changed"]]
-    assert len(changed) == 36  # 11월은 분기 점검월이라 통합 월간 1개와 연령별 분기 5개, 각각 리포트, facts.json, 차트 SVG 2개와 PNG 2개
-    assert {f"age-portfolio-quarterly-40s-2026-11-{k}.{ext}" for k in ("value", "composition")
+    # 11월은 분기 점검월이라 통합 월간 1개(리포트, facts.json, 차트 2장 SVG·PNG)와
+    # 연령별 분기 5개(리포트, facts.json, 전체 기간·최근 1년 차트 4장 SVG·PNG)
+    assert len(changed) == 6 + 5 * 10
+    assert {f"age-portfolio-quarterly-40s-2026-11-{k}.{ext}" for k in ("value", "value-1y", "composition", "composition-1y")
             for ext in ("svg", "png")} <= set(changed)
     assert not [n for n in changed if n.endswith(".html")]
     head = git(briefing, "rev-parse", "HEAD")
