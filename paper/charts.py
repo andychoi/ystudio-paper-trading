@@ -1,15 +1,17 @@
-"""월간 리포트의 차트 두 장. 시작 월부터 리포트 월까지의 월말 스냅샷으로 연령별 SVG를 만든다.
+"""리포트 차트. 연령별 분기 리포트의 평가액·구성 차트와 통합 월간 리포트의 히트맵·경로 차트를 만든다.
 
+연령별 차트는 두 종류를 기간마다 그린다(periods). 전체 기간은 시작 월부터, 최근 1년은 1년 전 같은 달부터 리포트 월까지다.
 - value: 3안 평가액 선과 누적 불입 점선. 불입이 수익으로 읽히지 않게 같이 그린다.
 - composition: 3안을 나란히 둔 자산군별 평가액 누적 영역(같은 y축). 맨 위가 평가액이다.
 
 SVG는 손으로 쓴다. 같은 스냅샷이면 바이트까지 같은 파일이 나온다.
-PNG는 ystudio의 render_png(Chromium + Pretendard)로 굽는다. /draft의 연구 이미지는 PNG·JPEG만 받기 때문이다.
+PNG는 ystudio의 render_png(Chromium + Pretendard)로 SVG의 두 배 크기(1920×1080)로 굽는다. /draft의 연구 이미지는 PNG·JPEG만 받기 때문이다.
 """
 from __future__ import annotations
 
 import json
 import math
+import re
 import shutil
 import tempfile
 import xml.etree.ElementTree as ET
@@ -24,14 +26,35 @@ from paper.model import AGES, Profile
 
 PROFILES = (Profile.CONSERVATIVE, Profile.MODERATE, Profile.AGGRESSIVE)
 PROFILE_LABEL = {p: p.label + "안" for p in PROFILES}
-PROFILE_COLOR = {Profile.CONSERVATIVE: "#257de0", Profile.MODERATE: "#f47230", Profile.AGGRESSIVE: "#00b894"}
+# 색은 docs/design.md "차트 색"에 근거가 있다. 차트는 ystudio 슬라이드의 흰 바탕(figure 장면)에 놓인다.
+# 3안은 서로 다른 색(보수는 차분한 청록, 공격은 브랜드 주황 쪽), 자산군은 위험 순서를 읽히는 파랑 한 계열이다.
+# 초록·빨강은 덱의 상승·하락 색이라 계열 색으로 쓰지 않는다.
+PROFILE_COLOR = {Profile.CONSERVATIVE: "#00b894", Profile.MODERATE: "#6a4ce2", Profile.AGGRESSIVE: "#f47230"}
 CLASSES = ("equity", "bond", "cash")
 CLASS_LABEL = {"equity": "주식", "bond": "채권", "cash": "현금(대기 분배금 포함)"}
-CLASS_COLOR = {"equity": "#6a4ce2", "bond": "#f2a600", "cash": "#008a17"}
+CLASS_COLOR = {"equity": "#0f4a96", "bond": "#257de0", "cash": "#84b9f3"}
 KINDS = ("value", "composition")
 
+
+@dataclass(frozen=True)
+class Period:
+    """차트 하나가 덮는 기간. suffix는 종류 뒤에 붙는 파일 이름 꼬리다(value, value-1y)."""
+    suffix: str
+    label: str
+    first: str
+    last: str
+
+
+def periods(first: str, last: str) -> list[Period]:
+    """그릴 기간. 최근 1년 창(1년 전 같은 달 ~ last, 13개 월말)이 시작 월에 닿으면 전체 기간과 같은 그림이라 뺀다."""
+    y, m = (int(x) for x in last.split("-"))
+    year_ago = f"{y - 1:04d}-{m:02d}"
+    full = Period("", "전체 기간", first, last)
+    return [full] if year_ago <= first else [full, Period("-1y", "최근 1년", year_ago, last)]
+
 W, H = 960, 540
-INK, INK2, GRID, AXIS, SURFACE = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#ffffff"
+PNG_SCALE = 2
+INK, INK2, GRID, AXIS, SURFACE = "#231f20", "#6b7076", "#e7e7e7", "#c2c2c2", "#ffffff"
 # render_png는 Pretendard 600~900만 싣는다. 기본 굵기를 600으로 두어 PNG와 SVG가 같은 굵기로 보이게 한다.
 FONT = "Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', 'Nanum Gothic', system-ui, sans-serif"
 SOURCE = "자료: Yahoo 확정 종가와 네이버 원/달러 종가로 계산한 월말 평가액"
@@ -65,6 +88,13 @@ class AgeSeries:
     def switch(self) -> int | None:
         """백테스트에서 라이브로 넘어가는 첫 라이브 월의 위치. 구간 안에 전환이 없으면 None."""
         return next((i for i in range(1, len(self.live)) if self.live[i] and not self.live[i - 1]), None)
+
+    def since(self, first: str) -> AgeSeries:
+        """first 월부터의 구간. first가 시작 월보다 앞이면 시작 월에서 자른다."""
+        i = next(i for i, mo in enumerate(self.months) if mo >= first)
+        return AgeSeries(self.age, self.months[i:], self.live[i:],
+                         {p: ProfileSeries(ps.value[i:], ps.contributed[i:], {c: v[i:] for c, v in ps.classes.items()})
+                          for p, ps in self.profiles.items()})
 
 
 def months_between(start: str, end: str) -> list[str]:
@@ -146,8 +176,8 @@ def _month_label(mo: str) -> str:
 
 
 def _x_ticks(months: tuple[str, ...], xs: list[float], min_gap: float) -> list[int]:
-    """첫 달, 매년 1월, 마지막 달. 붙으면 마지막 달과 첫 달을 남긴다."""
-    cand = sorted({0, len(months) - 1, *(i for i, mo in enumerate(months) if mo.endswith("-01"))})
+    """첫 달, 매년 1월과 7월, 마지막 달. 붙으면 마지막 달과 첫 달을 남긴다."""
+    cand = sorted({0, len(months) - 1, *(i for i, mo in enumerate(months) if mo.endswith(("-01", "-07")))})
     kept: list[int] = []
     for i in cand:
         if kept and xs[i] - xs[kept[-1]] < min_gap:
@@ -259,7 +289,7 @@ def _dodge(ys: list[float], gap: float, lo: float, hi: float) -> list[float]:
     return [max(lo, v) for v in out]
 
 
-def value_svg(s: AgeSeries, age_label: str) -> str:
+def value_svg(s: AgeSeries, age_label: str, period: str) -> str:
     shared = s.shared_contribution
     contribs = ([("누적 불입", shared, INK2)] if shared else
                 [(f"{PROFILE_LABEL[p]} 누적 불입", s.profiles[p].contributed, PROFILE_COLOR[p]) for p in PROFILES])
@@ -297,14 +327,14 @@ def value_svg(s: AgeSeries, age_label: str) -> str:
     body += _legend(legend, 32, 92)
     last = s.months[-1]
     y, m = last.split("-")
-    desc = (f"{age_label} 보수·중립·공격안의 월말 평가액과 누적 불입액, {_range_label(s.months)}. "
+    desc = (f"{age_label} 보수·중립·공격안의 월말 평가액과 누적 불입액, {period}({_range_label(s.months)}). "
             f"{y}년 {int(m)}월 말 평가액은 " + ", ".join(f"{PROFILE_LABEL[p]} {_man(s.profiles[p].value[-1])}" for p in PROFILES)
             + ". 누적 불입은 " + ", ".join(f"{lbl} {_man(c[-1])}" for lbl, c, _ in contribs) + ".")
-    return _doc(f"{age_label} 가상투자 계좌 평가액", f"{_range_label(s.months)} 월말 평가액, 점선은 누적 불입액", desc,
+    return _doc(f"{age_label} 가상투자 계좌 평가액, {period}", f"{_range_label(s.months)} 월말 평가액, 점선은 누적 불입액", desc,
                 f"{_status(s)}. {SOURCE}.", body)
 
 
-def composition_svg(s: AgeSeries, age_label: str) -> str:
+def composition_svg(s: AgeSeries, age_label: str, period: str) -> str:
     _, y_hi, step = _nice(0, max(v for p in PROFILES for v in s.profiles[p].value), count=6)
     left, right, gap = 76, W - 32, 36
     width = (right - left - 2 * gap) / 3
@@ -324,44 +354,58 @@ def composition_svg(s: AgeSeries, age_label: str) -> str:
             lo_pts, hi_pts = (base, top) if len(xs) == len(base) else (base * 2, top * 2)
             pts = [f"{_f(x)},{_f(fr.y(v))}" for x, v in zip(xs, hi_pts)]
             pts += [f"{_f(x)},{_f(fr.y(v))}" for x, v in reversed(list(zip(xs, lo_pts)))]
-            body.append(f'<polygon points="{" ".join(pts)}" fill="{CLASS_COLOR[c]}" fill-opacity="0.85" '
-                        f'stroke="{SURFACE}" stroke-width="1" stroke-linejoin="round"/>')
+            body.append(f'<polygon points="{" ".join(pts)}" fill="{CLASS_COLOR[c]}" '
+                        f'stroke="{SURFACE}" stroke-width="2" stroke-linejoin="round"/>')
             base = top
     body += _legend([(f"box:{CLASS_COLOR[c]}", CLASS_LABEL[c]) for c in CLASSES], 32, 92)
     last = s.months[-1]
     y, m = last.split("-")
-    desc = (f"{age_label} 보수·중립·공격안의 자산군별 월말 평가액을 주식, 채권, 현금 순으로 쌓은 그림, {_range_label(s.months)}. "
+    desc = (f"{age_label} 보수·중립·공격안의 자산군별 월말 평가액을 주식, 채권, 현금 순으로 쌓은 그림, {period}({_range_label(s.months)}). "
             f"맨 위 경계가 계좌 평가액이다. {y}년 {int(m)}월 말 " + "; ".join(
                 f"{PROFILE_LABEL[p]} " + ", ".join(f"{CLASS_LABEL[c]} {_man(s.profiles[p].classes[c][-1])}" for c in CLASSES)
                 for p in PROFILES) + ".")
-    return _doc(f"{age_label} 자산군별 평가액 구성", f"{_range_label(s.months)} 월말, 세 안 같은 세로축", desc,
+    return _doc(f"{age_label} 자산군별 평가액 구성, {period}", f"{_range_label(s.months)} 월말, 세 안 같은 세로축", desc,
                 f"{_status(s)}. {SOURCE}.", body)
 
 
+DRAW = {"value": value_svg, "composition": composition_svg}
+
+
 def render(s: AgeSeries, age_label: str) -> dict[str, str]:
-    return {"value": value_svg(s, age_label), "composition": composition_svg(s, age_label)}
+    """파일 이름 꼬리(value, value-1y, composition, composition-1y) → SVG. 차례는 리포트가 링크하는 차례다."""
+    spans = periods(s.months[0], s.months[-1])
+    return {f"{k}{p.suffix}": DRAW[k](s.since(p.first), age_label, p.label) for k in KINDS for p in spans}
 
 
 def png(svg_path: Path, png_path: Path) -> None:
-    """SVG 크기 그대로 PNG를 굽는다. render_png가 PNG 옆에 남기는 임시 HTML이 리포트 폴더에 생기지 않게 임시 폴더에서 굽는다."""
-    root = ET.parse(svg_path).getroot()
+    """SVG의 PNG_SCALE배 크기로 PNG를 굽는다(960×540 → 1920×1080, 영상 프레임 크기).
+
+    SVG 파일은 그대로 두고, 루트의 width·height만 키운 사본을 굽는다. viewBox가 같으니 벡터가 그 크기로 다시 그려진다.
+    render_png가 PNG 옆에 남기는 임시 HTML이 리포트 폴더에 생기지 않게 임시 폴더에서 굽는다.
+    """
+    svg = svg_path.read_text(encoding="utf-8")
+    root = ET.fromstring(svg)
+    size = (int(root.get("width")) * PNG_SCALE, int(root.get("height")) * PNG_SCALE)
+    scaled = re.sub(r'(<svg\b[^>]*?) width="\d+" height="\d+"', rf'\1 width="{size[0]}" height="{size[1]}"', svg, count=1)
     with tempfile.TemporaryDirectory() as tmp:
-        out = Path(tmp) / png_path.name
-        render_png(svg_path, out, (int(root.get("width")), int(root.get("height"))))
+        src, out = Path(tmp) / svg_path.name, Path(tmp) / png_path.name
+        src.write_text(scaled, encoding="utf-8")
+        render_png(src, out, size)
         shutil.move(out, png_path)
 
 
-def alt(kind: str, age_label: str, first: str, last: str) -> str:
-    rng = _range_label((first, last))
+def alt(kind: str, age_label: str, period: Period) -> str:
+    span = f"{period.label}, {_range_label((period.first, period.last))}"
     if kind == "value":
-        return f"{age_label} 보수·중립·공격안 월말 평가액과 누적 불입액 추이({rng})"
-    return f"{age_label} 보수·중립·공격안 자산군별(주식·채권·현금) 평가액 구성 추이({rng})"
+        return f"{age_label} 보수·중립·공격안 월말 평가액과 누적 불입액 추이({span})"
+    return f"{age_label} 보수·중립·공격안 자산군별(주식·채권·현금) 평가액 구성 추이({span})"
 
 
 # ---- 15개 계좌 통합 월간 리포트의 차트 ----
 
 MONTHLY_KINDS = ("heatmap", "paths")
-UP, DOWN = "#00a86b", "#e5484d"
+UP, DOWN = "#1b873f", "#d32f2f"  # slides-html의 updown: us 상승·하락 색
+BENCH = "#8c8c91"
 SOURCE_MONTHLY = "자료: Yahoo 확정 종가와 네이버 원/달러 종가로 계산한 시간가중수익률"
 
 
@@ -382,7 +426,7 @@ def heatmap_svg(snap: dict, age_label: dict[str, str]) -> str:
         body.append(_text(left - 16, y + ch / 2 + 6, age_label[a], 15, INK, "end", "800"))
         for j, p in enumerate(PROFILES):
             v = vals[(a, p)]
-            alpha = 0.15 + 0.75 * abs(v) / top
+            alpha = 0.12 + 0.48 * abs(v) / top
             body.append(f'<rect x="{_f(left + j * cw + 3)}" y="{_f(y + 3)}" width="{cw - 6}" height="{ch - 6}" rx="6" '
                         f'fill="{UP if v >= 0 else DOWN}" fill-opacity="{alpha:.2f}"/>')
             body.append(_text(left + j * cw + cw / 2, y + ch / 2 + 7, f"{v:+.2f}%", 18, INK, "middle", "800"))
@@ -404,7 +448,7 @@ def paths_svg(snaps: list[dict]) -> str:
 
     lines = [("15개 계좌 평균(원화)", [avg(s, "krw") for s in snaps], "#257de0", ""),
              ("15개 계좌 평균(달러)", [avg(s, "usd") for s in snaps], "#257de0", ' stroke-dasharray="6 4"'),
-             ("S&P 500 원화 환산", [100 * s["benchmarks"]["bench-sp500-krw"]["cumulative"] for s in snaps], "#f47230", "")]
+             ("S&P 500 원화 환산", [100 * s["benchmarks"]["bench-sp500-krw"]["cumulative"] for s in snaps], BENCH, "")]
     every = [v for _, vals, _, _ in lines for v in vals] + [0.0]
     y_lo, y_hi, step = _nice(min(every), max(every))
     fr = _Frame(76, 112, W - 200, H - 64, len(months), y_lo, y_hi)
@@ -419,7 +463,7 @@ def paths_svg(snaps: list[dict]) -> str:
     for (label, _), yy in zip(ends, _dodge([y for _, y in ends], 16, fr.top, fr.bottom)):
         body.append(_text(x_end + 12, yy + 4, label, 12, INK))
     body += _legend([("line:#257de0", "15개 계좌 평균(원화)"), ("dash:#257de0", "15개 계좌 평균(달러)"),
-                     ("line:#f47230", "S&P 500 원화 환산")], 32, 92)
+                     ("line:" + BENCH, "S&P 500 원화 환산")], 32, 92)
     desc = (f"{_range_label(months)} 월말 누적 수익률. " + ", ".join(lbl for lbl, _ in ends)
             + ". 원화 선과 달러 선의 간격이 시작일부터 환율이 한 일이다.")
     return _doc("누적 수익률, 원화와 달러", f"{_range_label(months)} 월말, 15개 계좌 단순 평균", desc,

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import re
 from dataclasses import asdict
 from pathlib import Path
 
@@ -498,7 +499,8 @@ def build(snaps: list[dict], age: str, assumptions: dict | None = None, holdings
     v["S1_TITLE"] = question
     v["S1_BODY"] = f"**{headline}.**\n\n{claim}"
     v["S4_TITLE"], v["S4_BODY"] = _drivers(F, q, names)
-    chart = {k: f"![{charts.alt(k, AGE_LABEL[age], snap['start'][:7], snap['month'])}]({stem(age, snap['month'])}-{k}.svg)"
+    spans = charts.periods(snap["start"][:7], snap["month"])
+    chart = {k: "\n\n".join(f"![{charts.alt(k, AGE_LABEL[age], p)}]({stem(age, snap['month'])}-{k}{p.suffix}.svg)" for p in spans)
              for k in charts.KINDS}
     v["S5_TITLE"], v["S5_BODY"] = _balance(F, q, snap, chart["composition"])
     v["S6_TITLE"], v["S6_BODY"], v["APPX_RULES"] = _rules(F, q, snap)
@@ -530,8 +532,10 @@ def build(snaps: list[dict], age: str, assumptions: dict | None = None, holdings
 
 
 def outputs(path: Path) -> list[Path]:
+    """리포트 하나가 게시하는 파일: 본문, 사실 목록, 본문이 링크하는 차트 SVG와 그 PNG."""
+    svgs = re.findall(r"!\[[^\]]*\]\(([^)]+\.svg)\)", path.read_text(encoding="utf-8"))
     return [path, path.with_suffix(".facts.json"),
-            *(path.with_name(f"{path.stem}-{k}{ext}") for k in charts.KINDS for ext in (".svg", ".png"))]
+            *(path.with_name(n).with_suffix(ext) for n in svgs for ext in (".svg", ".png"))]
 
 
 def write(month: str, source: str = "live", out_dir: Path = REPORTS, snap_dir: Path | None = None) -> list[Path]:

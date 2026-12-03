@@ -8,7 +8,7 @@
 | 백테스트 | `uv run python -m paper backtest --from YYYY-MM-DD [--through ...]` | `out/backtest-<시작일>/` |
 | 리서치 | `uv run python -m paper research --month YYYY-MM [--verify]` | `inputs/monthly/YYYY-MM.yaml` |
 | 월간 리포트 | `uv run python -m paper report --month YYYY-MM` | `reports/<연도>/age-portfolio-monthly-YYYY-MM.md`, `.facts.json`, `-heatmap.svg/.png`, `-paths.svg/.png` |
-| 분기 리포트 | 위와 같음(분기 점검월에만) | `reports/<연도>/age-portfolio-quarterly-<연령>-YYYY-MM.md`, `.facts.json`, `-value.svg/.png`, `-composition.svg/.png` |
+| 분기 리포트 | 위와 같음(분기 점검월에만) | `reports/<연도>/age-portfolio-quarterly-<연령>-YYYY-MM.md`, `.facts.json`, `-value.svg/.png`, `-value-1y.svg/.png`, `-composition.svg/.png`, `-composition-1y.svg/.png`(시작 후 13개 월말 이하면 `-1y` 없음) |
 | 백테스트 총정리 | `uv run python -m paper report --recap` | `reports/backtest/age-portfolio-recap-<첫 달>-<끝 달>.md`, `.facts.json`, `-paths.svg/.png` |
 
 `inputs/monthly/`는 출력이 아니라 커밋하는 입력이다. 리서치를 다시 돌리면 검색 결과가 달라질 수 있어서다.
