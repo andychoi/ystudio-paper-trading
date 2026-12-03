@@ -25,15 +25,18 @@ from paper.model import AGES, Profile
 
 PROFILES = (Profile.CONSERVATIVE, Profile.MODERATE, Profile.AGGRESSIVE)
 PROFILE_LABEL = {p: p.label + "안" for p in PROFILES}
-PROFILE_COLOR = {Profile.CONSERVATIVE: "#257de0", Profile.MODERATE: "#f47230", Profile.AGGRESSIVE: "#00b894"}
+# 색은 docs/design.md "차트 색"에 근거가 있다. 차트는 ystudio 슬라이드의 흰 바탕(figure 장면)에 놓인다.
+# 3안은 서로 다른 색(보수는 차분한 청록, 공격은 브랜드 주황 쪽), 자산군은 위험 순서를 읽히는 파랑 한 계열이다.
+# 초록·빨강은 덱의 상승·하락 색이라 계열 색으로 쓰지 않는다.
+PROFILE_COLOR = {Profile.CONSERVATIVE: "#00b894", Profile.MODERATE: "#6a4ce2", Profile.AGGRESSIVE: "#f47230"}
 CLASSES = ("equity", "bond", "cash")
 CLASS_LABEL = {"equity": "주식", "bond": "채권", "cash": "현금(대기 분배금 포함)"}
-CLASS_COLOR = {"equity": "#6a4ce2", "bond": "#f2a600", "cash": "#008a17"}
+CLASS_COLOR = {"equity": "#0f4a96", "bond": "#257de0", "cash": "#84b9f3"}
 KINDS = ("value", "composition")
 
 W, H = 960, 540
 PNG_SCALE = 2
-INK, INK2, GRID, AXIS, SURFACE = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#ffffff"
+INK, INK2, GRID, AXIS, SURFACE = "#231f20", "#6b7076", "#e7e7e7", "#c2c2c2", "#ffffff"
 # render_png는 Pretendard 600~900만 싣는다. 기본 굵기를 600으로 두어 PNG와 SVG가 같은 굵기로 보이게 한다.
 FONT = "Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', 'Nanum Gothic', system-ui, sans-serif"
 SOURCE = "자료: Yahoo 확정 종가와 네이버 원/달러 종가로 계산한 월말 평가액"
@@ -326,8 +329,8 @@ def composition_svg(s: AgeSeries, age_label: str) -> str:
             lo_pts, hi_pts = (base, top) if len(xs) == len(base) else (base * 2, top * 2)
             pts = [f"{_f(x)},{_f(fr.y(v))}" for x, v in zip(xs, hi_pts)]
             pts += [f"{_f(x)},{_f(fr.y(v))}" for x, v in reversed(list(zip(xs, lo_pts)))]
-            body.append(f'<polygon points="{" ".join(pts)}" fill="{CLASS_COLOR[c]}" fill-opacity="0.85" '
-                        f'stroke="{SURFACE}" stroke-width="1" stroke-linejoin="round"/>')
+            body.append(f'<polygon points="{" ".join(pts)}" fill="{CLASS_COLOR[c]}" '
+                        f'stroke="{SURFACE}" stroke-width="2" stroke-linejoin="round"/>')
             base = top
     body += _legend([(f"box:{CLASS_COLOR[c]}", CLASS_LABEL[c]) for c in CLASSES], 32, 92)
     last = s.months[-1]
@@ -371,7 +374,8 @@ def alt(kind: str, age_label: str, first: str, last: str) -> str:
 # ---- 15개 계좌 통합 월간 리포트의 차트 ----
 
 MONTHLY_KINDS = ("heatmap", "paths")
-UP, DOWN = "#00a86b", "#e5484d"
+UP, DOWN = "#1b873f", "#d32f2f"  # slides-html의 updown: us 상승·하락 색
+BENCH = "#8c8c91"
 SOURCE_MONTHLY = "자료: Yahoo 확정 종가와 네이버 원/달러 종가로 계산한 시간가중수익률"
 
 
@@ -392,7 +396,7 @@ def heatmap_svg(snap: dict, age_label: dict[str, str]) -> str:
         body.append(_text(left - 16, y + ch / 2 + 6, age_label[a], 15, INK, "end", "800"))
         for j, p in enumerate(PROFILES):
             v = vals[(a, p)]
-            alpha = 0.15 + 0.75 * abs(v) / top
+            alpha = 0.12 + 0.48 * abs(v) / top
             body.append(f'<rect x="{_f(left + j * cw + 3)}" y="{_f(y + 3)}" width="{cw - 6}" height="{ch - 6}" rx="6" '
                         f'fill="{UP if v >= 0 else DOWN}" fill-opacity="{alpha:.2f}"/>')
             body.append(_text(left + j * cw + cw / 2, y + ch / 2 + 7, f"{v:+.2f}%", 18, INK, "middle", "800"))
@@ -414,7 +418,7 @@ def paths_svg(snaps: list[dict]) -> str:
 
     lines = [("15개 계좌 평균(원화)", [avg(s, "krw") for s in snaps], "#257de0", ""),
              ("15개 계좌 평균(달러)", [avg(s, "usd") for s in snaps], "#257de0", ' stroke-dasharray="6 4"'),
-             ("S&P 500 원화 환산", [100 * s["benchmarks"]["bench-sp500-krw"]["cumulative"] for s in snaps], "#f47230", "")]
+             ("S&P 500 원화 환산", [100 * s["benchmarks"]["bench-sp500-krw"]["cumulative"] for s in snaps], BENCH, "")]
     every = [v for _, vals, _, _ in lines for v in vals] + [0.0]
     y_lo, y_hi, step = _nice(min(every), max(every))
     fr = _Frame(76, 112, W - 200, H - 64, len(months), y_lo, y_hi)
@@ -429,7 +433,7 @@ def paths_svg(snaps: list[dict]) -> str:
     for (label, _), yy in zip(ends, _dodge([y for _, y in ends], 16, fr.top, fr.bottom)):
         body.append(_text(x_end + 12, yy + 4, label, 12, INK))
     body += _legend([("line:#257de0", "15개 계좌 평균(원화)"), ("dash:#257de0", "15개 계좌 평균(달러)"),
-                     ("line:#f47230", "S&P 500 원화 환산")], 32, 92)
+                     ("line:" + BENCH, "S&P 500 원화 환산")], 32, 92)
     desc = (f"{_range_label(months)} 월말 누적 수익률. " + ", ".join(lbl for lbl, _ in ends)
             + ". 원화 선과 달러 선의 간격이 시작일부터 환율이 한 일이다.")
     return _doc("누적 수익률, 원화와 달러", f"{_range_label(months)} 월말, 15개 계좌 단순 평균", desc,
