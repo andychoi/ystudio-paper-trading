@@ -220,93 +220,13 @@
   "verdict": "✅"
  },
  {
-  "id": "art.pm.mkt.gspc.change",
-  "label": "S&P 500 월간 변화",
-  "value": 5.15,
-  "unit": "%",
-  "display": "+5.15%",
-  "as_of": "2026-05-29",
-  "basis": "Yahoo ^GSPC 월말 ÷ 전월말 − 1",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.mkt.ixic.change",
-  "label": "나스닥 종합 월간 변화",
-  "value": 8.36,
-  "unit": "%",
-  "display": "+8.36%",
-  "as_of": "2026-05-29",
-  "basis": "Yahoo ^IXIC 월말 ÷ 전월말 − 1",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.mkt.ks11.change",
-  "label": "KOSPI 월간 변화",
-  "value": 28.45,
-  "unit": "%",
-  "display": "+28.45%",
-  "as_of": "2026-05-29",
-  "basis": "Yahoo ^KS11 월말 ÷ 전월말 − 1",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.move.kr_equity",
-  "label": "KODEX 200 (069500) 월간 현지 종가 변화",
-  "value": 34.94,
-  "unit": "%",
-  "display": "+34.94%",
-  "as_of": "2026-05-29",
-  "basis": "069500.KS 월말 ÷ 전월말 종가 − 1(분배 제외)",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.move.us_growth",
-  "label": "QQQM (나스닥100) 월간 현지 종가 변화",
-  "value": 10.57,
-  "unit": "%",
-  "display": "+10.57%",
-  "as_of": "2026-05-29",
-  "basis": "QQQM 월말 ÷ 전월말 종가 − 1(분배 제외)",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.move.us_income",
-  "label": "QQQI (나스닥100 하이인컴) 월간 현지 종가 변화",
-  "value": 5.67,
-  "unit": "%",
-  "display": "+5.67%",
-  "as_of": "2026-05-29",
-  "basis": "QQQI 월말 ÷ 전월말 종가 − 1(분배 제외)",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.move.us_large",
-  "label": "VOO (S&P 500) 월간 현지 종가 변화",
-  "value": 5.28,
-  "unit": "%",
-  "display": "+5.28%",
-  "as_of": "2026-05-29",
-  "basis": "VOO 월말 ÷ 전월말 종가 − 1(분배 제외)",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.story.contrib_avg.kr_equity",
-  "label": "KODEX 200 (069500) 기여 평균(15개 계좌)",
-  "value": 1.74,
+  "id": "art.pm.story.age_gap",
+  "label": "연령별 중립안 이번 달 수익률 최고 − 최저",
+  "value": 2.89,
   "unit": "%p",
-  "display": "+1.74%p",
+  "display": "2.89%p",
   "as_of": "2026-05-29",
-  "basis": "계좌별 행 기여 합 ÷ 15",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.story.contrib_avg.us_large",
-  "label": "VOO (S&P 500) 기여 평균(15개 계좌)",
-  "value": 2.53,
-  "unit": "%p",
-  "display": "+2.53%p",
-  "as_of": "2026-05-29",
-  "basis": "계좌별 행 기여 합 ÷ 15",
+  "basis": "5개 연령 중립안 비교",
   "verdict": "✅"
  },
  {
@@ -477,6 +397,36 @@
   "display": "+6.00%",
   "as_of": "2026-05-29",
   "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.mkt.gspc.change",
+  "label": "S&P 500 월간 변화",
+  "value": 5.15,
+  "unit": "%",
+  "display": "+5.15%",
+  "as_of": "2026-05-29",
+  "basis": "Yahoo ^GSPC 월말 ÷ 전월말 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.mkt.ixic.change",
+  "label": "나스닥 종합 월간 변화",
+  "value": 8.36,
+  "unit": "%",
+  "display": "+8.36%",
+  "as_of": "2026-05-29",
+  "basis": "Yahoo ^IXIC 월말 ÷ 전월말 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.mkt.ks11.change",
+  "label": "KOSPI 월간 변화",
+  "value": 28.45,
+  "unit": "%",
+  "display": "+28.45%",
+  "as_of": "2026-05-29",
+  "basis": "Yahoo ^KS11 월말 ÷ 전월말 − 1",
   "verdict": "✅"
  },
  {

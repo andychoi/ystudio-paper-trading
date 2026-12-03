@@ -180,11 +180,11 @@
   "verdict": "✅"
  },
  {
-  "id": "art.pm.story.contrib_avg.us_growth",
-  "label": "QQQM (나스닥100) 기여 평균(15개 계좌)",
-  "value": -0.11,
+  "id": "art.pm.story.contrib_avg.us_large",
+  "label": "VOO (S&P 500) 기여 평균(15개 계좌)",
+  "value": -0.35,
   "unit": "%p",
-  "display": "-0.11%p",
+  "display": "-0.35%p",
   "as_of": "2025-02-28",
   "basis": "계좌별 행 기여 합 ÷ 15",
   "verdict": "✅"

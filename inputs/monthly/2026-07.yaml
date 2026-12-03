@@ -25,15 +25,15 @@ events:
   reason: ok
 - id: s3
   date: 2026-07-30
-  market: kr
+  market: fx
   summary: 기업들이 해외 달러를 국내로 들여오면서 원화가 이달 달러 대비 큰 폭으로 강세를 보였다.
   title: Rare joint currency intervention sends strong message to markets
   url: https://finance.yahoo.com/markets/currencies/articles/rare-japan-korea-joint-intervention-034804594.html
   publisher: Reuters (Yahoo Finance)
   published: 2026-07-31
   excerpt: It has gained more than 7.5% this month on the back of companies repatriating dollars into South Korea.
-  verified: false
-  reason: excerpt not found in the article body
+  verified: true
+  reason: ok
 calendar:
 - id: c1
   date: 2026-08-07
@@ -65,4 +65,4 @@ calendar:
   excerpt: 'Next release: August 26, 2026, at 8:30 a.m. EDT'
   verified: true
   reason: ok
-checked_at: '2026-12-03T02:41:08+00:00'
+checked_at: '2026-12-03T04:52:48+00:00'

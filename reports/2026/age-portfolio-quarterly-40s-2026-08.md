@@ -157,7 +157,7 @@
 | 원/달러(분기 범위) | 1,507.5원 | 1,369.5원 | 1,369.5원~1,559.5원 |
 
 - **주식에 우호적인 견해.** RBC 캐피털마켓의 로리 칼바시나는 미국 대표 지수 목표치를 올리며 증시가 더 오를 여지가 있다고 봤지만 순탄한 흐름은 아닐 수 있다고 경고했다. ⚠️ 견해 (출처: v1)
-- **주식에 신중한 견해.** 검증을 통과한 기사가 없어 싣지 않는다.
+- **주식에 신중한 견해.** 워시 연준 의장발 금리 인상 우려 속에 밀러타박의 매트 말리는 주식시장과 채권시장이 인위적 부양과 정책 지원에 너무 오래 기대 왔다며 신중론을 폈다. ⚠️ 견해 (출처: v2)
 - 원/달러 트리거는 2026년 11월 기준이라 백테스트 구간에는 적용하지 않는다.
 - **전제 변화.** 확인된 변화는 없다(정책금리는 기록이 없어 판단하지 않았다, 시장금리 변화 0.5%p 미만). 이 리포트는 다음 분기 수익률을 예상하지 않는다.
 
@@ -565,6 +565,7 @@
 | id | 측 | 발행처 | 제목 | URL | 게시일 | 발췌 |
 |---|---|---|---|---|---|---|
 | v1 | 주식에 우호적인 견해 | CNBC | RBC lifts S&P 500 price target, but warns that it could be a volatile ride higher | https://www.cnbc.com/2026/06/29/rbc-lifts-sp-500-price-target-but-warns-that-it-could-be-a-rocky-ride.html | 2026-06-29 | RBC Capital Markets sees more room for the stock market to rise, but warned that it may not be a smooth ride. |
+| v2 | 주식에 신중한 견해 | Yahoo Finance | Fed Chairman Kevin Warsh triggered a new problem for stocks | https://finance.yahoo.com/markets/article/fed-chairman-kevin-warsh-triggered-a-new-problem-for-stocks-120625754.html | 2026-08-31 | The stock market and the bond market have been relying on artificial stimulus and policy support for much too long. |
 
 ---
 

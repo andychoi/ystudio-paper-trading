@@ -110,6 +110,116 @@
   "verdict": "✅"
  },
  {
+  "id": "art.pm.story.fx.mean",
+  "label": "환율 몫 + 교차항 평균(15개 계좌)",
+  "value": -3.51,
+  "unit": "%p",
+  "display": "-3.51%p",
+  "as_of": "2026-08-31",
+  "basis": "계좌별 attr_fx + attr_cross 평균",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.fx_change",
+  "label": "원/달러 월간 변화율",
+  "value": -4.9,
+  "unit": "%",
+  "display": "-4.90%",
+  "as_of": "2026-08-31",
+  "basis": "월말 ÷ 전월말 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.age20.aggressive.attr_local",
+  "label": "20대 공격안 현지 가격 몫",
+  "value": 2.7,
+  "unit": "%p",
+  "display": "+2.70%p",
+  "as_of": "2026-08-31",
+  "basis": "일별 기여 연결, 환율 고정",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.age20.aggressive.attr_fx",
+  "label": "20대 공격안 환율 몫",
+  "value": -4.52,
+  "unit": "%p",
+  "display": "-4.52%p",
+  "as_of": "2026-08-31",
+  "basis": "보유 단위 × 전일 가격 × 환율 변화",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.age20.aggressive.attr_cross",
+  "label": "20대 공격안 교차항",
+  "value": -0.02,
+  "unit": "%p",
+  "display": "-0.02%p",
+  "as_of": "2026-08-31",
+  "basis": "가격 변화 × 환율 변화",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.age20.aggressive.return_month_krw",
+  "label": "20대 공격안 이번 달 수익률(원화)",
+  "value": -1.83,
+  "unit": "%",
+  "display": "-1.83%",
+  "as_of": "2026-08-31",
+  "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.age20.aggressive.return_cum_krw",
+  "label": "20대 공격안 누적 수익률(원화)",
+  "value": 36.52,
+  "unit": "%",
+  "display": "+36.52%",
+  "as_of": "2026-08-31",
+  "basis": "시작일부터 일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.age20.aggressive.return_cum_usd",
+  "label": "20대 공격안 누적 수익률(달러)",
+  "value": 46.69,
+  "unit": "%",
+  "display": "+46.69%",
+  "as_of": "2026-08-31",
+  "basis": "시작일부터 달러 TWR",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.story.ret.mean",
+  "label": "이번 달 원화 수익률 평균(15개 계좌)",
+  "value": -1.56,
+  "unit": "%",
+  "display": "-1.56%",
+  "as_of": "2026-08-31",
+  "basis": "계좌별 이번 달 원화 수익률 평균",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.story.local.mean",
+  "label": "현지 가격 몫 평균(15개 계좌)",
+  "value": 1.94,
+  "unit": "%p",
+  "display": "+1.94%p",
+  "as_of": "2026-08-31",
+  "basis": "원화 수익률 평균 − 환율 몫 평균",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.fx_change_streak",
+  "label": "원/달러 2개월 누적 변화율",
+  "value": -11.53,
+  "unit": "%",
+  "display": "-11.53%",
+  "as_of": "2026-08-31",
+  "basis": "최근 2개 월말 변화율의 곱 − 1",
+  "verdict": "✅"
+ },
+ {
   "id": "art.pm.age20.moderate.policy.default.twr",
   "label": "20대 중립안 기본 규칙 순수익률",
   "value": 35.37,
@@ -217,106 +327,6 @@
   "display": "3.67%p",
   "as_of": "2026-08-31",
   "basis": "시작일부터 순수익률 차이, 부호 뺌",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.story.fx.mean",
-  "label": "환율 몫 + 교차항 평균(15개 계좌)",
-  "value": -3.51,
-  "unit": "%p",
-  "display": "-3.51%p",
-  "as_of": "2026-08-31",
-  "basis": "계좌별 attr_fx + attr_cross 평균",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.fx_change",
-  "label": "원/달러 월간 변화율",
-  "value": -4.9,
-  "unit": "%",
-  "display": "-4.90%",
-  "as_of": "2026-08-31",
-  "basis": "월말 ÷ 전월말 − 1",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.age20.aggressive.attr_local",
-  "label": "20대 공격안 현지 가격 몫",
-  "value": 2.7,
-  "unit": "%p",
-  "display": "+2.70%p",
-  "as_of": "2026-08-31",
-  "basis": "일별 기여 연결, 환율 고정",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.age20.aggressive.attr_fx",
-  "label": "20대 공격안 환율 몫",
-  "value": -4.52,
-  "unit": "%p",
-  "display": "-4.52%p",
-  "as_of": "2026-08-31",
-  "basis": "보유 단위 × 전일 가격 × 환율 변화",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.age20.aggressive.attr_cross",
-  "label": "20대 공격안 교차항",
-  "value": -0.02,
-  "unit": "%p",
-  "display": "-0.02%p",
-  "as_of": "2026-08-31",
-  "basis": "가격 변화 × 환율 변화",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.age20.aggressive.return_month_krw",
-  "label": "20대 공격안 이번 달 수익률(원화)",
-  "value": -1.83,
-  "unit": "%",
-  "display": "-1.83%",
-  "as_of": "2026-08-31",
-  "basis": "일별 TWR 연결",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.age20.aggressive.return_cum_krw",
-  "label": "20대 공격안 누적 수익률(원화)",
-  "value": 36.52,
-  "unit": "%",
-  "display": "+36.52%",
-  "as_of": "2026-08-31",
-  "basis": "시작일부터 일별 TWR 연결",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.age20.aggressive.return_cum_usd",
-  "label": "20대 공격안 누적 수익률(달러)",
-  "value": 46.69,
-  "unit": "%",
-  "display": "+46.69%",
-  "as_of": "2026-08-31",
-  "basis": "시작일부터 달러 TWR",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.story.ret.mean",
-  "label": "이번 달 원화 수익률 평균(15개 계좌)",
-  "value": -1.56,
-  "unit": "%",
-  "display": "-1.56%",
-  "as_of": "2026-08-31",
-  "basis": "계좌별 이번 달 원화 수익률 평균",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.story.local.mean",
-  "label": "현지 가격 몫 평균(15개 계좌)",
-  "value": 1.94,
-  "unit": "%p",
-  "display": "+1.94%p",
-  "as_of": "2026-08-31",
-  "basis": "원화 수익률 평균 − 환율 몫 평균",
   "verdict": "✅"
  },
  {

@@ -110,93 +110,93 @@
   "verdict": "✅"
  },
  {
-  "id": "art.pm.mkt.gspc.change",
-  "label": "S&P 500 월간 변화",
-  "value": 4.96,
-  "unit": "%",
-  "display": "+4.96%",
-  "as_of": "2025-06-30",
-  "basis": "Yahoo ^GSPC 월말 ÷ 전월말 − 1",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.mkt.ixic.change",
-  "label": "나스닥 종합 월간 변화",
-  "value": 6.57,
-  "unit": "%",
-  "display": "+6.57%",
-  "as_of": "2025-06-30",
-  "basis": "Yahoo ^IXIC 월말 ÷ 전월말 − 1",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.mkt.ks11.change",
-  "label": "KOSPI 월간 변화",
-  "value": 13.86,
-  "unit": "%",
-  "display": "+13.86%",
-  "as_of": "2025-06-30",
-  "basis": "Yahoo ^KS11 월말 ÷ 전월말 − 1",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.move.kr_equity",
-  "label": "KODEX 200 (069500) 월간 현지 종가 변화",
-  "value": 15.38,
-  "unit": "%",
-  "display": "+15.38%",
-  "as_of": "2025-06-30",
-  "basis": "069500.KS 월말 ÷ 전월말 종가 − 1(분배 제외)",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.move.us_growth",
-  "label": "QQQM (나스닥100) 월간 현지 종가 변화",
-  "value": 6.25,
-  "unit": "%",
-  "display": "+6.25%",
-  "as_of": "2025-06-30",
-  "basis": "QQQM 월말 ÷ 전월말 종가 − 1(분배 제외)",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.move.us_large",
-  "label": "VOO (S&P 500) 월간 현지 종가 변화",
-  "value": 4.85,
-  "unit": "%",
-  "display": "+4.85%",
-  "as_of": "2025-06-30",
-  "basis": "VOO 월말 ÷ 전월말 종가 − 1(분배 제외)",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.move.us_income",
-  "label": "QQQI (나스닥100 하이인컴) 월간 현지 종가 변화",
-  "value": 3.28,
-  "unit": "%",
-  "display": "+3.28%",
-  "as_of": "2025-06-30",
-  "basis": "QQQI 월말 ÷ 전월말 종가 − 1(분배 제외)",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.story.contrib_avg.kr_equity",
-  "label": "KODEX 200 (069500) 기여 평균(15개 계좌)",
-  "value": 0.77,
+  "id": "art.pm.story.fx.mean",
+  "label": "환율 몫 + 교차항 평균(15개 계좌)",
+  "value": -1.55,
   "unit": "%p",
-  "display": "+0.77%p",
+  "display": "-1.55%p",
   "as_of": "2025-06-30",
-  "basis": "계좌별 행 기여 합 ÷ 15",
+  "basis": "계좌별 attr_fx + attr_cross 평균",
   "verdict": "✅"
  },
  {
-  "id": "art.pm.story.contrib_avg.us_large",
-  "label": "VOO (S&P 500) 기여 평균(15개 계좌)",
-  "value": 0.96,
-  "unit": "%p",
-  "display": "+0.96%p",
+  "id": "art.pm.fx_change",
+  "label": "원/달러 월간 변화율",
+  "value": -2.14,
+  "unit": "%",
+  "display": "-2.14%",
   "as_of": "2025-06-30",
-  "basis": "계좌별 행 기여 합 ÷ 15",
+  "basis": "월말 ÷ 전월말 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.age20.aggressive.attr_local",
+  "label": "20대 공격안 현지 가격 몫",
+  "value": 5.04,
+  "unit": "%p",
+  "display": "+5.04%p",
+  "as_of": "2025-06-30",
+  "basis": "일별 기여 연결, 환율 고정",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.age20.aggressive.attr_fx",
+  "label": "20대 공격안 환율 몫",
+  "value": -1.95,
+  "unit": "%p",
+  "display": "-1.95%p",
+  "as_of": "2025-06-30",
+  "basis": "보유 단위 × 전일 가격 × 환율 변화",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.age20.aggressive.attr_cross",
+  "label": "20대 공격안 교차항",
+  "value": -0.05,
+  "unit": "%p",
+  "display": "-0.05%p",
+  "as_of": "2025-06-30",
+  "basis": "가격 변화 × 환율 변화",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.age20.aggressive.return_month_krw",
+  "label": "20대 공격안 이번 달 수익률(원화)",
+  "value": 3.04,
+  "unit": "%",
+  "display": "+3.04%",
+  "as_of": "2025-06-30",
+  "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.age20.aggressive.return_cum_krw",
+  "label": "20대 공격안 누적 수익률(원화)",
+  "value": 2.01,
+  "unit": "%",
+  "display": "+2.01%",
+  "as_of": "2025-06-30",
+  "basis": "시작일부터 일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.age20.aggressive.return_cum_usd",
+  "label": "20대 공격안 누적 수익률(달러)",
+  "value": 10.86,
+  "unit": "%",
+  "display": "+10.86%",
+  "as_of": "2025-06-30",
+  "basis": "시작일부터 달러 TWR",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.fx_change_streak",
+  "label": "원/달러 3개월 누적 변화율",
+  "value": -8.14,
+  "unit": "%",
+  "display": "-8.14%",
+  "as_of": "2025-06-30",
+  "basis": "최근 3개 월말 변화율의 곱 − 1",
   "verdict": "✅"
  },
  {
@@ -340,83 +340,13 @@
   "verdict": "✅"
  },
  {
-  "id": "art.pm.story.fx.mean",
-  "label": "환율 몫 + 교차항 평균(15개 계좌)",
-  "value": -1.55,
+  "id": "art.pm.story.age_gap",
+  "label": "연령별 중립안 이번 달 수익률 최고 − 최저",
+  "value": 1.15,
   "unit": "%p",
-  "display": "-1.55%p",
+  "display": "1.15%p",
   "as_of": "2025-06-30",
-  "basis": "계좌별 attr_fx + attr_cross 평균",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.fx_change",
-  "label": "원/달러 월간 변화율",
-  "value": -2.14,
-  "unit": "%",
-  "display": "-2.14%",
-  "as_of": "2025-06-30",
-  "basis": "월말 ÷ 전월말 − 1",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.age20.aggressive.attr_local",
-  "label": "20대 공격안 현지 가격 몫",
-  "value": 5.04,
-  "unit": "%p",
-  "display": "+5.04%p",
-  "as_of": "2025-06-30",
-  "basis": "일별 기여 연결, 환율 고정",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.age20.aggressive.attr_fx",
-  "label": "20대 공격안 환율 몫",
-  "value": -1.95,
-  "unit": "%p",
-  "display": "-1.95%p",
-  "as_of": "2025-06-30",
-  "basis": "보유 단위 × 전일 가격 × 환율 변화",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.age20.aggressive.attr_cross",
-  "label": "20대 공격안 교차항",
-  "value": -0.05,
-  "unit": "%p",
-  "display": "-0.05%p",
-  "as_of": "2025-06-30",
-  "basis": "가격 변화 × 환율 변화",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.age20.aggressive.return_month_krw",
-  "label": "20대 공격안 이번 달 수익률(원화)",
-  "value": 3.04,
-  "unit": "%",
-  "display": "+3.04%",
-  "as_of": "2025-06-30",
-  "basis": "일별 TWR 연결",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.age20.aggressive.return_cum_krw",
-  "label": "20대 공격안 누적 수익률(원화)",
-  "value": 2.01,
-  "unit": "%",
-  "display": "+2.01%",
-  "as_of": "2025-06-30",
-  "basis": "시작일부터 일별 TWR 연결",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.age20.aggressive.return_cum_usd",
-  "label": "20대 공격안 누적 수익률(달러)",
-  "value": 10.86,
-  "unit": "%",
-  "display": "+10.86%",
-  "as_of": "2025-06-30",
-  "basis": "시작일부터 달러 TWR",
+  "basis": "5개 연령 중립안 비교",
   "verdict": "✅"
  },
  {
@@ -507,6 +437,36 @@
   "display": "+2.00%",
   "as_of": "2025-06-30",
   "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.mkt.gspc.change",
+  "label": "S&P 500 월간 변화",
+  "value": 4.96,
+  "unit": "%",
+  "display": "+4.96%",
+  "as_of": "2025-06-30",
+  "basis": "Yahoo ^GSPC 월말 ÷ 전월말 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.mkt.ixic.change",
+  "label": "나스닥 종합 월간 변화",
+  "value": 6.57,
+  "unit": "%",
+  "display": "+6.57%",
+  "as_of": "2025-06-30",
+  "basis": "Yahoo ^IXIC 월말 ÷ 전월말 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.mkt.ks11.change",
+  "label": "KOSPI 월간 변화",
+  "value": 13.86,
+  "unit": "%",
+  "display": "+13.86%",
+  "as_of": "2025-06-30",
+  "basis": "Yahoo ^KS11 월말 ÷ 전월말 − 1",
   "verdict": "✅"
  },
  {

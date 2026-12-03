@@ -110,96 +110,6 @@
   "verdict": "✅"
  },
  {
-  "id": "art.pm.mkt.gspc.change",
-  "label": "S&P 500 월간 변화",
-  "value": 2.27,
-  "unit": "%",
-  "display": "+2.27%",
-  "as_of": "2025-10-31",
-  "basis": "Yahoo ^GSPC 월말 ÷ 전월말 − 1",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.mkt.ixic.change",
-  "label": "나스닥 종합 월간 변화",
-  "value": 4.7,
-  "unit": "%",
-  "display": "+4.70%",
-  "as_of": "2025-10-31",
-  "basis": "Yahoo ^IXIC 월말 ÷ 전월말 − 1",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.mkt.ks11.change",
-  "label": "KOSPI 월간 변화",
-  "value": 19.94,
-  "unit": "%",
-  "display": "+19.94%",
-  "as_of": "2025-10-31",
-  "basis": "Yahoo ^KS11 월말 ÷ 전월말 − 1",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.move.kr_equity",
-  "label": "KODEX 200 (069500) 월간 현지 종가 변화",
-  "value": 22.06,
-  "unit": "%",
-  "display": "+22.06%",
-  "as_of": "2025-10-31",
-  "basis": "069500.KS 월말 ÷ 전월말 종가 − 1(분배 제외)",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.move.us_growth",
-  "label": "QQQM (나스닥100) 월간 현지 종가 변화",
-  "value": 4.79,
-  "unit": "%",
-  "display": "+4.79%",
-  "as_of": "2025-10-31",
-  "basis": "QQQM 월말 ÷ 전월말 종가 − 1(분배 제외)",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.move.us_income",
-  "label": "QQQI (나스닥100 하이인컴) 월간 현지 종가 변화",
-  "value": 2.44,
-  "unit": "%",
-  "display": "+2.44%",
-  "as_of": "2025-10-31",
-  "basis": "QQQI 월말 ÷ 전월말 종가 − 1(분배 제외)",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.move.us_large",
-  "label": "VOO (S&P 500) 월간 현지 종가 변화",
-  "value": 2.39,
-  "unit": "%",
-  "display": "+2.39%",
-  "as_of": "2025-10-31",
-  "basis": "VOO 월말 ÷ 전월말 종가 − 1(분배 제외)",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.story.contrib_avg.kr_equity",
-  "label": "KODEX 200 (069500) 기여 평균(15개 계좌)",
-  "value": 1.18,
-  "unit": "%p",
-  "display": "+1.18%p",
-  "as_of": "2025-10-31",
-  "basis": "계좌별 행 기여 합 ÷ 15",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.story.contrib_avg.us_large",
-  "label": "VOO (S&P 500) 기여 평균(15개 계좌)",
-  "value": 1.41,
-  "unit": "%p",
-  "display": "+1.41%p",
-  "as_of": "2025-10-31",
-  "basis": "계좌별 행 기여 합 ÷ 15",
-  "verdict": "✅"
- },
- {
   "id": "art.pm.story.fx.mean",
   "label": "환율 몫 + 교차항 평균(15개 계좌)",
   "value": 1.27,
@@ -287,6 +197,106 @@
   "display": "33%",
   "as_of": "2025-10-31",
   "basis": "환율 몫 평균 ÷ 수익률 평균",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.fx_change_streak",
+  "label": "원/달러 2개월 누적 변화율",
+  "value": 2.85,
+  "unit": "%",
+  "display": "+2.85%",
+  "as_of": "2025-10-31",
+  "basis": "최근 2개 월말 변화율의 곱 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.mkt.gspc.change",
+  "label": "S&P 500 월간 변화",
+  "value": 2.27,
+  "unit": "%",
+  "display": "+2.27%",
+  "as_of": "2025-10-31",
+  "basis": "Yahoo ^GSPC 월말 ÷ 전월말 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.mkt.ixic.change",
+  "label": "나스닥 종합 월간 변화",
+  "value": 4.7,
+  "unit": "%",
+  "display": "+4.70%",
+  "as_of": "2025-10-31",
+  "basis": "Yahoo ^IXIC 월말 ÷ 전월말 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.mkt.ks11.change",
+  "label": "KOSPI 월간 변화",
+  "value": 19.94,
+  "unit": "%",
+  "display": "+19.94%",
+  "as_of": "2025-10-31",
+  "basis": "Yahoo ^KS11 월말 ÷ 전월말 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.move.kr_equity",
+  "label": "KODEX 200 (069500) 월간 현지 종가 변화",
+  "value": 22.06,
+  "unit": "%",
+  "display": "+22.06%",
+  "as_of": "2025-10-31",
+  "basis": "069500.KS 월말 ÷ 전월말 종가 − 1(분배 제외)",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.move.us_growth",
+  "label": "QQQM (나스닥100) 월간 현지 종가 변화",
+  "value": 4.79,
+  "unit": "%",
+  "display": "+4.79%",
+  "as_of": "2025-10-31",
+  "basis": "QQQM 월말 ÷ 전월말 종가 − 1(분배 제외)",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.move.us_income",
+  "label": "QQQI (나스닥100 하이인컴) 월간 현지 종가 변화",
+  "value": 2.44,
+  "unit": "%",
+  "display": "+2.44%",
+  "as_of": "2025-10-31",
+  "basis": "QQQI 월말 ÷ 전월말 종가 − 1(분배 제외)",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.move.us_large",
+  "label": "VOO (S&P 500) 월간 현지 종가 변화",
+  "value": 2.39,
+  "unit": "%",
+  "display": "+2.39%",
+  "as_of": "2025-10-31",
+  "basis": "VOO 월말 ÷ 전월말 종가 − 1(분배 제외)",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.story.contrib_avg.kr_equity",
+  "label": "KODEX 200 (069500) 기여 평균(15개 계좌)",
+  "value": 1.18,
+  "unit": "%p",
+  "display": "+1.18%p",
+  "as_of": "2025-10-31",
+  "basis": "계좌별 행 기여 합 ÷ 15",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.story.contrib_avg.us_large",
+  "label": "VOO (S&P 500) 기여 평균(15개 계좌)",
+  "value": 1.41,
+  "unit": "%p",
+  "display": "+1.41%p",
+  "as_of": "2025-10-31",
+  "basis": "계좌별 행 기여 합 ÷ 15",
   "verdict": "✅"
  },
  {

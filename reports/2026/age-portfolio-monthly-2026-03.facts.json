@@ -190,6 +190,16 @@
   "verdict": "✅"
  },
  {
+  "id": "art.pm.fx_change_streak",
+  "label": "원/달러 3개월 누적 변화율",
+  "value": 4.39,
+  "unit": "%",
+  "display": "+4.39%",
+  "as_of": "2026-03-31",
+  "basis": "최근 3개 월말 변화율의 곱 − 1",
+  "verdict": "✅"
+ },
+ {
   "id": "art.pm.mkt.gspc.change",
   "label": "S&P 500 월간 변화",
   "value": -5.09,
@@ -257,6 +267,16 @@
   "display": "-5.23%",
   "as_of": "2026-03-31",
   "basis": "QQQI 월말 ÷ 전월말 종가 − 1(분배 제외)",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.story.contrib_avg.us_large",
+  "label": "VOO (S&P 500) 기여 평균(15개 계좌)",
+  "value": -0.72,
+  "unit": "%p",
+  "display": "-0.72%p",
+  "as_of": "2026-03-31",
+  "basis": "계좌별 행 기여 합 ÷ 15",
   "verdict": "✅"
  },
  {

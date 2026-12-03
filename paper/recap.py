@@ -15,7 +15,7 @@ from paper.model import AGES, Profile
 from paper.monthly import _assumptions, load_research
 from paper.report import BENCH_LABEL, POLICY_LABEL, REPORTS, TEMPLATES, _next_review
 from paper.snapshot import ROOT, load_assumptions
-from paper.story import PROFILES, fkey, pid, who
+from paper.story import PROFILES, _fx_mean, fkey, pid, who
 
 PREFIX = "art.recap"
 DEFAULT, MONTHLY = "daily_5_25_plus_quarterly", "monthly_flat_5"
@@ -76,9 +76,13 @@ def _extremes(F, snaps) -> tuple[str, str, list[dict]]:
     lines, cited = ["**그림.** `event-timeline-wide`", "", "15개 계좌 평균 월간 수익률이 가장 높았던 달과 낮았던 달, 그달 검증된 사건:", ""], []
     for mo in picks:
         d = F.pct(f"month_avg.{mo}", f"{mo} 15개 계좌 평균 월간 수익률(원화)", avg[mo], "계좌별 월간 TWR 평균")
+        snap = next(s for s in snaps if s["month"] == mo)
+        fx_d = F.pp(f"month_fx.{mo}", f"{mo} 15개 계좌 평균 환율 몫", _fx_mean(snap), "계좌별 attr_fx + attr_cross 평균")
+        chg = F.pct(f"fx_change.{mo}", f"{mo} 원/달러 월간 변화율", snap["markets"]["fx"]["change"], "월말 ÷ 전월말 − 1")
+        fx_line = f"환율 몫 평균 {fx_d}(원/달러 {chg})."
         events = (load_research(mo) or {}).get("events", [])
         why = " ".join(f"{e['summary']} ⚠️ 보도 (출처: {mo}.{e['id']})" for e in events[:2]) or "검증된 사건 기록이 없다."
-        lines.append(f"- **{int(mo[:4])}년 {int(mo[5:])}월 {d}.** {why}")
+        lines.append(f"- **{int(mo[:4])}년 {int(mo[5:])}월 {d}.** {fx_line} {why}")
         cited += [{**e, "id": f"{mo}.{e['id']}"} for e in events[:2]]
     best, worst = order[-1], order[0]
     title = (f"가장 좋았던 달은 {int(best[:4])}년 {int(best[5:])}월({F.get(f'month_avg.{best}')}), "

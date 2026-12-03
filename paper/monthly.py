@@ -74,6 +74,15 @@ def _market_line(F, snap) -> str:
     return ", ".join(parts)
 
 
+EVENT_LABEL = {**INDEX_LABEL, market.FX: "원/달러"}
+
+
+def event_prices() -> dict:
+    """사건 옆 하루 변화용 가격. 원/달러는 평가용 정산 환율이 아니라 네이버 원 시리즈다.
+    정산 환율은 한국 휴일의 미국 거래일에 연휴 뒤 값을 채워 넣어 하루 변화가 0이나 이틀 치로 보인다."""
+    return {**market.load_prices(), market.FX: market.Cache().read("prices", market.FX)}
+
+
 def event_moves(e: dict, prices: dict, base: dt.date) -> list[tuple[str, float | None, tuple[str, float] | None]]:
     """사건이 난 시장 지수의 그날 변화와 다음 거래일 변화. 장 마감 뒤 사건은 다음 거래일에 반영된다.
     다음 거래일이 기준일(월말 평가일) 뒤면 싣지 않는다. 기준일 뒤의 가격은 그달 리포트가 알 수 없다."""
@@ -118,13 +127,14 @@ def _why(F, snap, research, prices=None, as_of=None) -> tuple[str, str]:
         for e in events:
             parts = []
             for sym, same, nxt in event_moves(e, prices or {}, _iso(as_of)):
-                name, key = INDEX_LABEL[sym], f"event.{e['id']}.{sym.lstrip('^').lower()}"
+                name, key = EVENT_LABEL[sym], f"event.{e['id']}.{sym.lstrip('^').lower()}"
+                src = "네이버 원/달러" if sym == market.FX else f"Yahoo {sym}"
                 cell = []
                 if same is not None:
-                    cell.append("그날 " + F.pct(f"{key}.day", f"{e['date']} {name} 하루 변화", same, f"Yahoo {sym} 그날 종가 ÷ 전 거래일 종가 − 1"))
+                    cell.append("그날 " + F.pct(f"{key}.day", f"{e['date']} {name} 하루 변화", same, f"{src} 그날 종가 ÷ 전 거래일 종가 − 1"))
                 if nxt is not None:
                     cell.append("다음 거래일 " + F.pct(f"{key}.next", f"{e['date']} 다음 거래일 {name} 변화", nxt[1],
-                                                   f"Yahoo {sym} {nxt[0]} 종가 ÷ 전 거래일 종가 − 1"))
+                                                   f"{src} {nxt[0]} 종가 ÷ 전 거래일 종가 − 1"))
                 if cell:
                     parts.append(f"{name} {'·'.join(cell)}")
             day = f" {', '.join(parts)}." if parts else ""
@@ -455,7 +465,7 @@ def write(month: str, source: str = "live", out_dir: Path = REPORTS, snap_dir: P
         snaps = charts.load(snap_dir, first["start"][:7], month)
     except charts.ChartError as e:
         raise ReportError(str(e)) from e
-    text, facts = build(snaps, research=load_research(month), prices=market.load_prices())
+    text, facts = build(snaps, research=load_research(month), prices=event_prices())
     svgs = {"heatmap": charts.heatmap_svg(snaps[-1], AGE_LABEL), "paths": charts.paths_svg(snaps)}
     for svg in svgs.values():
         guards.check(svg, None)

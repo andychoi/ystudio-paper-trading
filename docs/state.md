@@ -98,12 +98,12 @@ S&P 500 원화 환산(`bench-sp500-krw`, VOO 100%, 분배 원천징수 후 재�
 
 ```
 month, reviewed(false, 사람 검토는 /draft 승인에서), checked_at
-events[]    id(s1..), date, market(us|kr), summary, title, url, publisher, published, excerpt, verified, reason
+events[]    id(s1..), date, market(us|kr|fx), summary, title, url, publisher, published, excerpt, verified, reason
 calendar[]  id(c1..), date(다음 달), what, title, url, publisher, published, excerpt, verified, reason
 views[]     분기 점검월에만. id(v1..), side(risk_on|risk_off), summary, title, url, publisher, published, excerpt, verified, reason
 ```
 
-숫자는 담지 않는다. 사건 옆 지수 변화는 리포트가 가격 캐시에서 계산한다.
+숫자는 담지 않는다. 사건 옆 지수 변화는 리포트가 가격 캐시에서 계산한다. `us`는 S&P 500과 나스닥 종합, `kr`은 KOSPI, `fx`(원화나 달러가 주어인 사건)는 네이버 원/달러의 그날과 다음 거래일 변화를 붙인다.
 
 ## data/rates/<코드>.csv
 

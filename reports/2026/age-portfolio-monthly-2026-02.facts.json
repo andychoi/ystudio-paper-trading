@@ -390,6 +390,16 @@
   "verdict": "✅"
  },
  {
+  "id": "art.pm.fx_change_streak",
+  "label": "원/달러 2개월 누적 변화율",
+  "value": 1.35,
+  "unit": "%",
+  "display": "+1.35%",
+  "as_of": "2026-02-27",
+  "basis": "최근 2개 월말 변화율의 곱 − 1",
+  "verdict": "✅"
+ },
+ {
   "id": "art.pm.age20.conservative.return_month_krw",
   "label": "20대 보수안 이번 달 수익률(원화)",
   "value": 3.43,

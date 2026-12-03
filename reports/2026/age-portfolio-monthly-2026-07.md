@@ -9,24 +9,24 @@
 
 ## 이번 달의 주장
 
-KOSPI가 한 달 -22.19% 움직였다. 그런데 15개 계좌에서 KODEX 200 (069500)의 평균 기여는 -0.78%p에 그쳤다. 계좌를 가장 크게 움직인 행은 평균 기여 -2.32%p인 VOO (S&P 500)이다.
+이번 달 손실의 81%는 주가가 아니라 환율에서 나왔다.
 
 ## 핵심 결론
 
-- **KOSPI가 한 달 -22.19% 움직였다.** KOSPI가 한 달 -22.19% 움직였다. 그런데 15개 계좌에서 KODEX 200 (069500)의 평균 기여는 -0.78%p에 그쳤다. 계좌를 가장 크게 움직인 행은 평균 기여 -2.32%p인 VOO (S&P 500)이다.
+- **원/달러 -6.98%, 환율이 15개 계좌 수익률을 평균 -4.89%p 바꿨다.** 이번 달 손실의 81%는 주가가 아니라 환율에서 나왔다.
 - **시장은 S&P 500 -0.13%, 나스닥 종합 -3.20%, KOSPI -22.19%, 원/달러 -6.98%.**
-- **원/달러 -6.98%, 환율이 15개 계좌 수익률을 평균 -4.89%p 바꿨다.**
+- **같은 중립안도 연령에 따라 2.50%p 갈렸다.**
 - **이번 달은 보수안이 앞섰다, 성향 차이 평균 -1.79%p.**
 - **15개 계좌 중 12개가 S&P 500 원화 환산(-7.00%)보다 나았다.**
 - **리밸런싱 15회, 매도 3,106만원.**
 
 ## 장면 맵
 
-1. KOSPI가 크게 움직인 달, 15개 계좌는 얼마나 따라 움직였을까요?
+1. 내 계좌 손익에서 환율 몫은 얼마일까요?
 2. 15개 계좌, 이번 달 원화 수익률
 3. 이번 달 시장을 움직인 것
-4. KOSPI가 한 달 -22.19% 움직였다
-5. 원/달러 -6.98%, 환율이 15개 계좌 수익률을 평균 -4.89%p 바꿨다
+4. 원/달러 -6.98%, 환율이 15개 계좌 수익률을 평균 -4.89%p 바꿨다
+5. 같은 중립안도 연령에 따라 2.50%p 갈렸다
 6. 이번 달은 보수안이 앞섰다, 성향 차이 평균 -1.79%p
 7. 15개 계좌 중 12개가 S&P 500 원화 환산(-7.00%)보다 나았다
 8. 리밸런싱 15회, 매도 3,106만원
@@ -36,13 +36,13 @@ KOSPI가 한 달 -22.19% 움직였다. 그런데 15개 계좌에서 KODEX 200 (0
 
 ---
 
-## 장면 1 — KOSPI가 크게 움직인 달, 15개 계좌는 얼마나 따라 움직였을까요?
+## 장면 1 — 내 계좌 손익에서 환율 몫은 얼마일까요?
 
 라벨: 훅
 
-**KOSPI가 한 달 -22.19% 움직였다.**
+**원/달러 -6.98%, 환율이 15개 계좌 수익률을 평균 -4.89%p 바꿨다.**
 
-KOSPI가 한 달 -22.19% 움직였다. 그런데 15개 계좌에서 KODEX 200 (069500)의 평균 기여는 -0.78%p에 그쳤다. 계좌를 가장 크게 움직인 행은 평균 기여 -2.32%p인 VOO (S&P 500)이다.
+이번 달 손실의 81%는 주가가 아니라 환율에서 나왔다.
 
 - 근거 장면: 장면 4.
 
@@ -74,6 +74,7 @@ KOSPI가 한 달 -22.19% 움직였다. 그런데 15개 계좌에서 KODEX 200 (0
 
 - **7월 28일.** SK하이닉스와 삼성전자가 급락하면서 코스피가 크게 떨어졌다. ⚠️ 보도 (출처: s1) KOSPI 그날 -10.84%·다음 거래일 -5.98%.
 - **7월 29일.** 연준이 금리를 동결했지만 일부 위원이 인상을 주장했고, 연준이 인플레이션 대응에 뒤처졌다는 우려에 미국 증시가 크게 내렸다. ⚠️ 보도 (출처: s2) S&P 500 그날 -1.52%·다음 거래일 +1.66%, 나스닥 종합 그날 -1.74%·다음 거래일 +2.78%.
+- **7월 30일.** 기업들이 해외 달러를 국내로 들여오면서 원화가 이달 달러 대비 큰 폭으로 강세를 보였다. ⚠️ 보도 (출처: s3) 원/달러 그날 -1.37%·다음 거래일 +0.97%.
 
 | 지표 | 월말 | 월간 변화 |
 |---|---|---|
@@ -83,29 +84,7 @@ KOSPI가 한 달 -22.19% 움직였다. 그런데 15개 계좌에서 KODEX 200 (0
 | 미국 10년물 금리 | 4.75% | +0.33%p |
 | 원/달러 | 1,440.0원 | -6.98% |
 
-## 장면 4 — KOSPI가 한 달 -22.19% 움직였다
-
-라벨: 시장 충격
-
-**주장.** KOSPI가 한 달 -22.19% 움직였다. 그런데 15개 계좌에서 KODEX 200 (069500)의 평균 기여는 -0.78%p에 그쳤다. 계좌를 가장 크게 움직인 행은 평균 기여 -2.32%p인 VOO (S&P 500)이다.
-
-**그림.** `diverging-columns-wide`
-
-지수와 편입 ETF의 한 달 변화(현지 통화, 분배 제외):
-
-| 구분 | 월간 변화 |
-|---|---|
-| S&P 500 | -0.13% |
-| 나스닥 종합 | -3.20% |
-| KOSPI | -22.19% |
-| KODEX 200 (069500) | -21.47% |
-| QQQI (나스닥100 하이인컴) | -6.60% |
-| QQQM (나스닥100) | -6.50% |
-| SCHD | +5.55% |
-
-- 행 기여는 15개 계좌의 이번 달 기여 평균이다. 그 행을 편입하지 않은 계좌는 0으로 넣었다.
-
-## 장면 5 — 원/달러 -6.98%, 환율이 15개 계좌 수익률을 평균 -4.89%p 바꿨다
+## 장면 4 — 원/달러 -6.98%, 환율이 15개 계좌 수익률을 평균 -4.89%p 바꿨다
 
 라벨: 환율 효과
 
@@ -123,6 +102,24 @@ KOSPI가 한 달 -22.19% 움직였다. 그런데 15개 계좌에서 KODEX 200 (0
 | 원화 수익률 | -7.86% |
 
 - 같은 계좌의 누적 수익률은 원화 +39.07%, 달러 +42.11%다. 둘의 차이가 시작일부터 환율이 한 일이다.
+
+## 장면 5 — 같은 중립안도 연령에 따라 2.50%p 갈렸다
+
+라벨: 연령 차이
+
+**주장.** 같은 중립안이라도 60대 이상 중립안 -4.95%, 20대 중립안 -7.45%로 갈렸다. 차이는 연령별 배분표의 비중에서 나온다.
+
+**그림.** `diverging-columns-wide`
+
+연령별 중립안의 이번 달 원화 수익률:
+
+| 계좌 | 이번 달(원화) |
+|---|---|
+| 20대 중립안 | -7.45% |
+| 30대 중립안 | -6.67% |
+| 40대 중립안 | -6.11% |
+| 50대 중립안 | -5.66% |
+| 60대 이상 중립안 | -4.95% |
 
 ## 장면 6 — 이번 달은 보수안이 앞섰다, 성향 차이 평균 -1.79%p
 
@@ -475,15 +472,6 @@ KOSPI가 한 달 -22.19% 움직였다. 그런데 15개 계좌에서 KODEX 200 (0
 | `art.pm.age40.moderate.return_month_krw` | 40대 중립안 이번 달 수익률(원화) | -6.11 | % | -6.11% | 2026-07-31 | 일별 TWR 연결 | ✅ |
 | `art.pm.age50.moderate.return_month_krw` | 50대 중립안 이번 달 수익률(원화) | -5.66 | % | -5.66% | 2026-07-31 | 일별 TWR 연결 | ✅ |
 | `art.pm.age60.moderate.return_month_krw` | 60대 이상 중립안 이번 달 수익률(원화) | -4.95 | % | -4.95% | 2026-07-31 | 일별 TWR 연결 | ✅ |
-| `art.pm.mkt.gspc.change` | S&P 500 월간 변화 | -0.13 | % | -0.13% | 2026-07-31 | Yahoo ^GSPC 월말 ÷ 전월말 − 1 | ✅ |
-| `art.pm.mkt.ixic.change` | 나스닥 종합 월간 변화 | -3.2 | % | -3.20% | 2026-07-31 | Yahoo ^IXIC 월말 ÷ 전월말 − 1 | ✅ |
-| `art.pm.mkt.ks11.change` | KOSPI 월간 변화 | -22.19 | % | -22.19% | 2026-07-31 | Yahoo ^KS11 월말 ÷ 전월말 − 1 | ✅ |
-| `art.pm.move.kr_equity` | KODEX 200 (069500) 월간 현지 종가 변화 | -21.47 | % | -21.47% | 2026-07-31 | 069500.KS 월말 ÷ 전월말 종가 − 1(분배 제외) | ✅ |
-| `art.pm.move.us_income` | QQQI (나스닥100 하이인컴) 월간 현지 종가 변화 | -6.6 | % | -6.60% | 2026-07-31 | QQQI 월말 ÷ 전월말 종가 − 1(분배 제외) | ✅ |
-| `art.pm.move.us_growth` | QQQM (나스닥100) 월간 현지 종가 변화 | -6.5 | % | -6.50% | 2026-07-31 | QQQM 월말 ÷ 전월말 종가 − 1(분배 제외) | ✅ |
-| `art.pm.move.us_dividend` | SCHD 월간 현지 종가 변화 | 5.55 | % | +5.55% | 2026-07-31 | SCHD 월말 ÷ 전월말 종가 − 1(분배 제외) | ✅ |
-| `art.pm.story.contrib_avg.kr_equity` | KODEX 200 (069500) 기여 평균(15개 계좌) | -0.78 | %p | -0.78%p | 2026-07-31 | 계좌별 행 기여 합 ÷ 15 | ✅ |
-| `art.pm.story.contrib_avg.us_large` | VOO (S&P 500) 기여 평균(15개 계좌) | -2.32 | %p | -2.32%p | 2026-07-31 | 계좌별 행 기여 합 ÷ 15 | ✅ |
 | `art.pm.story.fx.mean` | 환율 몫 + 교차항 평균(15개 계좌) | -4.89 | %p | -4.89%p | 2026-07-31 | 계좌별 attr_fx + attr_cross 평균 | ✅ |
 | `art.pm.fx_change` | 원/달러 월간 변화율 | -6.98 | % | -6.98% | 2026-07-31 | 월말 ÷ 전월말 − 1 | ✅ |
 | `art.pm.age20.aggressive.attr_local` | 20대 공격안 현지 가격 몫 | -1.59 | %p | -1.59%p | 2026-07-31 | 일별 기여 연결, 환율 고정 | ✅ |
@@ -493,6 +481,7 @@ KOSPI가 한 달 -22.19% 움직였다. 그런데 15개 계좌에서 KODEX 200 (0
 | `art.pm.age20.aggressive.return_cum_krw` | 20대 공격안 누적 수익률(원화) | 39.07 | % | +39.07% | 2026-07-31 | 시작일부터 일별 TWR 연결 | ✅ |
 | `art.pm.age20.aggressive.return_cum_usd` | 20대 공격안 누적 수익률(달러) | 42.11 | % | +42.11% | 2026-07-31 | 시작일부터 달러 TWR | ✅ |
 | `art.pm.story.fx.share` | 평균 수익률 중 환율 몫 비중 | 81.0 | % | 81% | 2026-07-31 | 환율 몫 평균 ÷ 수익률 평균 | ✅ |
+| `art.pm.story.age_gap` | 연령별 중립안 이번 달 수익률 최고 − 최저 | 2.5 | %p | 2.50%p | 2026-07-31 | 5개 연령 중립안 비교 | ✅ |
 | `art.pm.age20.conservative.return_month_krw` | 20대 보수안 이번 달 수익률(원화) | -6.03 | % | -6.03% | 2026-07-31 | 일별 TWR 연결 | ✅ |
 | `art.pm.age20.spread` | 20대 공격안 − 보수안 | -1.83 | %p | -1.83%p | 2026-07-31 | 이번 달 원화 수익률 차이 | ✅ |
 | `art.pm.age30.conservative.return_month_krw` | 30대 보수안 이번 달 수익률(원화) | -5.46 | % | -5.46% | 2026-07-31 | 일별 TWR 연결 | ✅ |
@@ -508,6 +497,9 @@ KOSPI가 한 달 -22.19% 움직였다. 그런데 15개 계좌에서 KODEX 200 (0
 | `art.pm.age60.aggressive.return_month_krw` | 60대 이상 공격안 이번 달 수익률(원화) | -5.58 | % | -5.58% | 2026-07-31 | 일별 TWR 연결 | ✅ |
 | `art.pm.age60.spread` | 60대 이상 공격안 − 보수안 | -1.51 | %p | -1.51%p | 2026-07-31 | 이번 달 원화 수익률 차이 | ✅ |
 | `art.pm.story.spread.mean` | 공격안 − 보수안 평균(5개 연령) | -1.79 | %p | -1.79%p | 2026-07-31 | 연령별 차이 평균 | ✅ |
+| `art.pm.mkt.gspc.change` | S&P 500 월간 변화 | -0.13 | % | -0.13% | 2026-07-31 | Yahoo ^GSPC 월말 ÷ 전월말 − 1 | ✅ |
+| `art.pm.mkt.ixic.change` | 나스닥 종합 월간 변화 | -3.2 | % | -3.20% | 2026-07-31 | Yahoo ^IXIC 월말 ÷ 전월말 − 1 | ✅ |
+| `art.pm.mkt.ks11.change` | KOSPI 월간 변화 | -22.19 | % | -22.19% | 2026-07-31 | Yahoo ^KS11 월말 ÷ 전월말 − 1 | ✅ |
 | `art.pm.mkt.tnx.close` | 미국 10년물 금리 월말 | 4.75 | % | 4.75% | 2026-07-31 | Yahoo ^TNX | ✅ |
 | `art.pm.mkt.tnx.change` | 미국 10년물 금리 월간 변화 | 0.33 | %p | +0.33%p | 2026-07-31 | Yahoo ^TNX 월말 − 전월말 | ✅ |
 | `art.pm.event.s1.ks11.day` | 2026-07-28 KOSPI 하루 변화 | -10.84 | % | -10.84% | 2026-07-31 | Yahoo ^KS11 그날 종가 ÷ 전 거래일 종가 − 1 | ✅ |
@@ -516,6 +508,8 @@ KOSPI가 한 달 -22.19% 움직였다. 그런데 15개 계좌에서 KODEX 200 (0
 | `art.pm.event.s2.gspc.next` | 2026-07-29 다음 거래일 S&P 500 변화 | 1.66 | % | +1.66% | 2026-07-31 | Yahoo ^GSPC 2026-07-30 종가 ÷ 전 거래일 종가 − 1 | ✅ |
 | `art.pm.event.s2.ixic.day` | 2026-07-29 나스닥 종합 하루 변화 | -1.74 | % | -1.74% | 2026-07-31 | Yahoo ^IXIC 그날 종가 ÷ 전 거래일 종가 − 1 | ✅ |
 | `art.pm.event.s2.ixic.next` | 2026-07-29 다음 거래일 나스닥 종합 변화 | 2.78 | % | +2.78% | 2026-07-31 | Yahoo ^IXIC 2026-07-30 종가 ÷ 전 거래일 종가 − 1 | ✅ |
+| `art.pm.event.s3.usdkrw.day` | 2026-07-30 원/달러 하루 변화 | -1.37 | % | -1.37% | 2026-07-31 | 네이버 원/달러 그날 종가 ÷ 전 거래일 종가 − 1 | ✅ |
+| `art.pm.event.s3.usdkrw.next` | 2026-07-30 다음 거래일 원/달러 변화 | 0.97 | % | +0.97% | 2026-07-31 | 네이버 원/달러 2026-07-31 종가 ÷ 전 거래일 종가 − 1 | ✅ |
 | `art.pm.age20.conservative.sold.2026-07-30` | 20대 보수안 2026-07-30 리밸런싱 매도 | 953084 | 원 | 953,084원 | 2026-07-31 | 실행일 종가 매도 금액 | ✅ |
 | `art.pm.age20.moderate.sold.2026-07-30` | 20대 중립안 2026-07-30 리밸런싱 매도 | 1161450 | 원 | 116만원 | 2026-07-31 | 실행일 종가 매도 금액 | ✅ |
 | `art.pm.age20.aggressive.sold.2026-07-30` | 20대 공격안 2026-07-30 리밸런싱 매도 | 1197995 | 원 | 120만원 | 2026-07-31 | 실행일 종가 매도 금액 | ✅ |
@@ -1147,6 +1141,7 @@ KOSPI가 한 달 -22.19% 움직였다. 그런데 15개 계좌에서 KODEX 200 (0
 |---|---|---|---|---|---|
 | s1 | Quartz (Yahoo Finance) | Chip stocks fall as South Korea's Kospi plunges 10% before earnings | https://finance.yahoo.com/markets/stocks/articles/chip-stocks-fall-south-koreas-112701806.html | 2026-07-28 | South Korea's Kospi tumbled roughly 10%, dragged down by SK Hynix and Samsung Electronics, both of which shed more than 13%. |
 | s2 | CNBC | Dow drops 1,100 points for worst day since April 2025 on fear the Fed is falling behind on inflation: Live updates | https://www.cnbc.com/2026/07/28/stock-market-today-live-updates.html | 2026-07-29 | Three officials wanted a hike, but the Fed still stood pat on rates. |
+| s3 | Reuters (Yahoo Finance) | Rare joint currency intervention sends strong message to markets | https://finance.yahoo.com/markets/currencies/articles/rare-japan-korea-joint-intervention-034804594.html | 2026-07-31 | It has gained more than 7.5% this month on the back of companies repatriating dollars into South Korea. |
 | c1 | Reuters (Yahoo Finance) | Teetering US stock market faces jobs report, big earnings week | https://finance.yahoo.com/news/teetering-us-stock-market-faces-100238136.html | 2026-07-31 | The monthly U.S. jobs report, due on August 7 |
 | c2 | U.S. Bureau of Economic Analysis | Personal Income and Outlays, June 2026 | https://www.bea.gov/news/2026/personal-income-and-outlays-june-2026 | 2026-07-30 | Next release: August 26, 2026, at 8:30 a.m. EDT |
 | c3 | U.S. Bureau of Economic Analysis | GDP (Advance Estimate), 2nd Quarter 2026 | https://www.bea.gov/news/2026/gdp-advance-estimate-2nd-quarter-2026 | 2026-07-30 | Next release: August 26, 2026, at 8:30 a.m. EDT |

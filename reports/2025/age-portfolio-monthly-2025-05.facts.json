@@ -190,6 +190,16 @@
   "verdict": "✅"
  },
  {
+  "id": "art.pm.fx_change_streak",
+  "label": "원/달러 2개월 누적 변화율",
+  "value": -6.13,
+  "unit": "%",
+  "display": "-6.13%",
+  "as_of": "2025-05-30",
+  "basis": "최근 2개 월말 변화율의 곱 − 1",
+  "verdict": "✅"
+ },
+ {
   "id": "art.pm.mkt.gspc.change",
   "label": "S&P 500 월간 변화",
   "value": 6.15,
@@ -257,16 +267,6 @@
   "display": "+5.69%",
   "as_of": "2025-05-30",
   "basis": "QQQI 월말 ÷ 전월말 종가 − 1(분배 제외)",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.story.contrib_avg.us_growth",
-  "label": "QQQM (나스닥100) 기여 평균(15개 계좌)",
-  "value": 0.23,
-  "unit": "%p",
-  "display": "+0.23%p",
-  "as_of": "2025-05-30",
-  "basis": "계좌별 행 기여 합 ÷ 15",
   "verdict": "✅"
  },
  {
@@ -450,23 +450,63 @@
   "verdict": "✅"
  },
  {
-  "id": "art.pm.event.s2.ks11.day",
-  "label": "2025-05-14 KOSPI 하루 변화",
-  "value": 1.23,
+  "id": "art.pm.event.s1.gspc.day",
+  "label": "2025-05-12 S&P 500 하루 변화",
+  "value": 3.26,
   "unit": "%",
-  "display": "+1.23%",
+  "display": "+3.26%",
   "as_of": "2025-05-30",
-  "basis": "Yahoo ^KS11 그날 종가 ÷ 전 거래일 종가 − 1",
+  "basis": "Yahoo ^GSPC 그날 종가 ÷ 전 거래일 종가 − 1",
   "verdict": "✅"
  },
  {
-  "id": "art.pm.event.s2.ks11.next",
-  "label": "2025-05-14 다음 거래일 KOSPI 변화",
-  "value": -0.73,
+  "id": "art.pm.event.s1.gspc.next",
+  "label": "2025-05-12 다음 거래일 S&P 500 변화",
+  "value": 0.72,
   "unit": "%",
-  "display": "-0.73%",
+  "display": "+0.72%",
   "as_of": "2025-05-30",
-  "basis": "Yahoo ^KS11 2025-05-15 종가 ÷ 전 거래일 종가 − 1",
+  "basis": "Yahoo ^GSPC 2025-05-13 종가 ÷ 전 거래일 종가 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.event.s1.ixic.day",
+  "label": "2025-05-12 나스닥 종합 하루 변화",
+  "value": 4.35,
+  "unit": "%",
+  "display": "+4.35%",
+  "as_of": "2025-05-30",
+  "basis": "Yahoo ^IXIC 그날 종가 ÷ 전 거래일 종가 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.event.s1.ixic.next",
+  "label": "2025-05-12 다음 거래일 나스닥 종합 변화",
+  "value": 1.61,
+  "unit": "%",
+  "display": "+1.61%",
+  "as_of": "2025-05-30",
+  "basis": "Yahoo ^IXIC 2025-05-13 종가 ÷ 전 거래일 종가 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.event.s2.usdkrw.day",
+  "label": "2025-05-14 원/달러 하루 변화",
+  "value": -0.6,
+  "unit": "%",
+  "display": "-0.60%",
+  "as_of": "2025-05-30",
+  "basis": "네이버 원/달러 그날 종가 ÷ 전 거래일 종가 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.event.s2.usdkrw.next",
+  "label": "2025-05-14 다음 거래일 원/달러 변화",
+  "value": -0.64,
+  "unit": "%",
+  "display": "-0.64%",
+  "as_of": "2025-05-30",
+  "basis": "네이버 원/달러 2025-05-15 종가 ÷ 전 거래일 종가 − 1",
   "verdict": "✅"
  },
  {

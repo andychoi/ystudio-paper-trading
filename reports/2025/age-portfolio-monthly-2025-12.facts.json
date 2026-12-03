@@ -110,96 +110,6 @@
   "verdict": "✅"
  },
  {
-  "id": "art.pm.mkt.gspc.change",
-  "label": "S&P 500 월간 변화",
-  "value": -0.05,
-  "unit": "%",
-  "display": "-0.05%",
-  "as_of": "2025-12-31",
-  "basis": "Yahoo ^GSPC 월말 ÷ 전월말 − 1",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.mkt.ixic.change",
-  "label": "나스닥 종합 월간 변화",
-  "value": -0.53,
-  "unit": "%",
-  "display": "-0.53%",
-  "as_of": "2025-12-31",
-  "basis": "Yahoo ^IXIC 월말 ÷ 전월말 − 1",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.mkt.ks11.change",
-  "label": "KOSPI 월간 변화",
-  "value": 7.32,
-  "unit": "%",
-  "display": "+7.32%",
-  "as_of": "2025-12-31",
-  "basis": "Yahoo ^KS11 월말 ÷ 전월말 − 1",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.move.kr_equity",
-  "label": "KODEX 200 (069500) 월간 현지 종가 변화",
-  "value": 9.42,
-  "unit": "%",
-  "display": "+9.42%",
-  "as_of": "2025-12-31",
-  "basis": "069500.KS 월말 ÷ 전월말 종가 − 1(분배 제외)",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.move.us_income",
-  "label": "QQQI (나스닥100 하이인컴) 월간 현지 종가 변화",
-  "value": -1.03,
-  "unit": "%",
-  "display": "-1.03%",
-  "as_of": "2025-12-31",
-  "basis": "QQQI 월말 ÷ 전월말 종가 − 1(분배 제외)",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.move.us_treasury",
-  "label": "VGIT (미 중기국채) 월간 현지 종가 변화",
-  "value": -0.88,
-  "unit": "%",
-  "display": "-0.88%",
-  "as_of": "2025-12-31",
-  "basis": "VGIT 월말 ÷ 전월말 종가 − 1(분배 제외)",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.move.us_growth",
-  "label": "QQQM (나스닥100) 월간 현지 종가 변화",
-  "value": -0.78,
-  "unit": "%",
-  "display": "-0.78%",
-  "as_of": "2025-12-31",
-  "basis": "QQQM 월말 ÷ 전월말 종가 − 1(분배 제외)",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.story.contrib_avg.kr_equity",
-  "label": "KODEX 200 (069500) 기여 평균(15개 계좌)",
-  "value": 0.47,
-  "unit": "%p",
-  "display": "+0.47%p",
-  "as_of": "2025-12-31",
-  "basis": "계좌별 행 기여 합 ÷ 15",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.story.contrib_avg.us_large",
-  "label": "VOO (S&P 500) 기여 평균(15개 계좌)",
-  "value": -0.52,
-  "unit": "%p",
-  "display": "-0.52%p",
-  "as_of": "2025-12-31",
-  "basis": "계좌별 행 기여 합 ÷ 15",
-  "verdict": "✅"
- },
- {
   "id": "art.pm.story.fx.mean",
   "label": "환율 몫 + 교차항 평균(15개 계좌)",
   "value": -1.16,
@@ -440,6 +350,96 @@
   "verdict": "✅"
  },
  {
+  "id": "art.pm.mkt.gspc.change",
+  "label": "S&P 500 월간 변화",
+  "value": -0.05,
+  "unit": "%",
+  "display": "-0.05%",
+  "as_of": "2025-12-31",
+  "basis": "Yahoo ^GSPC 월말 ÷ 전월말 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.mkt.ixic.change",
+  "label": "나스닥 종합 월간 변화",
+  "value": -0.53,
+  "unit": "%",
+  "display": "-0.53%",
+  "as_of": "2025-12-31",
+  "basis": "Yahoo ^IXIC 월말 ÷ 전월말 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.mkt.ks11.change",
+  "label": "KOSPI 월간 변화",
+  "value": 7.32,
+  "unit": "%",
+  "display": "+7.32%",
+  "as_of": "2025-12-31",
+  "basis": "Yahoo ^KS11 월말 ÷ 전월말 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.move.kr_equity",
+  "label": "KODEX 200 (069500) 월간 현지 종가 변화",
+  "value": 9.42,
+  "unit": "%",
+  "display": "+9.42%",
+  "as_of": "2025-12-31",
+  "basis": "069500.KS 월말 ÷ 전월말 종가 − 1(분배 제외)",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.move.us_income",
+  "label": "QQQI (나스닥100 하이인컴) 월간 현지 종가 변화",
+  "value": -1.03,
+  "unit": "%",
+  "display": "-1.03%",
+  "as_of": "2025-12-31",
+  "basis": "QQQI 월말 ÷ 전월말 종가 − 1(분배 제외)",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.move.us_treasury",
+  "label": "VGIT (미 중기국채) 월간 현지 종가 변화",
+  "value": -0.88,
+  "unit": "%",
+  "display": "-0.88%",
+  "as_of": "2025-12-31",
+  "basis": "VGIT 월말 ÷ 전월말 종가 − 1(분배 제외)",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.move.us_growth",
+  "label": "QQQM (나스닥100) 월간 현지 종가 변화",
+  "value": -0.78,
+  "unit": "%",
+  "display": "-0.78%",
+  "as_of": "2025-12-31",
+  "basis": "QQQM 월말 ÷ 전월말 종가 − 1(분배 제외)",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.story.contrib_avg.kr_equity",
+  "label": "KODEX 200 (069500) 기여 평균(15개 계좌)",
+  "value": 0.47,
+  "unit": "%p",
+  "display": "+0.47%p",
+  "as_of": "2025-12-31",
+  "basis": "계좌별 행 기여 합 ÷ 15",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.story.contrib_avg.us_large",
+  "label": "VOO (S&P 500) 기여 평균(15개 계좌)",
+  "value": -0.52,
+  "unit": "%p",
+  "display": "-0.52%p",
+  "as_of": "2025-12-31",
+  "basis": "계좌별 행 기여 합 ÷ 15",
+  "verdict": "✅"
+ },
+ {
   "id": "art.pm.age20.conservative.return_month_krw",
   "label": "20대 보수안 이번 달 수익률(원화)",
   "value": -0.31,
@@ -630,23 +630,23 @@
   "verdict": "✅"
  },
  {
-  "id": "art.pm.event.s3.ks11.day",
-  "label": "2025-12-24 KOSPI 하루 변화",
-  "value": -0.21,
+  "id": "art.pm.event.s3.usdkrw.day",
+  "label": "2025-12-24 원/달러 하루 변화",
+  "value": -2.16,
   "unit": "%",
-  "display": "-0.21%",
+  "display": "-2.16%",
   "as_of": "2025-12-31",
-  "basis": "Yahoo ^KS11 그날 종가 ÷ 전 거래일 종가 − 1",
+  "basis": "네이버 원/달러 그날 종가 ÷ 전 거래일 종가 − 1",
   "verdict": "✅"
  },
  {
-  "id": "art.pm.event.s3.ks11.next",
-  "label": "2025-12-24 다음 거래일 KOSPI 변화",
-  "value": 0.51,
+  "id": "art.pm.event.s3.usdkrw.next",
+  "label": "2025-12-24 다음 거래일 원/달러 변화",
+  "value": -0.34,
   "unit": "%",
-  "display": "+0.51%",
+  "display": "-0.34%",
   "as_of": "2025-12-31",
-  "basis": "Yahoo ^KS11 2025-12-26 종가 ÷ 전 거래일 종가 − 1",
+  "basis": "네이버 원/달러 2025-12-26 종가 ÷ 전 거래일 종가 − 1",
   "verdict": "✅"
  },
  {

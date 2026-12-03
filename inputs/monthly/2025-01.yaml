@@ -14,15 +14,15 @@ events:
   reason: ok
 - id: s2
   date: 2025-01-20
-  market: us
+  market: fx
   summary: 트럼프 대통령이 취임 첫날 새 관세 부과를 미룬다는 보도가 나오며 달러가 크게 약세를 보였다.
   title: 'Instant View: Dollar tumbles as Trump team signals no immediate tariffs'
   url: https://finance.yahoo.com/news/instant-view-dollar-tumbles-trump-152852904.html
   publisher: Reuters (Yahoo Finance)
   published: 2025-01-20
   excerpt: The rise follows reports that President Trump will delay imposing new tariffs on his first day in office.
-  verified: false
-  reason: excerpt not found in the article body
+  verified: true
+  reason: ok
 - id: s3
   date: 2025-01-27
   market: us
@@ -65,4 +65,4 @@ calendar:
   excerpt: 'Next release: February 28, 2025, at 8:30 a.m. EST'
   verified: true
   reason: ok
-checked_at: '2026-12-03T02:28:05+00:00'
+checked_at: '2026-12-03T04:52:28+00:00'
