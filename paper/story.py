@@ -54,13 +54,42 @@ def _fx_mean(snap):
     return sum(xs) / len(xs)
 
 
+def _fx_same_way(prev, snap) -> bool:
+    """환율 몫이 지난달과 같은 방향인가. 이어지는 환율 추세는 반복이 아니라 커지는 이야기라 할인하지 않는다."""
+    return _fx_mean(prev) * _fx_mean(snap) > 0
+
+
+def fx_streak(snaps) -> tuple[int, float]:
+    """이번 달까지 원/달러가 같은 방향으로 움직인 달 수와 그 기간 누적 변화(비율)."""
+    sign = lambda x: (x > 0) - (x < 0)  # noqa: E731
+    way = sign(snaps[-1]["markets"]["fx"]["change"])
+    n, growth = 0, 1.0
+    for s in reversed(snaps):
+        c = s["markets"]["fx"]["change"]
+        if not way or sign(c) != way:
+            break
+        n, growth = n + 1, growth * (1 + c)
+    return n, growth - 1
+
+
 def m_fx_drag(snap):
     return abs(_fx_mean(snap))
 
 
-def m_index_shock(snap):
+def _exposure(snap, holding: str) -> float:
+    """15개 계좌의 그 행 평균 비중(비율, 월말). 편입하지 않은 계좌는 0."""
+    return sum(s["weights"].get(holding, {}).get("actual_pct", 0.0) for _, _, s in _ports(snap)) / 1500
+
+
+def _index_impacts(snap) -> dict[str, float]:
+    """지수별 계좌 영향(%p) = 지수 월간 변화 × 그 지수를 따르는 행의 평균 비중. 환율을 뺀 현지 가격 영향의 근사다.
+    지수 변화 자체(%)를 크기로 쓰면 계좌에 조금만 담긴 지수의 큰 움직임이 계좌 기여(%p)로 잰 환율 몫을 이긴다."""
     idx = snap["markets"].get("indices", {})
-    xs = [abs(100 * idx[s]["change"]) for s in LONG_INDICES if s in idx]
+    return {s: 100 * idx[s]["change"] * _exposure(snap, INDEX_HOLDING[s]) for s in LONG_INDICES if s in idx}
+
+
+def m_index_shock(snap):
+    xs = [abs(v) for v in _index_impacts(snap).values()]
     return max(xs) if xs else None
 
 
@@ -143,8 +172,15 @@ def b_fx_drag(F: Facts, snaps, ctx) -> dict:
         claim = f"이번 달 {'손실' if mean_ret < 0 else '수익'}의 {share}는 주가가 아니라 환율에서 나왔다."
     else:
         claim = f"원/달러가 {chg} 움직이면서 15개 계좌 수익률이 평균 {m_d} 바뀌었다."
+    headline = f"원/달러 {chg}, 환율이 15개 계좌 수익률을 평균 {m_d} 바꿨다"
+    streak, cum = fx_streak(snaps)
+    if streak >= 2:
+        way = "하락" if cum < 0 else "상승"
+        cum_d = F.pct("fx_change_streak", f"원/달러 {streak}개월 누적 변화율", cum, f"최근 {streak}개 월말 변화율의 곱 − 1")
+        headline = f"원/달러 {streak}개월 연속 {way}(누적 {cum_d}), 이번 달 환율 몫은 평균 {m_d}"
+        claim = f"원/달러가 {streak}개월째 같은 방향으로 움직여 누적 {_j(cum_d, '이다/다')}. " + claim
     return dict(
-        headline=f"원/달러 {chg}, 환율이 15개 계좌 수익률을 평균 {m_d} 바꿨다",
+        headline=headline,
         claim=claim, question="내 계좌 손익에서 환율 몫은 얼마일까요?", label="환율 효과", 
         body="\n".join([f"환율 영향이 가장 컸던 {w}의 이번 달 원화 수익률을 나눴다(합이 원화 수익률).", "",
                         _table(["구성", w], rows), "",
@@ -155,7 +191,8 @@ def b_index_shock(F: Facts, snaps, ctx) -> dict:
     snap = snaps[-1]
     idx = snap["markets"]["indices"]
     names = ctx["names"]
-    big = max((s for s in LONG_INDICES if s in idx), key=lambda s: abs(idx[s]["change"]))
+    impacts = _index_impacts(snap)
+    big = max(impacts, key=lambda s: abs(impacts[s]))
     rows = [[LONG_INDICES[s], F.pct(f"mkt.{s.lstrip('^').lower()}.change", f"{LONG_INDICES[s]} 월간 변화", idx[s]["change"],
                                     f"Yahoo {s} 월말 ÷ 전월말 − 1")] for s in LONG_INDICES if s in idx]
     moves = {h: x for h, x in snap["markets"].items() if h in names}
@@ -331,7 +368,7 @@ class Kind:
 # 순서가 동점일 때의 우선순위다.
 KINDS: dict[str, Kind] = {
     "fx_drag": Kind(m_fx_drag, 0.5, b_fx_drag, "waterfall-wide"),
-    "index_shock": Kind(m_index_shock, 3.0, b_index_shock, "diverging-columns-wide"),
+    "index_shock": Kind(m_index_shock, 0.5, b_index_shock, "diverging-columns-wide"),
     "drawdown": Kind(m_drawdown, 5.0, b_drawdown, "paired-columns-wide"),
     "milestone": Kind(None, 3.0, b_milestone, "unit-meter"),
     "rule_compare": Kind(m_rule_compare, 1.0, b_rule_compare, "two-sides-wide"),
@@ -367,7 +404,8 @@ def salience(kind: str, snaps: list[dict]) -> tuple[float, float] | None:
     if x is None:
         return None
     prev = _raw(kind, snaps[:-1]) if len(snaps) > 1 else None
-    return _size(kind, snaps, len(snaps) - 1), x * (REPEAT_DISCOUNT if prev is not None and prev >= REPEAT_AT else 1.0)
+    repeat = prev is not None and prev >= REPEAT_AT and not (kind == "fx_drag" and _fx_same_way(snaps[-2], snaps[-1]))
+    return _size(kind, snaps, len(snaps) - 1), x * (REPEAT_DISCOUNT if repeat else 1.0)
 
 
 @dataclass(frozen=True)
@@ -381,11 +419,28 @@ class Candidate:
         return KINDS[self.kind].picture
 
 
+# 계좌 수익률을 직접 움직인 크기(15개 계좌 평균 %p)로 재는 종류. 놀라움은 종류마다 자기 이력에 견준 값이라,
+# 그달 손익의 대부분을 설명한 요인이 다른 종류의 놀라움에 밀릴 수 있다. 그런 달에는 그 요인을 리드로 올린다.
+DRIVERS = ("fx_drag", "index_shock")
+DRIVER_MIN_PP, DRIVER_SHARE = 2.0, 0.5
+
+
+def _mean_return_pp(snap) -> float:
+    xs = [100 * s["returns"]["month"]["krw"] for _, _, s in _ports(snap)]
+    return sum(xs) / len(xs)
+
+
+def dominant(c: "Candidate", snap) -> bool:
+    """c가 그달 15개 계좌 평균 수익률의 절반 이상을 설명하고 2%p 이상인가. 부호가 반대여도(달러로는 올랐는데 원화로는 내린 달) 해당한다."""
+    return c.kind in DRIVERS and c.size >= DRIVER_MIN_PP and c.size >= DRIVER_SHARE * abs(_mean_return_pp(snap))
+
+
 def rank(snaps: list[dict]) -> list[Candidate]:
-    """snaps는 시작 월부터 이번 달까지(월 순서). 놀라움이 큰 순서. 사실은 아직 등록하지 않는다."""
+    """snaps는 시작 월부터 이번 달까지(월 순서). 그달 손익을 주도한 요인이 먼저, 그다음 놀라움이 큰 순서.
+    사실은 아직 등록하지 않는다."""
     out = [Candidate(kind, *s) for kind in KINDS if (s := salience(kind, snaps)) is not None]
     order = list(KINDS)
-    return sorted(out, key=lambda c: (-round(c.salience, 9), order.index(c.kind)))
+    return sorted(out, key=lambda c: (not dominant(c, snaps[-1]), -round(c.salience, 9), order.index(c.kind)))
 
 
 def build(F: Facts, c: Candidate, snaps: list[dict], ctx: dict) -> Beat:

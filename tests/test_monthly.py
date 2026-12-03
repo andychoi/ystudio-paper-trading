@@ -74,9 +74,44 @@ def test_salience_divides_by_the_typical_size_with_a_floor():
 
 
 def test_a_story_that_led_last_month_is_discounted():
-    snaps = [_fake(0.2)] * 3 + [_fake(1.0), _fake(1.0)]
+    snaps = [_fake(0.2)] * 3 + [_fake(-1.0), _fake(1.0)]  # 환율 몫 방향이 바뀌었다
     size, sal = story.salience("fx_drag", snaps)
     assert sal == pytest.approx(1.0 / 0.5 * story.REPEAT_DISCOUNT)
+
+
+def test_an_fx_trend_in_the_same_direction_is_not_discounted():
+    snaps = [_fake(0.2)] * 3 + [_fake(-1.0), _fake(-1.0)]
+    size, sal = story.salience("fx_drag", snaps)
+    assert sal == pytest.approx(1.0 / 0.5)
+
+
+def _month(fx_change, fx_pp, ret_pct, kr_weight=10.0, kospi=0.0):
+    ports = {f"{a}-{p.value}": {"attribution_month": {"fx": fx_pp / 100, "cross": 0.0},
+                                "returns": {"month": {"krw": ret_pct / 100}},
+                                "weights": {"kr_equity": {"actual_pct": kr_weight}}} for a in AGES for p in story.PROFILES}
+    return {"portfolios": ports, "markets": {"fx": {"change": fx_change}, "indices": {"^KS11": {"change": kospi}}}}
+
+
+def test_fx_streak_counts_months_in_the_same_direction():
+    snaps = [_month(0.01, 0, 0), _month(-0.07, 0, 0), _month(-0.05, 0, 0)]
+    n, cum = story.fx_streak(snaps)
+    assert n == 2 and cum == pytest.approx(0.93 * 0.95 - 1)
+    assert story.fx_streak(snaps[:2])[0] == 1
+
+
+def test_index_shock_is_sized_by_what_the_accounts_hold():
+    snap = _month(0.0, 0.0, 0.0, kr_weight=4.0, kospi=-0.22)
+    assert story.m_index_shock(snap) == pytest.approx(22 * 0.04)  # KOSPI -22%라도 4%만 담았으면 0.88%p
+
+
+def test_the_factor_that_drove_most_of_the_month_leads():
+    snap = _month(-0.07, -4.9, -6.0)
+    C = story.Candidate
+    assert story.dominant(C("fx_drag", 4.9, 2.0), snap)
+    assert not story.dominant(C("age_contrast", 4.9, 2.0), snap)  # 계좌 간 차이는 그달 손익이 아니다
+    assert not story.dominant(C("fx_drag", 1.5, 2.0), snap)  # 2%p 미만
+    flip = _month(-0.05, -3.5, -1.6)  # 달러로는 올랐는데 원화로는 내린 달
+    assert story.dominant(C("fx_drag", 3.5, 1.0), flip)
 
 
 def test_pick_skips_fixed_scenes_and_repeated_pictures():
@@ -116,3 +151,15 @@ def test_verified_events_render_with_source_ids_and_cache_moves(snaps):
     assert "미국 연준 통화정책회의 ⚠️ 일정 보도 (출처: c1)" in text
     assert {f.id: f.value for f in facts}["art.pm.event.s1.gspc.next"] == -1.0
     assert "https://www.cnbc.com/a" in text.split("### 출처")[1]
+
+
+def test_an_fx_event_shows_the_won_move_from_the_raw_naver_series(snaps):
+    d = dt.date
+    research = {"events": [{"id": "s1", "date": "2026-11-18", "market": "fx", "summary": "원화가 달러 대비 크게 강세를 보였다.",
+                            "publisher": "CNBC", "title": "Won", "url": "https://www.cnbc.com/w", "published": "2026-11-18",
+                            "excerpt": "The won rallied."}]}
+    prices = {"USDKRW": {d(2026, 11, 17): 1400.0, d(2026, 11, 18): 1372.0, d(2026, 11, 19): 1385.72}}
+    text, facts = monthly.build(snaps, research=research, checks=[], prices=prices)
+    assert "원화가 달러 대비 크게 강세를 보였다. ⚠️ 보도 (출처: s1) 원/달러 그날 -2.00%·다음 거래일 +1.00%." in text
+    assert "KOSPI 그날" not in text.split("## 장면 3 —")[1].split("## 장면 4 —")[0]
+    assert {f.id: f.basis for f in facts}["art.pm.event.s1.usdkrw.day"].startswith("네이버 원/달러")

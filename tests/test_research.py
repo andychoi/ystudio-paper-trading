@@ -140,3 +140,26 @@ def test_modified_date_is_the_articles_own_not_a_related_story_on_the_page():
     assert research.modified_on(page) == dt.date(2026, 11, 5)
     assert research.modified_on('<script>{"dateModified":"2026-12-01T08:00:00Z"} {"dateModified":"2026-11-02"}</script>') == dt.date(2026, 12, 1)
     assert research.modified_on("<p>no dates</p>") is None
+
+
+def test_paragraphs_hidden_behind_read_more_count_but_sidebars_do_not():
+    hidden = "The won has gained more than 7.5% this month as companies repatriated dollars."
+    side = "A different story in the sidebar says the won will crash next year, analysts warned."
+    page = (f"<html><body><article><h1>Won</h1><p>{BODY}</p>"
+            f"<div class='read-more-wrapper'><p>{hidden}</p></div></article>"
+            f"<aside><p>{side}</p></aside></body></html>")
+    body = research.extract(page, "https://finance.yahoo.com/a")
+    rest = research.article_paragraphs(page, body)
+    assert hidden in rest and side not in rest
+    assert research.article_paragraphs("<html><body><p>x</p></body></html>", "") == ""
+
+
+def test_currency_events_must_be_marked_fx_and_fx_events_must_be_about_currency(tmp_path):
+    won = "원화가 달러 대비 크게 강세를 보였다."
+    counts, data = run(tmp_path, [event(id="s1", market="fx", summary=won),
+                                  event(id="s2", market="kr", summary=won),
+                                  event(id="s3", market="fx", summary="미국 연준이 기준금리를 동결했다.")])
+    got = {e["id"]: e["reason"] for e in data["events"]}
+    assert got["s1"] == "ok"
+    assert "currency event must use market fx" in got["s2"]
+    assert "fx event summary must be about" in got["s3"]

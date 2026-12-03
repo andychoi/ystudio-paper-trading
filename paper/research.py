@@ -36,7 +36,9 @@ MODIFIED = (re.compile(r'"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})'),
 ISO_DAY = re.compile(r"\d{4}-\d{2}-\d{2}")
 TIMEOUT_S = 1200
 MOVE_SYMBOLS = {"^GSPC": "S&P 500", "^IXIC": "나스닥 종합", "^KS11": "KOSPI"}
-MARKET_SYMBOLS = {"us": ("^GSPC", "^IXIC"), "kr": ("^KS11",)}  # 사건이 난 시장의 지수만 붙인다
+MARKET_SYMBOLS = {"us": ("^GSPC", "^IXIC"), "kr": ("^KS11",), "fx": (market.FX,)}  # 사건이 난 시장의 지수(환율 사건은 원/달러)만 붙인다
+# 통화가 주어인 사건. 요약이 이 말을 담으면 market은 fx여야 하고, fx 사건은 이 말을 담아야 한다.
+CURRENCY = re.compile(r"원화|환율|외환|원/달러|달러[가는]? ?(크게 )?(약세|강세)")
 MONTH_WORD = re.compile(r"(?<!\d)(1[0-2]|[1-9])월")
 EVENT_KEYS = ("id", "date", "market", "summary", "title", "url", "publisher", "published", "excerpt")
 CALENDAR_KEYS = ("id", "date", "what", "title", "url", "publisher", "published", "excerpt")
@@ -87,7 +89,8 @@ Month moves (our price cache): {moves}, USD/KRW {fx:+.2f}%, US 10-year yield cha
 
 Task:
 1. Use WebSearch to find the 2 or 3 events that most explain these moves (Fed decisions, inflation or jobs data, tariffs,
-   earnings, Korea-specific news for KOSPI and the won). Each must be reported by an article on one of these hosts only:
+   earnings, Korea-specific news for KOSPI, and what moved the won against the dollar). If USD/KRW moved more than
+   2% in the month, include at least one event that explains the won's move and mark it market: fx. Each must be reported by an article on one of these hosts only:
    {allow}. Never cite any other host, Google News, or an aggregator. bls.gov refuses automated checks, so cite its releases through another listed host.
 2. Find up to 3 dated events scheduled in {nxt:%B %Y} (FOMC meeting, CPI release, jobs report) that were announced
    by {last}, each with an article or official page on the same hosts published by {last}.
@@ -99,7 +102,8 @@ reviewed: false
 events:
   - id: s1
     date: YYYY-MM-DD        # the day the event happened, inside {month}
-    market: us               # us if it happened in US trading hours or moved US stocks first, kr for Korea or Asia
+    market: us               # fx if the event is about the won or the dollar itself (currency moves, FX intervention or policy);
+                             # otherwise us if it happened in US trading hours or moved US stocks first, kr for Korea or Asia
     summary: 한국어 한 문장. 월은 "10월"처럼 쓰고, 그 밖의 숫자(퍼센트, 금액, 날짜)는 쓰지 않는다. 숫자를 한글로 풀어 쓰지도 않는다.
     title: article title as published
     url: https://...
@@ -179,8 +183,13 @@ def _problems(item: dict, keys, month: str, kind: str, allow) -> list[str]:
     if not on_allowlist(str(item["url"]), allow):
         out.append("host not on research.news.allow")
     day, pub = _date(item.get("date")), _date(item["published"])
-    if kind == "event" and item["market"] not in MARKET_SYMBOLS:
-        out.append("market must be us or kr")
+    if kind == "event":
+        if item["market"] not in MARKET_SYMBOLS:
+            out.append("market must be us, kr or fx")
+        elif CURRENCY.search(str(text)) and item["market"] != "fx":
+            out.append("currency event must use market fx")
+        elif item["market"] == "fx" and not CURRENCY.search(str(text)):
+            out.append("fx event summary must be about the won or the dollar")
     if kind == "view":
         if item["side"] not in SIDES:
             out.append("side must be risk_on or risk_off")
@@ -220,6 +229,25 @@ def extract(page: str, url: str) -> str:
                                deduplicate=False) or ""
 
 
+def article_paragraphs(page: str, body: str) -> str:
+    """trafilatura가 잘라 낸 본문 뒷부분. Yahoo 기사는 뒷문단을 '더 보기'(read-more) 안에 숨기고, trafilatura는 거기서 멈춘다.
+    추출된 본문의 첫 줄을 담은 <article> 하나의 <p> 문단만 읽는다. 그 밖의 문단(관련 기사, 사이드바)은 읽지 않는다."""
+    import lxml.html
+
+    head = norm(body.strip().splitlines()[0])[:80] if body.strip() else ""
+    if not head:
+        return ""
+    try:
+        tree = lxml.html.fromstring(page)
+    except (ValueError, lxml.etree.ParserError):
+        return ""
+    for art in tree.xpath("//article"):
+        paras = [p.text_content() for p in art.xpath(".//p")]
+        if head in norm(" ".join(paras)):
+            return "\n".join(paras)
+    return ""
+
+
 def modified_on(html: str) -> dt.date | None:
     """기사가 밝힌 마지막 수정일. 지금 받은 본문이 기준일 뒤에 고쳐졌다면 발췌가 나중에 덧붙은 문장일 수 있다.
     <meta>(article:modified_time, og:updated_time, itemprop=dateModified)가 그 기사 자신의 값이다. 없을 때만
@@ -252,11 +280,12 @@ def verify(month: str, root: Path = RESEARCH, get=_get, robots: Robots | None = 
                     else:
                         if url not in pages:
                             raw = get(url)
-                            pages[url] = (extract(raw, url), modified_on(raw))
-                        body, modified = pages[url]
+                            body = extract(raw, url)
+                            pages[url] = (body, article_paragraphs(raw, body), modified_on(raw))
+                        body, rest, modified = pages[url]
                         if modified and modified > _bounds(month)[1]:
                             problems.append(f"page modified after the base date ({modified})")
-                        elif norm(str(item["excerpt"])) not in norm(body):
+                        elif norm(str(item["excerpt"])) not in norm(body) and norm(str(item["excerpt"])) not in norm(rest):
                             problems.append("excerpt not found in the article body")
                 except Exception as e:  # 받지 못한 페이지는 확인할 수 없으니 싣지 않는다
                     problems.append(f"fetch failed: {type(e).__name__}")
