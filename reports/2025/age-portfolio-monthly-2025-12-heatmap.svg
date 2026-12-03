@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="t d" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', 'Nanum Gothic', system-ui, sans-serif" font-weight="600">
+<title id="t">2025년 12월 15개 계좌 원화 수익률</title>
+<desc id="d">2025년 12월 15개 계좌의 원화 수익률. 20대 보수안 -0.31%, 중립안 -0.40%, 공격안 -0.48%; 30대 보수안 -0.17%, 중립안 -0.28%, 공격안 -0.40%; 40대 보수안 -0.08%, 중립안 -0.24%, 공격안 -0.36%; 50대 보수안 -0.01%, 중립안 -0.16%, 공격안 -0.23%; 60대 이상 보수안 +0.06%, 중립안 -0.07%, 공격안 -0.14%.</desc>
+<rect width="960" height="540" fill="#ffffff"/>
+<text x="32.0" y="38.0" font-size="22" fill="#191919" text-anchor="start" font-weight="800">2025년 12월 15개 계좌 원화 수익률</text>
+<text x="32.0" y="62.0" font-size="14" fill="#666666" text-anchor="start">연령 × 성향, 비용·세금 차감 후 시간가중수익률</text>
+<text x="330.0" y="106.0" font-size="15" fill="#191919" text-anchor="middle" font-weight="800">보수안</text>
+<text x="550.0" y="106.0" font-size="15" fill="#191919" text-anchor="middle" font-weight="800">중립안</text>
+<text x="770.0" y="106.0" font-size="15" fill="#191919" text-anchor="middle" font-weight="800">공격안</text>
+<text x="204.0" y="158.0" font-size="15" fill="#191919" text-anchor="end" font-weight="800">20대</text>
+<rect x="223.0" y="123.0" width="214" height="58" rx="6" fill="#e5484d" fill-opacity="0.63"/>
+<text x="330.0" y="159.0" font-size="18" fill="#191919" text-anchor="middle" font-weight="800">-0.31%</text>
+<rect x="443.0" y="123.0" width="214" height="58" rx="6" fill="#e5484d" fill-opacity="0.77"/>
+<text x="550.0" y="159.0" font-size="18" fill="#191919" text-anchor="middle" font-weight="800">-0.40%</text>
+<rect x="663.0" y="123.0" width="214" height="58" rx="6" fill="#e5484d" fill-opacity="0.90"/>
+<text x="770.0" y="159.0" font-size="18" fill="#191919" text-anchor="middle" font-weight="800">-0.48%</text>
+<text x="204.0" y="222.0" font-size="15" fill="#191919" text-anchor="end" font-weight="800">30대</text>
+<rect x="223.0" y="187.0" width="214" height="58" rx="6" fill="#e5484d" fill-opacity="0.41"/>
+<text x="330.0" y="223.0" font-size="18" fill="#191919" text-anchor="middle" font-weight="800">-0.17%</text>
+<rect x="443.0" y="187.0" width="214" height="58" rx="6" fill="#e5484d" fill-opacity="0.59"/>
+<text x="550.0" y="223.0" font-size="18" fill="#191919" text-anchor="middle" font-weight="800">-0.28%</text>
+<rect x="663.0" y="187.0" width="214" height="58" rx="6" fill="#e5484d" fill-opacity="0.77"/>
+<text x="770.0" y="223.0" font-size="18" fill="#191919" text-anchor="middle" font-weight="800">-0.40%</text>
+<text x="204.0" y="286.0" font-size="15" fill="#191919" text-anchor="end" font-weight="800">40대</text>
+<rect x="223.0" y="251.0" width="214" height="58" rx="6" fill="#e5484d" fill-opacity="0.27"/>
+<text x="330.0" y="287.0" font-size="18" fill="#191919" text-anchor="middle" font-weight="800">-0.08%</text>
+<rect x="443.0" y="251.0" width="214" height="58" rx="6" fill="#e5484d" fill-opacity="0.52"/>
+<text x="550.0" y="287.0" font-size="18" fill="#191919" text-anchor="middle" font-weight="800">-0.24%</text>
+<rect x="663.0" y="251.0" width="214" height="58" rx="6" fill="#e5484d" fill-opacity="0.72"/>
+<text x="770.0" y="287.0" font-size="18" fill="#191919" text-anchor="middle" font-weight="800">-0.36%</text>
+<text x="204.0" y="350.0" font-size="15" fill="#191919" text-anchor="end" font-weight="800">50대</text>
+<rect x="223.0" y="315.0" width="214" height="58" rx="6" fill="#e5484d" fill-opacity="0.16"/>
+<text x="330.0" y="351.0" font-size="18" fill="#191919" text-anchor="middle" font-weight="800">-0.01%</text>
+<rect x="443.0" y="315.0" width="214" height="58" rx="6" fill="#e5484d" fill-opacity="0.40"/>
+<text x="550.0" y="351.0" font-size="18" fill="#191919" text-anchor="middle" font-weight="800">-0.16%</text>
+<rect x="663.0" y="315.0" width="214" height="58" rx="6" fill="#e5484d" fill-opacity="0.50"/>
+<text x="770.0" y="351.0" font-size="18" fill="#191919" text-anchor="middle" font-weight="800">-0.23%</text>
+<text x="204.0" y="414.0" font-size="15" fill="#191919" text-anchor="end" font-weight="800">60대 이상</text>
+<rect x="223.0" y="379.0" width="214" height="58" rx="6" fill="#00a86b" fill-opacity="0.25"/>
+<text x="330.0" y="415.0" font-size="18" fill="#191919" text-anchor="middle" font-weight="800">+0.06%</text>
+<rect x="443.0" y="379.0" width="214" height="58" rx="6" fill="#e5484d" fill-opacity="0.26"/>
+<text x="550.0" y="415.0" font-size="18" fill="#191919" text-anchor="middle" font-weight="800">-0.07%</text>
+<rect x="663.0" y="379.0" width="214" height="58" rx="6" fill="#e5484d" fill-opacity="0.37"/>
+<text x="770.0" y="415.0" font-size="18" fill="#191919" text-anchor="middle" font-weight="800">-0.14%</text>
+<text x="32.0" y="524.0" font-size="12" fill="#666666" text-anchor="start">가상투자(실제 매매 아님), 배분안을 과거에 적용한 백테스트. 자료: Yahoo 확정 종가와 네이버 원/달러 종가로 계산한 시간가중수익률.</text>
+</svg>
