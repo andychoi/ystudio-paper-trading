@@ -15,7 +15,7 @@ uv run python -m paper research --month 2026-11 --verify  # 수집 없이 검증
 uv run python -m paper report --month 2026-11  # 통합 월간(+분기 점검월이면 연령별 분기 5편), 차트 SVG·PNG → reports/
 uv run python -m paper report --recap          # 백테스트 총정리 1편 → reports/backtest/
 uv run python -m paper backtest --from 2025-01-01
-uv run python -m paper fxchart BRHY --from 2024-12-03 [--after-tax]   # 달러·원화 누적 총수익률 비교, 분배·가격·환율 몫 분해 차트 → out/fxcharts/
+uv run python -m paper fxchart BRHY --from 2024-12-03 [--after-tax] [--large]   # 달러·원화 누적 총수익률 비교, 분배·가격·환율 몫 분해 차트 → out/fxcharts/
 uv run python -m paper compare --from 2025-01-01
 uv run pytest
 ```
