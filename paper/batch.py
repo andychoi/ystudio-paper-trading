@@ -10,7 +10,7 @@ import json
 import traceback
 from pathlib import Path
 
-from paper import market, publish, report, snapshot
+from paper import market, monthly, publish, report, research, snapshot
 
 LOGS = snapshot.ROOT / "out" / "logs"
 
@@ -34,7 +34,7 @@ def previous_month(today: dt.date) -> str:
 
 def run(now: dt.datetime | None = None, fetch=market.fetch, out_dir: Path = snapshot.ROOT / "out" / "live",
         reports_dir: Path = report.REPORTS, briefing_dir: Path | None = None, push: bool | None = None,
-        log: Log | None = None) -> dict:
+        log: Log | None = None, research_fn=research.run_month) -> dict:
     now = now or dt.datetime.now(dt.timezone.utc)
     log = log or Log(LOGS / f"{now.astimezone().date().isoformat()}.log")
     assumptions = snapshot.load_assumptions()
@@ -59,8 +59,9 @@ def run(now: dt.datetime | None = None, fetch=market.fetch, out_dir: Path = snap
         log(f"report skipped: {month} 월말 종가가 아직 확정되지 않았다 (cutoff {sim['cutoff']})")
         result["status"] = "not_ready"
         return result
+    result["research"] = research_fn(month, json.loads(path.read_text(encoding="utf-8")), log=log)
     try:
-        paths = report.write(month, out_dir=reports_dir, snap_path=path)
+        paths = monthly.write_all(month, out_dir=reports_dir, snap_path=path)
     except report.ReportError as e:
         log(f"report failed: {e}")
         result["status"] = "report_failed"
@@ -68,7 +69,7 @@ def run(now: dt.datetime | None = None, fetch=market.fetch, out_dir: Path = snap
     result["reports"] = [str(p) for p in paths]
     log(f"report ok {month} " + " ".join(p.name for p in paths))
 
-    files = [f for p in paths for f in report.outputs(p)]
+    files = [f for p in paths for f in monthly.files_of(p)]
     try:
         result["publish"] = publish.publish(files, briefing_dir / month[:4], f"age-planning monthly {month}", push=push)
     except publish.PublishError as e:

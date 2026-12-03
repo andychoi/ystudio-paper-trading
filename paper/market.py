@@ -40,6 +40,10 @@ FX_FINAL_UTC = dt.time(22, 0)  # Yahoo FX 일봉의 마감 시각을 확인하�
 NAVER_FX_FINAL_KST = dt.time(9, 0)  # 네이버 D일 종가는 D+1일 새벽 시세와 맞는다. 여유를 두고 D+1일 09시에 확정한다
 FX_GAP = 0.015
 NAVER_FX = "https://m.stock.naver.com/front-api/marketIndex/prices"
+NAVER_MAJORS = "https://m.stock.naver.com/front-api/marketIndex/majors?category=standardInterest"
+# 분기 리포트의 전제 점검에만 쓴다. 매매·평가에는 쓰지 않는다. 캐시 data/rates/<코드>.csv
+KR3Y = "KR3YT=RR"  # 한국 국채 3년 금리(%), 네이버 일별 종가
+POLICY_RATES = {"KROCRT=ECIX": "한국은행 기준금리", "USFOMC=ECIX": "미국 연준 정책금리"}
 
 
 @dataclass(frozen=True)
@@ -172,22 +176,45 @@ def download_naver(code: str, start: dt.date, end: dt.date) -> dict[dt.date, flo
     return {ts.date(): float(v) for ts, v in frame["Close"].dropna().items()}
 
 
-def download_naver_fx(since: dt.date, max_pages: int = 200) -> dict[dt.date, float]:
-    """네이버의 원/달러 종가(서울 날짜별). since까지 거슬러 페이지를 넘긴다. 평가 환율의 원천이다."""
+def download_naver_series(category: str, code: str, since: dt.date, max_pages: int = 200) -> dict[dt.date, float]:
+    """네이버 시장지표의 일별 종가(서울 날짜별). since까지 거슬러 페이지를 넘긴다."""
     import json
     import urllib.parse
     import urllib.request
 
     out = {}
     for page in range(1, max_pages + 1):
-        q = urllib.parse.urlencode({"category": "exchange", "reutersCode": "FX_USDKRW", "page": page, "pageSize": 10})
+        q = urllib.parse.urlencode({"category": category, "reutersCode": code, "page": page, "pageSize": 10})
         req = urllib.request.Request(f"{NAVER_FX}?{q}", headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=15) as resp:
             rows = json.load(resp)["result"]
         for row in rows:
-            out[dt.date.fromisoformat(row["localTradedAt"])] = float(row["closePrice"].replace(",", ""))
+            out[dt.date.fromisoformat(row["localTradedAt"][:10])] = float(row["closePrice"].replace(",", ""))
         if not rows or min(out) <= since:
             break
+    return out
+
+
+def download_naver_fx(since: dt.date, max_pages: int = 200) -> dict[dt.date, float]:
+    """네이버의 원/달러 종가. 평가 환율의 원천이다."""
+    return download_naver_series("exchange", "FX_USDKRW", since, max_pages)
+
+
+def download_policy_rates() -> dict[str, dict[dt.date, float]]:
+    """한국은행·연준 정책금리. 네이버는 마지막 결정만 준다: 결정일의 새 값과, 변화폭으로 되돌린 직전 값(결정 전날)."""
+    import json
+    import urllib.request
+
+    req = urllib.request.Request(NAVER_MAJORS, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        rows = json.load(resp)["result"]["standardInterest"]
+    out = {}
+    for row in rows:
+        if row["reutersCode"] in POLICY_RATES:
+            day = dt.date.fromisoformat(row["localTradedAt"][:10])
+            value = float(row["closePrice"])
+            change = float(row["fluctuations"] or 0)
+            out[row["reutersCode"]] = {day: value, **({day - dt.timedelta(days=1): round(value - change, 4)} if change else {})}
     return out
 
 
@@ -203,7 +230,7 @@ def implied_dividends(raw: dict[dt.date, float], adjusted: dict[dt.date, float])
 
 
 def fetch(now: dt.datetime, cache: Cache | None = None, gate=None, yf=None, naver=download_naver,
-          naver_fx=download_naver_fx) -> dict:
+          naver_fx=download_naver_fx, rates=download_naver_series, policy=download_policy_rates) -> dict:
     """확정 종가와 분배금을 캐시에 추가한다. 몇 번을 돌려도 같은 캐시로 수렴한다."""
     cache = cache or Cache()
     cal = symbols()
@@ -230,6 +257,7 @@ def fetch(now: dt.datetime, cache: Cache | None = None, gate=None, yf=None, nave
                 if is_final(day, calendar, now) and day not in cached:
                     cache.checks.append(Check(day, sym, "missing_bar", f"{calendar} session without a Yahoo close"))
     summary[FX] = _fetch_naver_fx(cache, naver_fx, start, now)
+    summary.update(_fetch_rates(cache, rates, policy, now))
     _cross_check_fx(cache, start)
     cache.write_checks()
     return summary
@@ -244,6 +272,32 @@ def _fetch_naver_fx(cache, naver_fx, since: dt.date, now: dt.datetime) -> dict:
         rows = {}
     added = cache.merge("prices", FX, {d: v for d, v in rows.items() if is_final(d, "NAVER_FX", now)})
     return {"added": added, "last": cache.last_date(FX), "source": "naver"}
+
+
+def _fetch_rates(cache, rates, policy, now: dt.datetime) -> dict:
+    """전제 점검용 금리. 실패해도 평가와 리포트는 막지 않는다(분기 리포트에 '기록 없음'으로 나간다)."""
+    today = now.astimezone(SEOUL).date()
+    out = {}
+    last = max(cache.read("rates", KR3Y), default=None)
+    try:
+        rows = rates("bond", KR3Y, (last - dt.timedelta(days=REFETCH_DAYS)) if last else HISTORY_START)
+        added = cache.merge("rates", KR3Y, {d: v for d, v in rows.items() if is_final(d, "NAVER_FX", now)})
+        out[KR3Y] = {"added": added, "last": max(cache.read("rates", KR3Y), default=None), "source": "naver"}
+    except Exception as e:
+        cache.checks.append(Check(today, KR3Y, "rates_unavailable", f"naver: {e}"[:200]))
+    try:
+        for code, rows in policy().items():
+            out[code] = {"added": cache.merge("rates", code, rows), "last": max(cache.read("rates", code), default=None),
+                         "source": "naver"}
+    except Exception as e:
+        cache.checks.append(Check(today, "policy_rates", "rates_unavailable", f"naver: {e}"[:200]))
+    return out
+
+
+def rate_on(series: dict[dt.date, float], day: dt.date) -> tuple[dt.date, float] | None:
+    """day 이전 마지막 관측(정책금리는 마지막 결정). 기록이 day보다 늦게 시작하면 None."""
+    days = [d for d in series if d <= day]
+    return (max(days), series[max(days)]) if days else None
 
 
 def _cross_check_fx(cache, since: dt.date):

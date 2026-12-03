@@ -186,7 +186,7 @@ class _Frame:
     def y(self, v: float) -> float:
         return self.bottom - (self.bottom - self.top) * (v - self.y_lo) / (self.y_hi - self.y_lo)
 
-    def grid(self, step: float, labels: bool = True) -> list[str]:
+    def grid(self, step: float, labels: bool = True, fmt=None) -> list[str]:
         out = []
         k = 0
         while (v := self.y_lo + k * step) <= self.y_hi + step * 1e-6:
@@ -195,7 +195,7 @@ class _Frame:
             out.append(f'<line x1="{_f(self.left)}" y1="{_f(yy)}" x2="{_f(self.right)}" y2="{_f(yy)}" '
                        f'stroke="{color}" stroke-width="1"/>')
             if labels:
-                out.append(_text(self.left - 8, yy + 4, _tick_label(v, self.y_hi, step), 12, anchor="end"))
+                out.append(_text(self.left - 8, yy + 4, fmt(v) if fmt else _tick_label(v, self.y_hi, step), 12, anchor="end"))
             k += 1
         return out
 
@@ -356,3 +356,78 @@ def alt(kind: str, age_label: str, first: str, last: str) -> str:
     if kind == "value":
         return f"{age_label} 보수·중립·공격안 월말 평가액과 누적 불입액 추이({rng})"
     return f"{age_label} 보수·중립·공격안 자산군별(주식·채권·현금) 평가액 구성 추이({rng})"
+
+
+# ---- 15개 계좌 통합 월간 리포트의 차트 ----
+
+MONTHLY_KINDS = ("heatmap", "paths")
+UP, DOWN = "#00a86b", "#e5484d"
+SOURCE_MONTHLY = "자료: Yahoo 확정 종가와 네이버 원/달러 종가로 계산한 시간가중수익률"
+
+
+def _pct(v: float) -> str:
+    return "0%" if abs(v) < 1e-9 else f"{v:+.0f}%"
+
+
+def heatmap_svg(snap: dict, age_label: dict[str, str]) -> str:
+    """5개 연령 × 3성향의 그달 원화 수익률. 색은 부호, 진하기는 크기."""
+    vals = {(a, p): 100 * snap["portfolios"][f"{a}-{p.value}"]["returns"]["month"]["krw"] for a in AGES for p in PROFILES}
+    top = max(abs(v) for v in vals.values()) or 1.0
+    left, top_y, cw, ch = 220, 120, 220, 64
+    body = []
+    for j, p in enumerate(PROFILES):
+        body.append(_text(left + j * cw + cw / 2, top_y - 14, PROFILE_LABEL[p], 15, INK, "middle", "800"))
+    for i, a in enumerate(AGES):
+        y = top_y + i * ch
+        body.append(_text(left - 16, y + ch / 2 + 6, age_label[a], 15, INK, "end", "800"))
+        for j, p in enumerate(PROFILES):
+            v = vals[(a, p)]
+            alpha = 0.15 + 0.75 * abs(v) / top
+            body.append(f'<rect x="{_f(left + j * cw + 3)}" y="{_f(y + 3)}" width="{cw - 6}" height="{ch - 6}" rx="6" '
+                        f'fill="{UP if v >= 0 else DOWN}" fill-opacity="{alpha:.2f}"/>')
+            body.append(_text(left + j * cw + cw / 2, y + ch / 2 + 7, f"{v:+.2f}%", 18, INK, "middle", "800"))
+    y, m = snap["month"].split("-")
+    desc = (f"{y}년 {int(m)}월 15개 계좌의 원화 수익률. " + "; ".join(
+        f"{age_label[a]} " + ", ".join(f"{PROFILE_LABEL[p]} {vals[(a, p)]:+.2f}%" for p in PROFILES) for a in AGES) + ".")
+    status = "가상투자(실제 매매 아님)" + ("" if snap.get("live", True) else ", 배분안을 과거에 적용한 백테스트")
+    return _doc(f"{y}년 {int(m)}월 15개 계좌 원화 수익률", "연령 × 성향, 비용·세금 차감 후 시간가중수익률", desc,
+                f"{status}. {SOURCE_MONTHLY}.", body)
+
+
+def paths_svg(snaps: list[dict]) -> str:
+    """15개 계좌 평균 누적 수익률(원화, 달러)과 S&P 500 원화 환산의 월말 경로. 두 선의 간격이 환율이 한 일이다."""
+    months = tuple(s["month"] for s in snaps)
+
+    def avg(s, cur):
+        xs = [x["returns"]["cumulative"][cur] for x in s["portfolios"].values()]
+        return 100 * sum(xs) / len(xs)
+
+    lines = [("15개 계좌 평균(원화)", [avg(s, "krw") for s in snaps], "#257de0", ""),
+             ("15개 계좌 평균(달러)", [avg(s, "usd") for s in snaps], "#257de0", ' stroke-dasharray="6 4"'),
+             ("S&P 500 원화 환산", [100 * s["benchmarks"]["bench-sp500-krw"]["cumulative"] for s in snaps], "#f47230", "")]
+    every = [v for _, vals, _, _ in lines for v in vals] + [0.0]
+    y_lo, y_hi, step = _nice(min(every), max(every))
+    fr = _Frame(76, 112, W - 200, H - 64, len(months), y_lo, y_hi)
+    series = AgeSeries("all", months, tuple(bool(s.get("live", True)) for s in snaps), {})
+    body = fr.grid(step, fmt=_pct) + fr.x_axis(months) + fr.switch(series)
+    ends = []
+    for label, vals, color, dash in lines:
+        d = " ".join(f"{'M' if i == 0 else 'L'}{_f(fr.x(i))},{_f(fr.y(v))}" for i, v in enumerate(vals))
+        body.append(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="2.5"{dash} stroke-linejoin="round" stroke-linecap="round"/>')
+        ends.append((f"{label} {vals[-1]:+.1f}%", fr.y(vals[-1])))
+    x_end = fr.x(len(months) - 1)
+    for (label, _), yy in zip(ends, _dodge([y for _, y in ends], 16, fr.top, fr.bottom)):
+        body.append(_text(x_end + 12, yy + 4, label, 12, INK))
+    body += _legend([("line:#257de0", "15개 계좌 평균(원화)"), ("dash:#257de0", "15개 계좌 평균(달러)"),
+                     ("line:#f47230", "S&P 500 원화 환산")], 32, 92)
+    desc = (f"{_range_label(months)} 월말 누적 수익률. " + ", ".join(lbl for lbl, _ in ends)
+            + ". 원화 선과 달러 선의 간격이 시작일부터 환율이 한 일이다.")
+    return _doc("누적 수익률, 원화와 달러", f"{_range_label(months)} 월말, 15개 계좌 단순 평균", desc,
+                f"{_status(series)}. {SOURCE_MONTHLY}.", body)
+
+
+def monthly_alt(kind: str, first: str, last: str) -> str:
+    if kind == "heatmap":
+        y, m = last.split("-")
+        return f"{y}년 {int(m)}월 15개 계좌(5개 연령 × 3성향) 원화 수익률"
+    return f"15개 계좌 평균 누적 수익률 원화·달러와 S&P 500 원화 환산 추이({_range_label((first, last))})"
