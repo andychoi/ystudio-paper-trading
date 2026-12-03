@@ -97,7 +97,7 @@ def _box(fr: _Frame) -> str:
             f'height="{_f(fr.bottom - fr.top)}" fill="none" stroke="{AXIS}" stroke-width="1"/>')
 
 
-def svg(s: Series, name: str | None = None) -> str:
+def svg(s: Series, name: str | None = None, large: bool = False) -> str:
     """위 칸(3) 누적 총수익률 달러·원화, 아래 칸(1) 원/달러. 두 칸이 x축을 함께 쓴다."""
     label = name or s.symbol
     usd = [100 * v for v in s.usd]
@@ -105,7 +105,7 @@ def svg(s: Series, name: str | None = None) -> str:
     n = len(s.dates)
     left, right = 84, W - 72
     y_lo, y_hi, step = _nice(min(usd + krw + [0.0]), max(usd + krw + [0.0]), 5)
-    top = _Frame(left, 84, right, 350, n, y_lo, y_hi)
+    top = _Frame(left, 112 if large else 84, right, 350, n, y_lo, y_hi)
     f_lo, f_hi, f_step = _nice(min(s.fx), max(s.fx), 3)
     bottom = _Frame(left, 376, right, 472, n, f_lo, f_hi)
 
@@ -142,6 +142,9 @@ def svg(s: Series, name: str | None = None) -> str:
             f"원/달러가 {won(s.fx[0])}원에서 {won(s.fx[-1])}원으로 {signed(100 * fx_chg)}% 움직여 "
             f"원화 수익률이 달러 수익률보다 {signed(s.fx_effect_pp)}%p 달라졌다.")
     caption = f"{SOURCE}. 분배금은 {s.basis} 재투자했다. 투자 권유가 아니다."
+    if large:
+        subtitle = f"{a:%Y.%m.%d} ~ {b:%Y.%m.%d} · 원/달러 {won(s.fx[0])} → {won(s.fx[-1])}원"
+        caption = f"자료: Yahoo, 네이버 · 분배금 {s.basis} 재투자"
     return _doc(f"{label} 누적 총수익률, 달러와 원화", subtitle, desc, caption, body)
 
 
@@ -172,7 +175,7 @@ def parts(s: Series) -> dict[str, list[float]]:
             "fx": [100 * (k - u) for k, u in zip(s.krw, s.usd)]}
 
 
-def decomp_svg(s: Series, name: str | None = None) -> str:
+def decomp_svg(s: Series, name: str | None = None, large: bool = False) -> str:
     """원화 누적 수익률 = 분배 몫 + 가격 몫 + 환율 몫. 0에 가까운 쪽부터 분배, 가격, 환율 순으로 쌓는다."""
     label = name or s.symbol
     pt = parts(s)
@@ -182,7 +185,7 @@ def decomp_svg(s: Series, name: str | None = None) -> str:
     bands = _stack([pt[k] for k, _, _ in order])
     every = [v for lo, hi in bands for v in lo + hi] + krw + [0.0]
     y_lo, y_hi, step = _nice(min(every), max(every), 6)
-    fr = _Frame(84, 104, W - 72, 472, n, y_lo, y_hi)
+    fr = _Frame(84, 142 if large else 104, W - 72, 472, n, y_lo, y_hi)
     pct = lambda v: "0%" if v == 0 else f"{v:+.{0 if step >= 1 else 1}f}%"  # noqa: E731
     body = fr.grid(step, fmt=pct)
     for i in _quarter_ticks(s.dates):
@@ -198,14 +201,21 @@ def decomp_svg(s: Series, name: str | None = None) -> str:
     body.append(f'<path d="{_path(fr, krw)}" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linejoin="round"/>')
     body.append(f'<path d="{_path(fr, krw)}" fill="none" stroke="{KRW_COLOR}" stroke-width="2" stroke-linejoin="round"/>')
     body.append(_box(fr))
-    body += _legend([(f"box:{color}", f"{word} ({signed(pt[k][-1])}%p)") for k, color, word in order]
-                    + [(f"line:{KRW_COLOR}", f"원화 수익률 ({signed(krw[-1])}%)")], 32, 90)
+    legend = ([(f"box:{color}", f"{word} ({signed(pt[k][-1])}%p)") for k, color, word in order]
+              + [(f"line:{KRW_COLOR}", f"원화 수익률 ({signed(krw[-1])}%)")])
+    if large:  # 큰 글씨는 한 줄에 다 안 들어간다: 두 몫씩 두 줄
+        body += _legend(legend[:2], 32, 84) + _legend(legend[2:], 32, 112)
+    else:
+        body += _legend(legend, 32, 90)
     a, b = s.dates[0], s.dates[-1]
     subtitle = (f"{a:%Y.%m.%d} ~ {b:%Y.%m.%d}, 거래일 {n}일. 원/달러 {won(s.fx[0])} → {won(s.fx[-1])}원. "
                 f"세 몫의 합이 원화 수익률이다")
     desc = (f"{label} 원화 누적 총수익률 {signed(krw[-1])}%를 분배금 재투자 몫 {signed(pt['income'][-1])}%p, "
             f"가격 몫 {signed(pt['price'][-1])}%p, 환율 몫 {signed(pt['fx'][-1])}%p로 나눴다.")
     caption = f"{SOURCE}. 가격은 NAV가 아니라 시장 종가다. 분배금은 {s.basis} 재투자했다. 투자 권유가 아니다."
+    if large:
+        subtitle = f"{a:%Y.%m.%d} ~ {b:%Y.%m.%d} · 원/달러 {won(s.fx[0])} → {won(s.fx[-1])}원"
+        caption = f"자료: Yahoo, 네이버 · 분배금 {s.basis} 재투자"
     return _doc(f"{label} 원화 수익률, 분배·가격·환율 몫", subtitle, desc, caption, body)
 
 
@@ -226,19 +236,25 @@ def fetch(symbol: str, start: dt.date, end: dt.date, now: dt.datetime | None = N
 
 def write(symbol: str, start: dt.date, end: dt.date, out_dir: Path = OUT, name: str | None = None,
           now: dt.datetime | None = None, fetch_fn=fetch, png: bool = True,
-          withholding: float = 0.0) -> tuple[Series, list[Path]]:
+          withholding: float = 0.0, large: bool = False) -> tuple[Series, list[Path]]:
     closes, dividends, fx = fetch_fn(symbol, start, end, now)
     s = series(symbol, closes, dividends, fx, start, end, withholding)
     if not all(math.isfinite(v) for v in s.usd + s.krw + s.fx):
         raise FxChartError(f"{symbol}: 계산 결과에 유한하지 않은 값이 있다")
     out_dir.mkdir(parents=True, exist_ok=True)
-    stem = f"{symbol.lower().replace('^', '')}-fx-{s.dates[0]:%Y%m%d}-{s.dates[-1]:%Y%m%d}" + ("-aftertax" if withholding else "")
+    stem = (f"{symbol.lower().replace('^', '')}-fx-{s.dates[0]:%Y%m%d}-{s.dates[-1]:%Y%m%d}"
+            + ("-aftertax" if withholding else "") + ("-large" if large else ""))
     svg_path = out_dir / f"{stem}.svg"
-    text = svg(s, name)
+    charts.FONT_SCALE = 1.5 if large else 1.0
+    try:
+        text = svg(s, name, large)
+        decomp_text = decomp_svg(s, name, large)
+    finally:
+        charts.FONT_SCALE = 1.0
     ET.fromstring(text)
     svg_path.write_text(text, encoding="utf-8")
     decomp_path = out_dir / f"{stem}-decomp.svg"
-    decomp_path.write_text(decomp_svg(s, name), encoding="utf-8")
+    decomp_path.write_text(decomp_text, encoding="utf-8")
     paths = [svg_path, decomp_path]
     if png:
         for path in list(paths):

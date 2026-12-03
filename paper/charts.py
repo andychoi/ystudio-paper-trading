@@ -138,6 +138,9 @@ def _f(x: float) -> str:
     return f"{x:.1f}"
 
 
+FONT_SCALE = 1.0  # 큰 글씨 모드(fxchart --large): _text가 모든 글자 크기에 곱한다
+
+
 def _tw(s: str, size: float) -> float:
     """글자 폭 추정. 한글은 글자 크기, 나머지는 0.6배."""
     return sum(size if ord(c) > 0x2E80 else size * 0.6 for c in s)
@@ -145,6 +148,7 @@ def _tw(s: str, size: float) -> float:
 
 def _text(x, y, s, size=12, fill=INK2, anchor="start", weight=None) -> str:
     w = f' font-weight="{weight}"' if weight else ""
+    size = _f(size * FONT_SCALE) if FONT_SCALE != 1.0 else size
     return f'<text x="{_f(x)}" y="{_f(y)}" font-size="{size}" fill="{fill}" text-anchor="{anchor}"{w}>{escape(s)}</text>'
 
 
@@ -259,7 +263,7 @@ def _legend(items: list[tuple[str, str]], x: float, y: float) -> list[str]:
                        f'stroke-width="2" stroke-linecap="round"{dash}/>')
             x += 28
         out.append(_text(x, y, label, 13, INK))
-        x += _tw(label, 13) + 22
+        x += _tw(label, 13 * FONT_SCALE) + 22
     return out
 
 

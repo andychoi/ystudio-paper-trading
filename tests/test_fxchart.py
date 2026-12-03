@@ -84,3 +84,20 @@ def test_after_tax_withholds_dividends_before_reinvesting():
     assert pre.usd[-1] == pytest.approx(0.02) and post.usd[-1] == pytest.approx(0.017)
     assert "원천징수 15%를 뗀 뒤 재투자했다" in fxchart.decomp_svg(post) and "세전 재투자했다" in fxchart.svg(pre)
     assert "분배금 재투자 몫(세후)" in fxchart.decomp_svg(post)
+
+
+def test_large_mode_scales_fonts_and_restores_them(tmp_path):
+    from paper import charts
+
+    days = [d(2025, 1, 2) + dt.timedelta(days=i) for i in range(200)]
+    closes = {x: 100 + i * 0.1 for i, x in enumerate(days)}
+    fx = {x: 1400.5 - i * 0.37 for i, x in enumerate(days)}
+    fetch = lambda symbol, a, b, now=None: (closes, {}, fx)  # noqa: E731
+    s, paths = fxchart.write("X", days[0], days[-1], tmp_path, fetch_fn=fetch, png=False, large=True)
+    assert all("-large" in p.name for p in paths)
+    big = paths[1].read_text(encoding="utf-8")  # 분해 차트
+    ET.fromstring(big)
+    assert 'font-size="18.0"' in big and "원화 수익률" in big and "자료: Yahoo, 네이버" in big
+    assert charts.FONT_SCALE == 1.0  # 다음 차트가 커지지 않는다
+    _, small = fxchart.write("X", days[0], days[-1], tmp_path, fetch_fn=fetch, png=False)
+    assert "-large" not in small[0].name and 'font-size="18.0"' not in small[1].read_text(encoding="utf-8")

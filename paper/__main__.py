@@ -36,6 +36,7 @@ def main(argv=None) -> int:
     fxc.add_argument("--name", help="제목에 쓸 이름(기본: 티커)")
     fxc.add_argument("--out", type=Path, default=None, help="출력 폴더(기본: out/fxcharts)")
     fxc.add_argument("--no-png", action="store_true", help="SVG만 쓴다")
+    fxc.add_argument("--large", action="store_true", help="글씨를 1.5배로 키운 슬라이드용(파일명 끝에 -large). 작은 화면에서 읽히게 부제를 줄인다")
     fxc.add_argument("--after-tax", action="store_true",
                      help="분배금에서 미국 원천징수(assumptions.yaml tax.us_dividend_withholding_rate)를 떼고 재투자한다")
     args = ap.parse_args(argv)
@@ -111,7 +112,7 @@ def main(argv=None) -> int:
 
             rate = snapshot.load_assumptions()["tax"]["us_dividend_withholding_rate"]
         s, paths = fxchart.write(args.symbol, start, end, args.out or fxchart.OUT, args.name,
-                                 png=not args.no_png, withholding=rate)
+                                 png=not args.no_png, withholding=rate, large=args.large)
         print(f"{s.symbol} {s.dates[0]} ~ {s.dates[-1]}, 거래일 {len(s.dates)}일, 분배금 {s.basis}")
         print(f"달러 {fxchart.signed(100 * s.usd[-1], 2)}%, 원화 {fxchart.signed(100 * s.krw[-1], 2)}%, "
               f"환율 몫 {fxchart.signed(s.fx_effect_pp, 2)}%p, 원/달러 {fxchart.won(s.fx[0])} → {fxchart.won(s.fx[-1])}")
