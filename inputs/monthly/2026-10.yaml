@@ -1,0 +1,48 @@
+month: 2026-10
+reviewed: false
+events:
+- id: s1
+  date: 2026-10-14
+  market: us
+  summary: 10월 발표된 미국 9월 소비자물가 상승률이 이코노미스트 예상치를 웃돌았다.
+  title: Consumer prices rose 3.7% annually in September as gas prices skyrocket
+  url: https://www.cnbc.com/2026/10/14/cpi-inflation-report-september-2026.html
+  publisher: CNBC
+  published: 2026-10-14
+  excerpt: Economists surveyed by Dow Jones expected respective gains of 0.6% and 3.6%.
+  verified: true
+  reason: ok
+- id: s2
+  date: 2026-10-15
+  market: kr
+  summary: 코스피가 급락해 서킷브레이커가 발동됐고 지수는 7월 말 이후 최저 수준까지 밀렸다.
+  title: KOSPI hits near 3-month low as 8% plunge triggers circuit breaker
+  url: https://finance.yahoo.com/markets/world-indices/articles/kospi-hits-near-3-month-050357728.html
+  publisher: Yahoo Finance
+  published: 2026-10-14
+  excerpt: The benchmark fell 8.2% to 5,514.96 points, hitting its weakest level since late-July.
+  verified: true
+  reason: ok
+- id: s3
+  date: 2026-10-30
+  market: us
+  summary: 10월 말 인텔과 아마존이 내놓은 실적이 기술주 중심의 증시 하락을 이끌었다.
+  title: 'Markets News, Oct. 30, 2026: Tech Sell-Off Sends Nasdaq, S&P 500 Reeling; Intel Stock Drops 30%; Bitcoin Slides, Gold Hits One-Year Low'
+  url: https://finance.yahoo.com/markets/stocks/articles/stock-market-today-nasdaq-p-123540419.html
+  publisher: Yahoo Finance
+  published: 2026-10-30
+  excerpt: Today, results from Intel (INTC) and Amazon (AMZN), released after yesterday's closing bell, dragged the market lower.
+  verified: true
+  reason: ok
+calendar:
+- id: c1
+  date: 2026-11-03
+  what: 미국 중간선거
+  title: Some investors have midterm election jitters. Here's what history shows about stocks
+  url: https://www.cnbc.com/2026/10/29/midterm-elections-stock-market-history.html
+  publisher: CNBC
+  published: 2026-10-29
+  excerpt: Although it's impossible to predict what the markets will do after the Nov. 3 elections, stocks generally have climbed after midterms, on average.
+  verified: false
+  reason: excerpt not found in the article body
+checked_at: '2026-12-03T02:44:01+00:00'

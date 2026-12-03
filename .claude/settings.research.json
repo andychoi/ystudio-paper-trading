@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch",
+      "Read(./inputs/monthly/**)",
+      "Edit(./inputs/monthly/**)"
+    ],
+    "deny": [
+      "Bash",
+      "Agent",
+      "Edit(./paper/**)",
+      "Edit(./tests/**)",
+      "Edit(./data/**)",
+      "Edit(./.claude/**)"
+    ]
+  }
+}

@@ -26,7 +26,7 @@ def briefing(tmp_path):
 def go(tmp_path, briefing, now):
     return batch.run(now=now, fetch=lambda now: {}, out_dir=tmp_path / "live", reports_dir=tmp_path / "reports",
                      briefing_dir=briefing / "research" / "monthly", push=False,
-                     log=batch.Log(tmp_path / "logs" / "run.log"))
+                     log=batch.Log(tmp_path / "logs" / "run.log"), research_fn=lambda *a, **k: None)
 
 
 def test_second_run_changes_nothing(tmp_path, briefing, chromium):
@@ -34,8 +34,8 @@ def test_second_run_changes_nothing(tmp_path, briefing, chromium):
     first = go(tmp_path, briefing, now)
     assert first["status"] == "ok" and first["month"] == "2026-11"
     changed = [p.rsplit("/", 1)[1] for p in first["publish"]["changed"]]
-    assert len(changed) == 30  # 연령마다 리포트, facts.json, 차트 SVG 2개와 PNG 2개
-    assert {f"age-portfolio-monthly-40s-2026-11-{k}.{ext}" for k in ("value", "composition")
+    assert len(changed) == 36  # 11월은 분기 점검월이라 통합 월간 1개와 연령별 분기 5개, 각각 리포트, facts.json, 차트 SVG 2개와 PNG 2개
+    assert {f"age-portfolio-quarterly-40s-2026-11-{k}.{ext}" for k in ("value", "composition")
             for ext in ("svg", "png")} <= set(changed)
     assert not [n for n in changed if n.endswith(".html")]
     head = git(briefing, "rev-parse", "HEAD")

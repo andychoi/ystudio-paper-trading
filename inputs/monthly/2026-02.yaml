@@ -1,0 +1,79 @@
+month: 2026-02
+reviewed: false
+events:
+- id: s1
+  date: 2026-02-03
+  market: us
+  summary: 앤트로픽이 코워크 제품에 새 도구를 내놓자 소프트웨어 주식이 특히 크게 떨어졌다.
+  title: Global software stocks extend losses amid fears over AI-led disruption
+  url: https://www.cnbc.com/2026/02/04/software-stocks-plunge-us-ai-disruption.html
+  publisher: CNBC
+  published: 2026-02-03
+  excerpt: '"Software stocks were especially hard hit because Anthropic rolled out new tools for its Cowork product," he said.'
+  verified: true
+  reason: ok
+- id: s2
+  date: 2026-02-13
+  market: us
+  summary: 미국 1월 소비자물가 발표가 예상보다 약하게 나오자 미국 국채 금리가 내렸다.
+  title: Treasury yields slip after slightly lighter CPI reading
+  url: https://www.cnbc.com/2026/02/13/us-treasury-yields-key-consumer-inflation-report-comes-into-focus-.html
+  publisher: CNBC
+  published: 2026-02-13
+  excerpt: U.S. Treasury yields slipped on Friday after January's delayed consumer inflation report came in lighter than expected.
+  verified: true
+  reason: ok
+- id: s3
+  date: 2026-02-20
+  market: kr
+  summary: 반도체와 방산주 강세에 힘입어 코스피가 전날에 이어 다시 사상 최고치를 기록했다.
+  title: South Korea's Kospi hits fresh high for a second straight session amid regional declines
+  url: https://www.cnbc.com/2026/02/20/asia-markets-live-japan-nikkei225-inflation-iran-tensions.html
+  publisher: CNBC
+  published: 2026-02-19
+  excerpt: South Korea's Kospi touched a record high for a second straight day on Friday, powered by a rally in chip and defense stocks.
+  verified: true
+  reason: ok
+calendar:
+- id: c1
+  date: 2026-03-06
+  what: 미국 2월 고용보고서 발표
+  title: AI disruption looms over markets with US jobs data on tap
+  url: https://finance.yahoo.com/news/ai-disruption-looms-over-markets-110632458.html
+  publisher: Reuters (Yahoo Finance)
+  published: 2026-02-27
+  excerpt: The U.S. jobs report for February, due on March 6, is expected to show an increase of 60,000 jobs, according to a Reuters poll.
+  verified: true
+  reason: ok
+- id: c2
+  date: 2026-03-17
+  what: 미국 연방공개시장위원회 정례회의
+  title: Minutes of the Federal Open Market Committee
+  url: https://www.federalreserve.gov/monetarypolicy/fomcminutes20260128.htm
+  publisher: Federal Reserve
+  published: 2026-02-18
+  excerpt: It was agreed that the next meeting of the Committee would be held on Tuesday–Wednesday, March 17–18, 2026.
+  verified: true
+  reason: ok
+views:
+- id: v1
+  side: risk_on
+  summary: 모건스탠리의 마이크 윌슨은 인공지능 투자를 근거로 미국 대형주 지수가 크게 오를 수 있다고 봤다.
+  title: Here’s where the stock market is headed in 2026, according to Wall Street’s top strategists
+  url: https://www.cnbc.com/2025/12/22/heres-where-the-stock-market-is-headed-in-2026-according-to-wall-streets-top-strategists.html
+  publisher: CNBC
+  published: 2025-12-22
+  excerpt: Morgan Stanley's Mike Wilson said the broader index can jump to 7,800 because of AI investment.
+  verified: true
+  reason: ok
+- id: v2
+  side: risk_off
+  summary: 슈왑 금융연구센터의 케빈 고든은 밸류에이션이 높고 투자심리가 과열돼 있어 조정이 오면 더 깊어질 수 있다고 경고했다.
+  title: '''Historical clock is ticking'': A global market correction may be coming, warn experts'
+  url: https://www.cnbc.com/2026/01/26/global-stocks-correction-risk-2026-valuations-geopolitics-ai-megacaps-trump.html
+  publisher: CNBC
+  published: 2026-01-25
+  excerpt: When valuations are stretched and sentiment is frothy, there is a stronger chance for pullbacks to be more severe.
+  verified: true
+  reason: ok
+checked_at: '2026-12-03T02:37:52+00:00'

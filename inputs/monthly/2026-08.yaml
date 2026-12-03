@@ -1,0 +1,89 @@
+month: 2026-08
+reviewed: false
+events:
+- id: s1
+  date: 2026-08-12
+  market: us
+  summary: 미국 7월 소비자물가가 예상 수준에 그치면서 연준이 9월 회의에서 금리를 동결할 여지가 생겼다는 평가가 나왔다.
+  title: Tepid CPI report gives the Fed more breathing room
+  url: https://www.cnbc.com/2026/08/12/tepid-cpi-report-gives-the-fed-more-breathing-room.html
+  publisher: CNBC
+  published: 2026-08-12
+  excerpt: It also gave the Fed some room to keep interest rates unchanged at their next policy meeting in September.
+  verified: true
+  reason: ok
+- id: s2
+  date: 2026-08-13
+  market: kr
+  summary: 인공지능 투자 기대가 되살아난 가운데 코스피가 장 초반 급등하며 7월 저점 이후 반등 폭을 크게 넓혔다.
+  title: South Korea's Kospi swings from bear to bull-market territory in just over a month on AI trade
+  url: https://www.cnbc.com/2026/08/13/south-korea-kospi-bull-market-sk-hynix-samsung-ai-trade.html
+  publisher: CNBC
+  published: 2026-08-13
+  excerpt: The Kospi jumped over 4% in early trade, taking its rebound from its July 30 low to roughly 23%, data from LSEG showed.
+  verified: true
+  reason: ok
+- id: s3
+  date: 2026-08-27
+  market: us
+  summary: 엔비디아의 강한 실적 전망이 인공지능 산업에 대한 낙관론을 키우면서 미국 증시가 개장과 함께 올랐다.
+  title: 'Stock market today: Dow, S&P 500, Nasdaq rally as Nvidia earnings revive AI optimism, software stocks roar back'
+  url: https://finance.yahoo.com/markets/live/stock-market-today-thursday-august-27-dow-sp-500-nasdaq-082144520.html
+  publisher: Yahoo Finance
+  published: 2026-08-27
+  excerpt: Stocks rose at the open as a strong outlook from Nvidia (NVDA) increased optimism about the artificial intelligence industry.
+  verified: true
+  reason: ok
+calendar:
+- id: c1
+  date: 2026-09-04
+  what: 미국 8월 고용보고서 발표
+  title: 'Markets News, Aug. 31, 2026: Major Stock Indexes Post Gains for August Despite Falling Monday Amid Rising Oil Prices'
+  url: https://finance.yahoo.com/markets/stocks/articles/stock-market-today-stocks-decline-104718745.html
+  publisher: Investopedia (via Yahoo Finance)
+  published: 2026-08-31
+  excerpt: We'll get a fresh look at the labor market on Friday when the August jobs report lands.
+  verified: false
+  reason: excerpt not found in the article body
+- id: c2
+  date: 2026-09-11
+  what: 미국 8월 소비자물가지수 발표
+  title: The Federal Reserve Just Released Its August Inflation Forecast, and It Could Put the FOMC on a Collision Course for Its September Meeting
+  url: https://finance.yahoo.com/economy/policy/articles/federal-just-released-august-inflation-232824554.html
+  publisher: The Motley Fool (via Yahoo Finance)
+  published: 2026-08-09
+  excerpt: The FOMC's September meeting is Sept. 15-16, meaning the committee will receive all of the July data and the August CPI, which is expected to be published on Sept. 11.
+  verified: false
+  reason: excerpt not found in the article body
+- id: c3
+  date: 2026-09-16
+  what: 미국 연준 9월 연방공개시장위원회 금리 결정 발표
+  title: September Fed decision is now a coin flip as rate hike odds increase post Warsh
+  url: https://www.cnbc.com/2026/08/28/-september-fed-decision-now-a-coin-flip-as-rate-hike-odds-increase.html
+  publisher: CNBC
+  published: 2026-08-28
+  excerpt: The Fed's rate decision is Sept. 16.
+  verified: true
+  reason: ok
+views:
+- id: v1
+  side: risk_on
+  summary: RBC 캐피털마켓의 로리 칼바시나는 미국 대표 지수 목표치를 올리며 증시가 더 오를 여지가 있다고 봤지만 순탄한 흐름은 아닐 수 있다고 경고했다.
+  title: RBC lifts S&P 500 price target, but warns that it could be a volatile ride higher
+  url: https://www.cnbc.com/2026/06/29/rbc-lifts-sp-500-price-target-but-warns-that-it-could-be-a-rocky-ride.html
+  publisher: CNBC
+  published: 2026-06-29
+  excerpt: RBC Capital Markets sees more room for the stock market to rise, but warned that it may not be a smooth ride.
+  verified: true
+  reason: ok
+- id: v2
+  side: risk_off
+  summary: 워시 연준 의장발 금리 인상 우려 속에 밀러타박의 매트 말리는 주식시장과 채권시장이 인위적 부양과 정책 지원에 너무 오래 기대 왔다며 신중론을 폈다.
+  title: Fed Chairman Kevin Warsh triggered a new problem for stocks
+  url: https://finance.yahoo.com/markets/article/fed-chairman-kevin-warsh-triggered-a-new-problem-for-stocks-120625754.html
+  publisher: Yahoo Finance
+  published: 2026-08-31
+  excerpt: The stock market and the bond market have been relying on artificial stimulus and policy support for much too long.
+  verified: false
+  reason: excerpt not found in the article body
+checked_at: '2026-12-03T02:42:37+00:00'

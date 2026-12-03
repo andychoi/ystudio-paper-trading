@@ -18,11 +18,15 @@ def main(argv=None) -> int:
     cmp_ = sub.add_parser("compare", help="세 리밸런싱 정책을 같은 구간으로 비교한다")
     cmp_.add_argument("--from", dest="start", type=dt.date.fromisoformat)
     cmp_.add_argument("--through", type=dt.date.fromisoformat)
-    rep = sub.add_parser("report", help="월간 스냅샷으로 연령별 리포트 5개를 만든다")
+    rep = sub.add_parser("report", help="통합 월간(분기 점검월이면 연령별 분기 5개 추가) 또는 백테스트 총정리")
     what = rep.add_mutually_exclusive_group(required=True)
     what.add_argument("--month", help="월간 리포트 YYYY-MM (out/live 스냅샷)")
-    what.add_argument("--backtest", help="백테스트 리포트. out/ 아래 폴더 이름(예 backtest-2025-01-01)")
+    what.add_argument("--recap", action="store_true", help="백테스트 총정리 1편(시작 월부터 라이브 직전 월까지)")
     rep.add_argument("--source", default="live", help="--month가 읽을 out/ 아래 스냅샷 폴더(live 또는 backtest-YYYY-MM-DD)")
+    res = sub.add_parser("research", help="그달 시장 사건과 다음 달 일정을 모으고 출처를 검증한다")
+    res.add_argument("--month", required=True, help="YYYY-MM")
+    res.add_argument("--verify", action="store_true", help="수집 없이 inputs/monthly/YYYY-MM.yaml만 다시 검증한다")
+    res.add_argument("--source", default="live", help="스냅샷 폴더(live 또는 backtest-YYYY-MM-DD)")
     sub.add_parser("run", help="월 배치: fetch, 재생, 전월 리포트, briefing 게시")
     args = ap.parse_args(argv)
     warnings.filterwarnings("ignore", module="yfinance")
@@ -73,10 +77,23 @@ def main(argv=None) -> int:
         from paper import batch
 
         return batch.main()
-    if args.cmd == "report":
-        from paper import report
+    if args.cmd == "research":
+        import json
 
-        paths = report.write(args.month, args.source) if args.month else report.write_backtest(args.backtest)
+        from paper import research, snapshot
+
+        if not args.verify:
+            snap = snapshot.ROOT / "out" / args.source / "snapshots" / f"{args.month}.json"
+            print(research.collect(args.month, json.loads(snap.read_text(encoding="utf-8"))).relative_to(snapshot.ROOT))
+        counts = research.verify(args.month)
+        print(f"verified={counts['verified']} rejected={counts['rejected']}")
+        for key, _, _ in research.SECTIONS:
+            for item in research.load(args.month).get(key) or []:
+                print(f"{item.get('id')} {item.get('date')} {'ok ' if item.get('verified') else 'REJ'} {item.get('url')} {item.get('reason')}")
+    if args.cmd == "report":
+        from paper import monthly, recap, report
+
+        paths = monthly.write_all(args.month, args.source) if args.month else recap.write(args.source)
         for path in paths:
             print(path.relative_to(report.ROOT))
     return 0

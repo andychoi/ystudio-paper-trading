@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
-from paper import charts, guards, report, snapshot
+from paper import charts, guards, quarterly, report, snapshot
 from paper.model import AGES, Profile
 
 MONTHS = ("2026-08", "2026-09", "2026-10", "2026-11")
@@ -52,12 +52,12 @@ def test_load_spans_start_month_through_report_month_and_needs_every_month(snap_
         charts.load(snap_dir, "2026-08", "2026-11")
 
 
-def test_report_writes_both_charts_beside_each_report_and_links_them(tmp_path, snap_dir, chromium):
-    paths = report.write("2026-11", out_dir=tmp_path / "reports", snap_path=snap_dir / "2026-11.json")
+def test_quarterly_report_writes_both_charts_beside_each_report_and_links_them(tmp_path, snap_dir, chromium):
+    paths = quarterly.write("2026-11", out_dir=tmp_path / "reports", snap_dir=snap_dir)
     for age, path in zip(AGES, paths):
         text = path.read_text(encoding="utf-8")
         links = re.findall(r"!\[([^\]]+)\]\(([^)]+)\)", text)
-        assert [target for _, target in links] == [f"age-portfolio-monthly-{age}-2026-11-{k}.svg"
+        assert [target for _, target in links] == [f"age-portfolio-quarterly-{age}-2026-11-{k}.svg"
                                                    for k in ("value", "composition")]
         for alt_text, target in links:
             assert report.AGE_LABEL[age] in alt_text and "2026년 8월 ~ 2026년 11월" in alt_text
@@ -68,14 +68,14 @@ def test_report_writes_both_charts_beside_each_report_and_links_them(tmp_path, s
             assert root.find("{http://www.w3.org/2000/svg}desc").text
             assert "가상투자" in svg and "자료:" in svg
             assert guards.problems(svg, age) == []
-        assert {p.name for p in report.outputs(path)} == {
+        assert {p.name for p in quarterly.outputs(path)} == {
             path.name, path.with_suffix(".facts.json").name,
             *(n for _, t in links for n in (t, t.removesuffix(".svg") + ".png"))}
 
 
 def test_each_chart_also_comes_as_a_png_the_size_of_its_svg(tmp_path, snap_dir, chromium):
     out = tmp_path / "reports"
-    paths = report.write("2026-11", out_dir=out, snap_path=snap_dir / "2026-11.json")
+    paths = quarterly.write("2026-11", out_dir=out, snap_dir=snap_dir)
     for path in paths:
         for k in charts.KINDS:
             svg = ET.parse(path.with_name(f"{path.stem}-{k}.svg")).getroot()
@@ -83,15 +83,15 @@ def test_each_chart_also_comes_as_a_png_the_size_of_its_svg(tmp_path, snap_dir, 
             assert data.startswith(b"\x89PNG\r\n\x1a\n")
             width, height = struct.unpack(">II", data[16:24])  # IHDR
             assert (width, height) == (int(svg.get("width")), int(svg.get("height")))
-    published = {f for p in paths for f in report.outputs(p)}
+    published = {f for p in paths for f in quarterly.outputs(p)}
     assert set((out / "2026").iterdir()) == published, "임시 .render.html이나 다른 파일이 남지 않는다"
 
 
 def test_regenerating_gives_identical_bytes(tmp_path, snap_dir, chromium):
-    a = report.write("2026-11", out_dir=tmp_path / "a", snap_path=snap_dir / "2026-11.json")
-    b = report.write("2026-11", out_dir=tmp_path / "b", snap_path=snap_dir / "2026-11.json")
+    a = quarterly.write("2026-11", out_dir=tmp_path / "a", snap_dir=snap_dir)
+    b = quarterly.write("2026-11", out_dir=tmp_path / "b", snap_dir=snap_dir)
     for pa, pb in zip(a, b):
-        for fa, fb in zip(report.outputs(pa), report.outputs(pb)):
+        for fa, fb in zip(quarterly.outputs(pa), quarterly.outputs(pb)):
             assert fa.read_bytes() == fb.read_bytes(), fa.name
 
 

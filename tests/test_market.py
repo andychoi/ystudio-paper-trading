@@ -10,6 +10,8 @@ from paper import market
 PT = ZoneInfo("America/Los_Angeles")
 SYMS = list(market.symbols())
 
+NO_RATES = lambda category, code, since: {}  # noqa: E731
+
 
 def at(y, m, d, hh, mm=0, tz=PT):
     return dt.datetime(y, m, d, hh, mm, tzinfo=tz)
@@ -109,21 +111,21 @@ def test_fetch_is_idempotent_and_keeps_only_final_bars(tmp_path):
     yf = FakeYF(closes, {"114820.KS": {dt.date(2026, 11, 27): 2921.0}})
     now = at(2026, 12, 2, 12)  # 미국 장중, 서울은 12-03 05:00
     cache = market.Cache(tmp_path)
-    first = market.fetch(now, cache=cache, gate=FakeGate(), yf=yf, naver=naver_for(closes), naver_fx=lambda since: {})
+    first = market.fetch(now, cache=cache, gate=FakeGate(), yf=yf, naver=naver_for(closes), naver_fx=lambda since: {}, rates=NO_RATES, policy=dict)
     assert first["VOO"]["last"] == dt.date(2026, 12, 1)
     assert first["114820.KS"]["last"] == dt.date(2026, 12, 2)
     assert cache.read("dividends", "114820.KS") == {dt.date(2026, 11, 27): 2921.0}
     assert not [c for c in cache.checks if c.kind == "dividend_mismatch"]
 
     again = market.Cache(tmp_path)
-    second = market.fetch(now, cache=again, gate=FakeGate(), yf=yf, naver=naver_for(closes), naver_fx=lambda since: {})
+    second = market.fetch(now, cache=again, gate=FakeGate(), yf=yf, naver=naver_for(closes), naver_fx=lambda since: {}, rates=NO_RATES, policy=dict)
     assert all(s["added"] == 0 for s in second.values())
 
 
 def test_missing_yahoo_dividend_is_flagged_by_the_naver_step(tmp_path):
     closes = fixture_closes()
     cache = market.Cache(tmp_path)
-    market.fetch(at(2026, 12, 2, 14), cache=cache, gate=FakeGate(), yf=FakeYF(closes, {}), naver=naver_for(closes), naver_fx=lambda since: {})
+    market.fetch(at(2026, 12, 2, 14), cache=cache, gate=FakeGate(), yf=FakeYF(closes, {}), naver=naver_for(closes), naver_fx=lambda since: {}, rates=NO_RATES, policy=dict)
     kinds = {(c.symbol, c.kind) for c in cache.checks}
     assert ("114820.KS", "dividend_mismatch") in kinds
 
@@ -185,7 +187,7 @@ def test_kr_closes_are_cross_checked_on_every_day_since_the_last_dividend_step(t
 
     cache = market.Cache(tmp_path)
     market.fetch(at(2026, 12, 2, 14), cache=cache, gate=FakeGate(), yf=FakeYF(closes, {}), naver=naver,
-                 naver_fx=lambda since: {})
+                 naver_fx=lambda since: {}, rates=NO_RATES, policy=dict)
     got = [(c.date, c.symbol) for c in cache.checks if c.kind == "close_mismatch"]
     assert got == [(dt.date(2026, 11, 26), "069500.KS")]  # 예전에는 마지막 날(12-02)만 대조해서 놓쳤다
 
@@ -206,3 +208,22 @@ def test_naver_fx_pages_back_to_the_window_start(monkeypatch):
     monkeypatch.setattr("urllib.request.urlopen", fake_open)
     got = market.download_naver_fx(dt.date(2026, 10, 25))
     assert pages == [1, 2, 3, 4] and min(got) <= dt.date(2026, 10, 25)
+
+
+def test_rates_are_cached_for_the_quarterly_premise_check_and_failures_do_not_block(tmp_path):
+    cache = market.Cache(tmp_path)
+    now = at(2026, 12, 2, 14)
+    bond = {dt.date(2026, 11, 30): 3.672, dt.date(2026, 12, 2): 3.733}  # 12-02 값은 아직 확정 전이다
+    policy = {"KROCRT=ECIX": {dt.date(2026, 11, 26): 3.25, dt.date(2026, 11, 25): 3.0}}
+    out = market._fetch_rates(cache, lambda c, code, since: bond, lambda: policy, now)
+    assert cache.read("rates", market.KR3Y) == {dt.date(2026, 11, 30): 3.672}
+    bok = cache.read("rates", "KROCRT=ECIX")
+    assert market.rate_on(bok, dt.date(2026, 11, 30)) == (dt.date(2026, 11, 26), 3.25)
+    assert market.rate_on(bok, dt.date(2026, 11, 25)) == (dt.date(2026, 11, 25), 3.0)
+    assert market.rate_on(bok, dt.date(2026, 11, 1)) is None  # 기록 전 날짜는 모른다고 한다
+    assert out[market.KR3Y]["added"] == 1
+
+    def down(*a):
+        raise OSError("naver down")
+    market._fetch_rates(cache, down, down, now)
+    assert {c.kind for c in cache.checks} == {"rates_unavailable"}

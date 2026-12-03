@@ -1,0 +1,68 @@
+month: 2026-06
+reviewed: false
+events:
+- id: s1
+  date: 2026-06-05
+  market: us
+  summary: 미국 고용보고서에서 비농업 일자리 증가가 예상을 크게 웃돌았고 실업률은 예상대로 변함이 없었다.
+  title: U.S. payrolls rose by 172,000 in May, much more than expected; unemployment at 4.3%
+  url: https://www.cnbc.com/2026/06/05/jobs-report-may-2026.html
+  publisher: CNBC
+  published: 2026-06-05
+  excerpt: The unemployment rate held steady at 4.3%, as expected.
+  verified: true
+  reason: ok
+- id: s2
+  date: 2026-06-08
+  market: kr
+  summary: 미국 고용 지표 호조로 연준 금리 인상 우려가 커지자 기술주 중심의 매도가 쏟아지며 코스피가 급락했다.
+  title: South Korea's KOSPI craters over 8% as Fed fears spark tech rout
+  url: https://finance.yahoo.com/markets/world-indices/articles/south-koreas-kospi-craters-nearly-063203838.html
+  publisher: Reuters (Yahoo Finance)
+  published: 2026-06-08
+  excerpt: The KOSPI fell 8.3% to close at 7,484.41, marking its biggest daily fall since March 4.
+  verified: true
+  reason: ok
+- id: s3
+  date: 2026-06-17
+  market: us
+  summary: 연준이 만장일치로 기준금리를 동결하고 성명에서 금리 인하 쪽으로 기울었던 표현을 뺐다.
+  title: Fed holds rates steady, pares down statement to remove cutting bias
+  url: https://www.cnbc.com/2026/06/17/fed-interest-rate-decision-june-2026.html
+  publisher: CNBC
+  published: 2026-06-17
+  excerpt: The Federal Open Market Committee voted unanimously to keep its benchmark overnight borrowing rate anchored in a range of 3.5%-3.75%.
+  verified: true
+  reason: ok
+calendar:
+- id: c1
+  date: 2026-07-02
+  what: 미국 6월 고용보고서 발표
+  title: Looking Forward to Holiday-Shortened 'Jobs Week'
+  url: https://finance.yahoo.com/economy/articles/looking-forward-holiday-shortened-jobs-142300132.html
+  publisher: Zacks Investment Research (Yahoo Finance)
+  published: 2026-06-29
+  excerpt: On Thursday, the final day of trading for the week with Friday off, we expect both the normal Weekly Jobless Claims reports and non-farm payrolls from the U.S. Bureau of Labor Statistics (BLS).
+  verified: true
+  reason: ok
+- id: c2
+  date: 2026-07-29
+  what: 미국 연준 7월 FOMC 금리 결정
+  title: Federal Open Market Committee announces its tentative meeting schedule for 2025 and 2026
+  url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20240809a.htm
+  publisher: Federal Reserve Board
+  published: 2024-08-09
+  excerpt: Tuesday, July 28, and Wednesday, July 29
+  verified: true
+  reason: ok
+- id: c3
+  date: 2026-07-30
+  what: 미국 6월 개인소득·지출 발표
+  title: Personal Income and Outlays, May 2026
+  url: https://www.bea.gov/news/2026/personal-income-and-outlays-may-2026
+  publisher: U.S. Bureau of Economic Analysis
+  published: 2026-06-25
+  excerpt: 'Next release: July 30, 2026, at 8:30 a.m. EDT'
+  verified: true
+  reason: ok
+checked_at: '2026-12-03T02:39:09+00:00'

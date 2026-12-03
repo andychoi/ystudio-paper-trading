@@ -1,0 +1,2362 @@
+[
+ {
+  "id": "art.age20.as_of",
+  "label": "평가 기준일(확정 종가)",
+  "value": "2025-11-28",
+  "unit": "date",
+  "display": "2025년 11월 28일",
+  "as_of": "2025-11-28",
+  "basis": "분기 점검월 마지막 거래일",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.q_krw",
+  "label": "보수안 분기 수익률(원화)",
+  "value": 10.27,
+  "unit": "%",
+  "display": "+10.27%",
+  "as_of": "2025-11-28",
+  "basis": "월별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.q_usd",
+  "label": "보수안 분기 수익률(달러)",
+  "value": 4.34,
+  "unit": "%",
+  "display": "+4.34%",
+  "as_of": "2025-11-28",
+  "basis": "월별 달러 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.value",
+  "label": "보수안 평가액",
+  "value": 53401100,
+  "unit": "원",
+  "display": "5,340만원",
+  "as_of": "2025-11-28",
+  "basis": "분기말 종가 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.gain",
+  "label": "보수안 원금 대비 손익",
+  "value": 8101100,
+  "unit": "원",
+  "display": "+810만원",
+  "as_of": "2025-11-28",
+  "basis": "평가액 − 누적 불입",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.q_krw",
+  "label": "중립안 분기 수익률(원화)",
+  "value": 11.82,
+  "unit": "%",
+  "display": "+11.82%",
+  "as_of": "2025-11-28",
+  "basis": "월별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.q_usd",
+  "label": "중립안 분기 수익률(달러)",
+  "value": 5.81,
+  "unit": "%",
+  "display": "+5.81%",
+  "as_of": "2025-11-28",
+  "basis": "월별 달러 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.value",
+  "label": "중립안 평가액",
+  "value": 54784469,
+  "unit": "원",
+  "display": "5,478만원",
+  "as_of": "2025-11-28",
+  "basis": "분기말 종가 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.gain",
+  "label": "중립안 원금 대비 손익",
+  "value": 9484469,
+  "unit": "원",
+  "display": "+948만원",
+  "as_of": "2025-11-28",
+  "basis": "평가액 − 누적 불입",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.q_krw",
+  "label": "공격안 분기 수익률(원화)",
+  "value": 12.31,
+  "unit": "%",
+  "display": "+12.31%",
+  "as_of": "2025-11-28",
+  "basis": "월별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.q_usd",
+  "label": "공격안 분기 수익률(달러)",
+  "value": 6.28,
+  "unit": "%",
+  "display": "+6.28%",
+  "as_of": "2025-11-28",
+  "basis": "월별 달러 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.value",
+  "label": "공격안 평가액",
+  "value": 55109061,
+  "unit": "원",
+  "display": "5,511만원",
+  "as_of": "2025-11-28",
+  "basis": "분기말 종가 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.gain",
+  "label": "공격안 원금 대비 손익",
+  "value": 9809061,
+  "unit": "원",
+  "display": "+981만원",
+  "as_of": "2025-11-28",
+  "basis": "평가액 − 누적 불입",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.bench.sp500_krw.q",
+  "label": "S&P 500 원화 환산 분기 수익률",
+  "value": 12.24,
+  "unit": "%",
+  "display": "+12.24%",
+  "as_of": "2025-11-28",
+  "basis": "같은 엔진, 월별 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.bench.kr_baseline.q",
+  "label": "원화 기준선(개인투자용 국채) 분기 수익률",
+  "value": 1.17,
+  "unit": "%",
+  "display": "+1.17%",
+  "as_of": "2025-11-28",
+  "basis": "같은 엔진, 월별 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.q_fx_open",
+  "label": "분기 시작 전월말 원/달러",
+  "value": 1391.5,
+  "unit": "원",
+  "display": "1,391.5원",
+  "as_of": "2025-11-28",
+  "basis": "네이버 원/달러 종가",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.q_fx_close",
+  "label": "분기말 원/달러",
+  "value": 1470.5,
+  "unit": "원",
+  "display": "1,470.5원",
+  "as_of": "2025-11-28",
+  "basis": "네이버 원/달러 종가",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.q_fx_change",
+  "label": "분기 원/달러 변화율",
+  "value": 5.68,
+  "unit": "%",
+  "display": "+5.68%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 ÷ 분기 시작 전월말 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.q_fx_gap",
+  "label": "보수안 분기 원화 − 달러 수익률",
+  "value": 5.92,
+  "unit": "%p",
+  "display": "+5.92%p",
+  "as_of": "2025-11-28",
+  "basis": "분기 원화 TWR − 달러 TWR",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.usd_exposure",
+  "label": "보수안 달러 노출 비중",
+  "value": 60.6,
+  "unit": "%",
+  "display": "60.6%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 기준",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.q_fx_gap",
+  "label": "중립안 분기 원화 − 달러 수익률",
+  "value": 6.01,
+  "unit": "%p",
+  "display": "+6.01%p",
+  "as_of": "2025-11-28",
+  "basis": "분기 원화 TWR − 달러 TWR",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.usd_exposure",
+  "label": "중립안 달러 노출 비중",
+  "value": 62.3,
+  "unit": "%",
+  "display": "62.3%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 기준",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.q_fx_gap",
+  "label": "공격안 분기 원화 − 달러 수익률",
+  "value": 6.03,
+  "unit": "%p",
+  "display": "+6.03%p",
+  "as_of": "2025-11-28",
+  "basis": "분기 원화 TWR − 달러 TWR",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.usd_exposure",
+  "label": "공격안 달러 노출 비중",
+  "value": 65.8,
+  "unit": "%",
+  "display": "65.8%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 기준",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.q_pnl.us_large",
+  "label": "보수안 VOO (S&P 500) 분기 손익",
+  "value": 2635935,
+  "unit": "원",
+  "display": "+264만원",
+  "as_of": "2025-11-28",
+  "basis": "월별 행 손익 합",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.q_pnl.us_large",
+  "label": "중립안 VOO (S&P 500) 분기 손익",
+  "value": 2680606,
+  "unit": "원",
+  "display": "+268만원",
+  "as_of": "2025-11-28",
+  "basis": "월별 행 손익 합",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.q_pnl.us_large",
+  "label": "공격안 VOO (S&P 500) 분기 손익",
+  "value": 2861883,
+  "unit": "원",
+  "display": "+286만원",
+  "as_of": "2025-11-28",
+  "basis": "월별 행 손익 합",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.q_pnl.intl_equity",
+  "label": "보수안 VXUS (선진+신흥) 분기 손익",
+  "value": 1095951,
+  "unit": "원",
+  "display": "+110만원",
+  "as_of": "2025-11-28",
+  "basis": "월별 행 손익 합",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.q_pnl.intl_equity",
+  "label": "중립안 VXUS (선진+신흥) 분기 손익",
+  "value": 1393388,
+  "unit": "원",
+  "display": "+139만원",
+  "as_of": "2025-11-28",
+  "basis": "월별 행 손익 합",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.q_pnl.intl_equity",
+  "label": "공격안 VXUS (선진+신흥) 분기 손익",
+  "value": 1390025,
+  "unit": "원",
+  "display": "+139만원",
+  "as_of": "2025-11-28",
+  "basis": "월별 행 손익 합",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.q_pnl.kr_equity",
+  "label": "보수안 KODEX 200 (069500) 분기 손익",
+  "value": 726141,
+  "unit": "원",
+  "display": "+726,141원",
+  "as_of": "2025-11-28",
+  "basis": "월별 행 손익 합",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.q_pnl.kr_equity",
+  "label": "중립안 KODEX 200 (069500) 분기 손익",
+  "value": 732588,
+  "unit": "원",
+  "display": "+732,588원",
+  "as_of": "2025-11-28",
+  "basis": "월별 행 손익 합",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.q_pnl.kr_equity",
+  "label": "공격안 KODEX 200 (069500) 분기 손익",
+  "value": 706353,
+  "unit": "원",
+  "display": "+706,353원",
+  "as_of": "2025-11-28",
+  "basis": "월별 행 손익 합",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.q_pnl.us_growth",
+  "label": "중립안 QQQM (나스닥100) 분기 손익",
+  "value": 717212,
+  "unit": "원",
+  "display": "+717,212원",
+  "as_of": "2025-11-28",
+  "basis": "월별 행 손익 합",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.q_pnl.us_growth",
+  "label": "공격안 QQQM (나스닥100) 분기 손익",
+  "value": 864581,
+  "unit": "원",
+  "display": "+864,581원",
+  "as_of": "2025-11-28",
+  "basis": "월별 행 손익 합",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.q_pnl.us_dividend",
+  "label": "보수안 SCHD 분기 손익",
+  "value": 280813,
+  "unit": "원",
+  "display": "+280,813원",
+  "as_of": "2025-11-28",
+  "basis": "월별 행 손익 합",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.q_pnl.us_dividend",
+  "label": "중립안 SCHD 분기 손익",
+  "value": 144272,
+  "unit": "원",
+  "display": "+144,272원",
+  "as_of": "2025-11-28",
+  "basis": "월별 행 손익 합",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.q_pnl.us_dividend",
+  "label": "공격안 SCHD 분기 손익",
+  "value": 136164,
+  "unit": "원",
+  "display": "+136,164원",
+  "as_of": "2025-11-28",
+  "basis": "월별 행 손익 합",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.q_pnl.us_treasury",
+  "label": "보수안 VGIT (미 중기국채) 분기 손익",
+  "value": 176461,
+  "unit": "원",
+  "display": "+176,461원",
+  "as_of": "2025-11-28",
+  "basis": "월별 행 손익 합",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.q_pnl.us_treasury",
+  "label": "중립안 VGIT (미 중기국채) 분기 손익",
+  "value": 71987,
+  "unit": "원",
+  "display": "+71,987원",
+  "as_of": "2025-11-28",
+  "basis": "월별 행 손익 합",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.q_pnl.us_treasury",
+  "label": "공격안 VGIT (미 중기국채) 분기 손익",
+  "value": 35846,
+  "unit": "원",
+  "display": "+35,846원",
+  "as_of": "2025-11-28",
+  "basis": "월별 행 손익 합",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.q_pnl.kr_retail_bond",
+  "label": "보수안 개인투자용 국채 10년 분기 손익",
+  "value": 34572,
+  "unit": "원",
+  "display": "+34,572원",
+  "as_of": "2025-11-28",
+  "basis": "월별 행 손익 합",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.q_pnl.kr_retail_bond",
+  "label": "중립안 개인투자용 국채 10년 분기 손익",
+  "value": 17590,
+  "unit": "원",
+  "display": "+17,590원",
+  "as_of": "2025-11-28",
+  "basis": "월별 행 손익 합",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.q_pnl.kr_retail_bond",
+  "label": "공격안 개인투자용 국채 10년 분기 손익",
+  "value": 5813,
+  "unit": "원",
+  "display": "+5,813원",
+  "as_of": "2025-11-28",
+  "basis": "월별 행 손익 합",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.class_target.equity",
+  "label": "보수안 주식 목표",
+  "value": 80.0,
+  "unit": "%",
+  "display": "80.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표 집계",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.class_actual.equity",
+  "label": "보수안 주식 분기말",
+  "value": 80.4,
+  "unit": "%",
+  "display": "80.4%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 집계",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.class_target.equity",
+  "label": "중립안 주식 목표",
+  "value": 90.0,
+  "unit": "%",
+  "display": "90.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표 집계",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.class_actual.equity",
+  "label": "중립안 주식 분기말",
+  "value": 90.2,
+  "unit": "%",
+  "display": "90.2%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 집계",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.class_target.equity",
+  "label": "공격안 주식 목표",
+  "value": 95.0,
+  "unit": "%",
+  "display": "95.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표 집계",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.class_actual.equity",
+  "label": "공격안 주식 분기말",
+  "value": 95.3,
+  "unit": "%",
+  "display": "95.3%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 집계",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.class_target.bond",
+  "label": "보수안 채권 목표",
+  "value": 15.0,
+  "unit": "%",
+  "display": "15.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표 집계",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.class_actual.bond",
+  "label": "보수안 채권 분기말",
+  "value": 14.7,
+  "unit": "%",
+  "display": "14.7%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 집계",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.class_target.bond",
+  "label": "중립안 채권 목표",
+  "value": 7.0,
+  "unit": "%",
+  "display": "7.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표 집계",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.class_actual.bond",
+  "label": "중립안 채권 분기말",
+  "value": 6.9,
+  "unit": "%",
+  "display": "6.9%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 집계",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.class_target.bond",
+  "label": "공격안 채권 목표",
+  "value": 3.0,
+  "unit": "%",
+  "display": "3.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표 집계",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.class_actual.bond",
+  "label": "공격안 채권 분기말",
+  "value": 2.8,
+  "unit": "%",
+  "display": "2.8%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 집계",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.class_target.cash",
+  "label": "보수안 현금 목표",
+  "value": 5.0,
+  "unit": "%",
+  "display": "5.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표 집계",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.class_actual.cash",
+  "label": "보수안 현금 분기말",
+  "value": 4.9,
+  "unit": "%",
+  "display": "4.9%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 집계",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.class_target.cash",
+  "label": "중립안 현금 목표",
+  "value": 3.0,
+  "unit": "%",
+  "display": "3.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표 집계",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.class_actual.cash",
+  "label": "중립안 현금 분기말",
+  "value": 2.9,
+  "unit": "%",
+  "display": "2.9%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 집계",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.class_target.cash",
+  "label": "공격안 현금 목표",
+  "value": 2.0,
+  "unit": "%",
+  "display": "2.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표 집계",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.class_actual.cash",
+  "label": "공격안 현금 분기말",
+  "value": 1.9,
+  "unit": "%",
+  "display": "1.9%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 집계",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.class_target.usd_exposure",
+  "label": "보수안 달러 노출 목표",
+  "value": 60.0,
+  "unit": "%",
+  "display": "60.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표 집계",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.class_actual.usd_exposure",
+  "label": "보수안 달러 노출 분기말",
+  "value": 60.6,
+  "unit": "%",
+  "display": "60.6%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 집계",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.class_target.usd_exposure",
+  "label": "중립안 달러 노출 목표",
+  "value": 62.0,
+  "unit": "%",
+  "display": "62.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표 집계",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.class_actual.usd_exposure",
+  "label": "중립안 달러 노출 분기말",
+  "value": 62.3,
+  "unit": "%",
+  "display": "62.3%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 집계",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.class_target.usd_exposure",
+  "label": "공격안 달러 노출 목표",
+  "value": 66.0,
+  "unit": "%",
+  "display": "66.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표 집계",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.class_actual.usd_exposure",
+  "label": "공격안 달러 노출 분기말",
+  "value": 65.8,
+  "unit": "%",
+  "display": "65.8%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 집계",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.equity_gap_max",
+  "label": "주식 비중 목표 대비 최대 이탈(3안)",
+  "value": 0.37,
+  "unit": "%p",
+  "display": "0.37%p",
+  "as_of": "2025-11-28",
+  "basis": "자산군 집계 분기말 − 목표",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.q_rebalances",
+  "label": "분기 중 실행한 리밸런싱(3안 합)",
+  "value": 5,
+  "unit": "count",
+  "display": "5회",
+  "as_of": "2025-11-28",
+  "basis": "분기 석 달 실행 이벤트 수",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.policy.daily_5_25_plus_quarterly.twr",
+  "label": "보수안 매일 5/25 + 분기 점검(기본) 순수익률",
+  "value": 18.13,
+  "unit": "%",
+  "display": "+18.13%",
+  "as_of": "2025-11-28",
+  "basis": "같은 구간·같은 엔진, 비용·세금 차감 후",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.policy.daily_5_25_plus_quarterly.turnover",
+  "label": "보수안 매일 5/25 + 분기 점검(기본) 매도 회전율",
+  "value": 3.46,
+  "unit": "%",
+  "display": "3.46%",
+  "as_of": "2025-11-28",
+  "basis": "매도 금액 ÷ 평균 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.policy.daily_5_25_plus_quarterly.max_drift",
+  "label": "보수안 매일 5/25 + 분기 점검(기본) 최대 이탈",
+  "value": 1.98,
+  "unit": "%p",
+  "display": "1.98%p",
+  "as_of": "2025-11-28",
+  "basis": "일별 행 비중 − 목표 최대",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.policy.daily_5_25_plus_quarterly.rebalances",
+  "label": "보수안 매일 5/25 + 분기 점검(기본) 리밸런싱 횟수",
+  "value": 4,
+  "unit": "count",
+  "display": "4회",
+  "as_of": "2025-11-28",
+  "basis": "실행 횟수",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.policy.monthly_flat_5.twr",
+  "label": "보수안 월간 일괄 ±5%p 순수익률",
+  "value": 18.42,
+  "unit": "%",
+  "display": "+18.42%",
+  "as_of": "2025-11-28",
+  "basis": "같은 구간·같은 엔진, 비용·세금 차감 후",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.policy.monthly_flat_5.turnover",
+  "label": "보수안 월간 일괄 ±5%p 매도 회전율",
+  "value": 0.0,
+  "unit": "%",
+  "display": "0.00%",
+  "as_of": "2025-11-28",
+  "basis": "매도 금액 ÷ 평균 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.policy.monthly_flat_5.max_drift",
+  "label": "보수안 월간 일괄 ±5%p 최대 이탈",
+  "value": 2.86,
+  "unit": "%p",
+  "display": "2.86%p",
+  "as_of": "2025-11-28",
+  "basis": "일별 행 비중 − 목표 최대",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.policy.monthly_flat_5.rebalances",
+  "label": "보수안 월간 일괄 ±5%p 리밸런싱 횟수",
+  "value": 0,
+  "unit": "count",
+  "display": "0회",
+  "as_of": "2025-11-28",
+  "basis": "실행 횟수",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.policy.quarterly_fixed.twr",
+  "label": "보수안 분기 고정 순수익률",
+  "value": 18.03,
+  "unit": "%",
+  "display": "+18.03%",
+  "as_of": "2025-11-28",
+  "basis": "같은 구간·같은 엔진, 비용·세금 차감 후",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.policy.quarterly_fixed.turnover",
+  "label": "보수안 분기 고정 매도 회전율",
+  "value": 2.06,
+  "unit": "%",
+  "display": "2.06%",
+  "as_of": "2025-11-28",
+  "basis": "매도 금액 ÷ 평균 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.policy.quarterly_fixed.max_drift",
+  "label": "보수안 분기 고정 최대 이탈",
+  "value": 1.98,
+  "unit": "%p",
+  "display": "1.98%p",
+  "as_of": "2025-11-28",
+  "basis": "일별 행 비중 − 목표 최대",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.policy.quarterly_fixed.rebalances",
+  "label": "보수안 분기 고정 리밸런싱 횟수",
+  "value": 3,
+  "unit": "count",
+  "display": "3회",
+  "as_of": "2025-11-28",
+  "basis": "실행 횟수",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.policy.daily_5_25_plus_quarterly.twr",
+  "label": "중립안 매일 5/25 + 분기 점검(기본) 순수익률",
+  "value": 21.24,
+  "unit": "%",
+  "display": "+21.24%",
+  "as_of": "2025-11-28",
+  "basis": "같은 구간·같은 엔진, 비용·세금 차감 후",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.policy.daily_5_25_plus_quarterly.turnover",
+  "label": "중립안 매일 5/25 + 분기 점검(기본) 매도 회전율",
+  "value": 3.76,
+  "unit": "%",
+  "display": "3.76%",
+  "as_of": "2025-11-28",
+  "basis": "매도 금액 ÷ 평균 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.policy.daily_5_25_plus_quarterly.max_drift",
+  "label": "중립안 매일 5/25 + 분기 점검(기본) 최대 이탈",
+  "value": 1.74,
+  "unit": "%p",
+  "display": "1.74%p",
+  "as_of": "2025-11-28",
+  "basis": "일별 행 비중 − 목표 최대",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.policy.daily_5_25_plus_quarterly.rebalances",
+  "label": "중립안 매일 5/25 + 분기 점검(기본) 리밸런싱 횟수",
+  "value": 4,
+  "unit": "count",
+  "display": "4회",
+  "as_of": "2025-11-28",
+  "basis": "실행 횟수",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.policy.monthly_flat_5.twr",
+  "label": "중립안 월간 일괄 ±5%p 순수익률",
+  "value": 21.47,
+  "unit": "%",
+  "display": "+21.47%",
+  "as_of": "2025-11-28",
+  "basis": "같은 구간·같은 엔진, 비용·세금 차감 후",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.policy.monthly_flat_5.turnover",
+  "label": "중립안 월간 일괄 ±5%p 매도 회전율",
+  "value": 0.0,
+  "unit": "%",
+  "display": "0.00%",
+  "as_of": "2025-11-28",
+  "basis": "매도 금액 ÷ 평균 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.policy.monthly_flat_5.max_drift",
+  "label": "중립안 월간 일괄 ±5%p 최대 이탈",
+  "value": 2.63,
+  "unit": "%p",
+  "display": "2.63%p",
+  "as_of": "2025-11-28",
+  "basis": "일별 행 비중 − 목표 최대",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.policy.monthly_flat_5.rebalances",
+  "label": "중립안 월간 일괄 ±5%p 리밸런싱 횟수",
+  "value": 0,
+  "unit": "count",
+  "display": "0회",
+  "as_of": "2025-11-28",
+  "basis": "실행 횟수",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.policy.quarterly_fixed.twr",
+  "label": "중립안 분기 고정 순수익률",
+  "value": 21.14,
+  "unit": "%",
+  "display": "+21.14%",
+  "as_of": "2025-11-28",
+  "basis": "같은 구간·같은 엔진, 비용·세금 차감 후",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.policy.quarterly_fixed.turnover",
+  "label": "중립안 분기 고정 매도 회전율",
+  "value": 2.18,
+  "unit": "%",
+  "display": "2.18%",
+  "as_of": "2025-11-28",
+  "basis": "매도 금액 ÷ 평균 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.policy.quarterly_fixed.max_drift",
+  "label": "중립안 분기 고정 최대 이탈",
+  "value": 1.74,
+  "unit": "%p",
+  "display": "1.74%p",
+  "as_of": "2025-11-28",
+  "basis": "일별 행 비중 − 목표 최대",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.policy.quarterly_fixed.rebalances",
+  "label": "중립안 분기 고정 리밸런싱 횟수",
+  "value": 3,
+  "unit": "count",
+  "display": "3회",
+  "as_of": "2025-11-28",
+  "basis": "실행 횟수",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.policy.daily_5_25_plus_quarterly.twr",
+  "label": "공격안 매일 5/25 + 분기 점검(기본) 순수익률",
+  "value": 21.95,
+  "unit": "%",
+  "display": "+21.95%",
+  "as_of": "2025-11-28",
+  "basis": "같은 구간·같은 엔진, 비용·세금 차감 후",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.policy.daily_5_25_plus_quarterly.turnover",
+  "label": "공격안 매일 5/25 + 분기 점검(기본) 매도 회전율",
+  "value": 2.23,
+  "unit": "%",
+  "display": "2.23%",
+  "as_of": "2025-11-28",
+  "basis": "매도 금액 ÷ 평균 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.policy.daily_5_25_plus_quarterly.max_drift",
+  "label": "공격안 매일 5/25 + 분기 점검(기본) 최대 이탈",
+  "value": 1.57,
+  "unit": "%p",
+  "display": "1.57%p",
+  "as_of": "2025-11-28",
+  "basis": "일별 행 비중 − 목표 최대",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.policy.daily_5_25_plus_quarterly.rebalances",
+  "label": "공격안 매일 5/25 + 분기 점검(기본) 리밸런싱 횟수",
+  "value": 3,
+  "unit": "count",
+  "display": "3회",
+  "as_of": "2025-11-28",
+  "basis": "실행 횟수",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.policy.monthly_flat_5.twr",
+  "label": "공격안 월간 일괄 ±5%p 순수익률",
+  "value": 22.26,
+  "unit": "%",
+  "display": "+22.26%",
+  "as_of": "2025-11-28",
+  "basis": "같은 구간·같은 엔진, 비용·세금 차감 후",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.policy.monthly_flat_5.turnover",
+  "label": "공격안 월간 일괄 ±5%p 매도 회전율",
+  "value": 0.0,
+  "unit": "%",
+  "display": "0.00%",
+  "as_of": "2025-11-28",
+  "basis": "매도 금액 ÷ 평균 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.policy.monthly_flat_5.max_drift",
+  "label": "공격안 월간 일괄 ±5%p 최대 이탈",
+  "value": 2.49,
+  "unit": "%p",
+  "display": "2.49%p",
+  "as_of": "2025-11-28",
+  "basis": "일별 행 비중 − 목표 최대",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.policy.monthly_flat_5.rebalances",
+  "label": "공격안 월간 일괄 ±5%p 리밸런싱 횟수",
+  "value": 0,
+  "unit": "count",
+  "display": "0회",
+  "as_of": "2025-11-28",
+  "basis": "실행 횟수",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.policy.quarterly_fixed.twr",
+  "label": "공격안 분기 고정 순수익률",
+  "value": 21.95,
+  "unit": "%",
+  "display": "+21.95%",
+  "as_of": "2025-11-28",
+  "basis": "같은 구간·같은 엔진, 비용·세금 차감 후",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.policy.quarterly_fixed.turnover",
+  "label": "공격안 분기 고정 매도 회전율",
+  "value": 2.23,
+  "unit": "%",
+  "display": "2.23%",
+  "as_of": "2025-11-28",
+  "basis": "매도 금액 ÷ 평균 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.policy.quarterly_fixed.max_drift",
+  "label": "공격안 분기 고정 최대 이탈",
+  "value": 1.57,
+  "unit": "%p",
+  "display": "1.57%p",
+  "as_of": "2025-11-28",
+  "basis": "일별 행 비중 − 목표 최대",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.policy.quarterly_fixed.rebalances",
+  "label": "공격안 분기 고정 리밸런싱 횟수",
+  "value": 3,
+  "unit": "count",
+  "display": "3회",
+  "as_of": "2025-11-28",
+  "basis": "실행 횟수",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.premise.kr3y.now",
+  "label": "한국 국채 3년 금리 분기말",
+  "value": 3.0,
+  "unit": "%",
+  "display": "3.00%",
+  "as_of": "2025-11-28",
+  "basis": "네이버 한국 국채 3년 일별 종가",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.premise.kr3y.start",
+  "label": "한국 국채 3년 금리 분기 초",
+  "value": 2.42,
+  "unit": "%",
+  "display": "2.42%",
+  "as_of": "2025-11-28",
+  "basis": "네이버 한국 국채 3년 일별 종가",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.premise.kr3y.change",
+  "label": "한국 국채 3년 금리 분기 변화",
+  "value": 0.57,
+  "unit": "%p",
+  "display": "+0.57%p",
+  "as_of": "2025-11-28",
+  "basis": "분기말 − 분기 초",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.premise.tnx.start",
+  "label": "미국 10년물 금리 분기 초",
+  "value": 4.23,
+  "unit": "%",
+  "display": "4.23%",
+  "as_of": "2025-11-28",
+  "basis": "Yahoo ^TNX",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.premise.tnx.now",
+  "label": "미국 10년물 금리 분기말",
+  "value": 4.02,
+  "unit": "%",
+  "display": "4.02%",
+  "as_of": "2025-11-28",
+  "basis": "Yahoo ^TNX",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.premise.tnx.change",
+  "label": "미국 10년물 금리 분기 변화",
+  "value": -0.21,
+  "unit": "%p",
+  "display": "-0.21%p",
+  "as_of": "2025-11-28",
+  "basis": "분기말 − 분기 초",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.premise.fx.low",
+  "label": "분기 원/달러 최저",
+  "value": 1379.8,
+  "unit": "원",
+  "display": "1,379.8원",
+  "as_of": "2025-11-28",
+  "basis": "네이버 원/달러 일별 종가",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.premise.fx.high",
+  "label": "분기 원/달러 최고",
+  "value": 1475.2,
+  "unit": "원",
+  "display": "1,475.2원",
+  "as_of": "2025-11-28",
+  "basis": "네이버 원/달러 일별 종가",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.rebal_sell.us_dividend",
+  "label": "보수안 분기 점검 매도 추정 SCHD",
+  "value": 192739,
+  "unit": "원",
+  "display": "192,739원",
+  "as_of": "2025-11-28",
+  "basis": "엔진 리밸런싱 목표 금액 − 분기말 행 평가액(실행일 가격 전 추정)",
+  "verdict": "⚠️"
+ },
+ {
+  "id": "art.age20.conservative.rebal_buy.kr_equity",
+  "label": "보수안 분기 점검 매수 추정 KODEX 200 (069500)",
+  "value": 183945,
+  "unit": "원",
+  "display": "183,945원",
+  "as_of": "2025-11-28",
+  "basis": "엔진 리밸런싱 목표 금액 − 분기말 행 평가액(실행일 가격 전 추정)",
+  "verdict": "⚠️"
+ },
+ {
+  "id": "art.age20.moderate.rebal_sell.us_large",
+  "label": "중립안 분기 점검 매도 추정 VOO (S&P 500)",
+  "value": 127723,
+  "unit": "원",
+  "display": "127,723원",
+  "as_of": "2025-11-28",
+  "basis": "엔진 리밸런싱 목표 금액 − 분기말 행 평가액(실행일 가격 전 추정)",
+  "verdict": "⚠️"
+ },
+ {
+  "id": "art.age20.moderate.rebal_buy.kr_equity",
+  "label": "중립안 분기 점검 매수 추정 KODEX 200 (069500)",
+  "value": 187872,
+  "unit": "원",
+  "display": "187,872원",
+  "as_of": "2025-11-28",
+  "basis": "엔진 리밸런싱 목표 금액 − 분기말 행 평가액(실행일 가격 전 추정)",
+  "verdict": "⚠️"
+ },
+ {
+  "id": "art.age20.aggressive.rebal_sell.kr_equity",
+  "label": "공격안 분기 점검 매도 추정 KODEX 200 (069500)",
+  "value": 377035,
+  "unit": "원",
+  "display": "377,035원",
+  "as_of": "2025-11-28",
+  "basis": "엔진 리밸런싱 목표 금액 − 분기말 행 평가액(실행일 가격 전 추정)",
+  "verdict": "⚠️"
+ },
+ {
+  "id": "art.age20.aggressive.rebal_buy.intl_equity",
+  "label": "공격안 분기 점검 매수 추정 VXUS (선진+신흥)",
+  "value": 137972,
+  "unit": "원",
+  "display": "137,972원",
+  "as_of": "2025-11-28",
+  "basis": "엔진 리밸런싱 목표 금액 − 분기말 행 평가액(실행일 가격 전 추정)",
+  "verdict": "⚠️"
+ },
+ {
+  "id": "art.age20.next_review",
+  "label": "다음 분기 점검 평가일(월말)",
+  "value": "2026-02-27",
+  "unit": "date",
+  "display": "2026년 2월 27일",
+  "as_of": "2025-11-28",
+  "basis": "분기 점검월 2·5·8·11월 말",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.month.2025-09",
+  "label": "보수안 2025-09 월간 수익률(원화)",
+  "value": 3.51,
+  "unit": "%",
+  "display": "+3.51%",
+  "as_of": "2025-11-28",
+  "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.month.2025-09",
+  "label": "중립안 2025-09 월간 수익률(원화)",
+  "value": 4.35,
+  "unit": "%",
+  "display": "+4.35%",
+  "as_of": "2025-11-28",
+  "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.month.2025-09",
+  "label": "공격안 2025-09 월간 수익률(원화)",
+  "value": 4.59,
+  "unit": "%",
+  "display": "+4.59%",
+  "as_of": "2025-11-28",
+  "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.bench.sp500_krw.month.2025-09",
+  "label": "S&P 500 원화 환산 2025-09 월간",
+  "value": 4.58,
+  "unit": "%",
+  "display": "+4.58%",
+  "as_of": "2025-11-28",
+  "basis": "같은 엔진, VOO 100%",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.fx.2025-09",
+  "label": "2025-09 원/달러 월간 변화",
+  "value": 1.04,
+  "unit": "%",
+  "display": "+1.04%",
+  "as_of": "2025-11-28",
+  "basis": "월말 ÷ 전월말 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.month.2025-10",
+  "label": "보수안 2025-10 월간 수익률(원화)",
+  "value": 3.89,
+  "unit": "%",
+  "display": "+3.89%",
+  "as_of": "2025-11-28",
+  "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.month.2025-10",
+  "label": "중립안 2025-10 월간 수익률(원화)",
+  "value": 4.65,
+  "unit": "%",
+  "display": "+4.65%",
+  "as_of": "2025-11-28",
+  "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.month.2025-10",
+  "label": "공격안 2025-10 월간 수익률(원화)",
+  "value": 4.87,
+  "unit": "%",
+  "display": "+4.87%",
+  "as_of": "2025-11-28",
+  "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.bench.sp500_krw.month.2025-10",
+  "label": "S&P 500 원화 환산 2025-10 월간",
+  "value": 4.23,
+  "unit": "%",
+  "display": "+4.23%",
+  "as_of": "2025-11-28",
+  "basis": "같은 엔진, VOO 100%",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.fx.2025-10",
+  "label": "2025-10 원/달러 월간 변화",
+  "value": 1.79,
+  "unit": "%",
+  "display": "+1.79%",
+  "as_of": "2025-11-28",
+  "basis": "월말 ÷ 전월말 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.month.2025-11",
+  "label": "보수안 2025-11 월간 수익률(원화)",
+  "value": 2.54,
+  "unit": "%",
+  "display": "+2.54%",
+  "as_of": "2025-11-28",
+  "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.month.2025-11",
+  "label": "중립안 2025-11 월간 수익률(원화)",
+  "value": 2.4,
+  "unit": "%",
+  "display": "+2.40%",
+  "as_of": "2025-11-28",
+  "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.month.2025-11",
+  "label": "공격안 2025-11 월간 수익률(원화)",
+  "value": 2.39,
+  "unit": "%",
+  "display": "+2.39%",
+  "as_of": "2025-11-28",
+  "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.bench.sp500_krw.month.2025-11",
+  "label": "S&P 500 원화 환산 2025-11 월간",
+  "value": 2.97,
+  "unit": "%",
+  "display": "+2.97%",
+  "as_of": "2025-11-28",
+  "basis": "같은 엔진, VOO 100%",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.fx.2025-11",
+  "label": "2025-11 원/달러 월간 변화",
+  "value": 2.75,
+  "unit": "%",
+  "display": "+2.75%",
+  "as_of": "2025-11-28",
+  "basis": "월말 ÷ 전월말 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.return_cum_krw",
+  "label": "보수안 누적 수익률(원화)",
+  "value": 18.13,
+  "unit": "%",
+  "display": "+18.13%",
+  "as_of": "2025-11-28",
+  "basis": "시작일부터 일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.return_cum_krw",
+  "label": "중립안 누적 수익률(원화)",
+  "value": 21.24,
+  "unit": "%",
+  "display": "+21.24%",
+  "as_of": "2025-11-28",
+  "basis": "시작일부터 일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.return_cum_krw",
+  "label": "공격안 누적 수익률(원화)",
+  "value": 21.95,
+  "unit": "%",
+  "display": "+21.95%",
+  "as_of": "2025-11-28",
+  "basis": "시작일부터 일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.return_cum_usd",
+  "label": "보수안 누적 수익률(달러)",
+  "value": 18.21,
+  "unit": "%",
+  "display": "+18.21%",
+  "as_of": "2025-11-28",
+  "basis": "시작일부터 달러 TWR",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.return_cum_usd",
+  "label": "중립안 누적 수익률(달러)",
+  "value": 21.32,
+  "unit": "%",
+  "display": "+21.32%",
+  "as_of": "2025-11-28",
+  "basis": "시작일부터 달러 TWR",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.return_cum_usd",
+  "label": "공격안 누적 수익률(달러)",
+  "value": 22.04,
+  "unit": "%",
+  "display": "+22.04%",
+  "as_of": "2025-11-28",
+  "basis": "시작일부터 달러 TWR",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.contributed",
+  "label": "보수안 누적 불입",
+  "value": 45300000,
+  "unit": "원",
+  "display": "4,530만원",
+  "as_of": "2025-11-28",
+  "basis": "시작금액 + 월 불입 합",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.contributed",
+  "label": "중립안 누적 불입",
+  "value": 45300000,
+  "unit": "원",
+  "display": "4,530만원",
+  "as_of": "2025-11-28",
+  "basis": "시작금액 + 월 불입 합",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.contributed",
+  "label": "공격안 누적 불입",
+  "value": 45300000,
+  "unit": "원",
+  "display": "4,530만원",
+  "as_of": "2025-11-28",
+  "basis": "시작금액 + 월 불입 합",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.q_pnl.kr_treasury_3y",
+  "label": "보수안 TIGER 국채3년 (114820) 분기 손익",
+  "value": -22617,
+  "unit": "원",
+  "display": "-22,617원",
+  "as_of": "2025-11-28",
+  "basis": "월별 행 손익 합",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.q_pnl.kr_treasury_3y",
+  "label": "중립안 TIGER 국채3년 (114820) 분기 손익",
+  "value": -11539,
+  "unit": "원",
+  "display": "-11,539원",
+  "as_of": "2025-11-28",
+  "basis": "월별 행 손익 합",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.q_pnl.kr_treasury_3y",
+  "label": "공격안 TIGER 국채3년 (114820) 분기 손익",
+  "value": -5635,
+  "unit": "원",
+  "display": "-5,635원",
+  "as_of": "2025-11-28",
+  "basis": "월별 행 손익 합",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.q_pnl.kr_cash",
+  "label": "보수안 원화 CMA·MMF 분기 손익",
+  "value": 15430,
+  "unit": "원",
+  "display": "+15,430원",
+  "as_of": "2025-11-28",
+  "basis": "월별 행 손익 합",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.q_pnl.kr_cash",
+  "label": "중립안 원화 CMA·MMF 분기 손익",
+  "value": 9421,
+  "unit": "원",
+  "display": "+9,421원",
+  "as_of": "2025-11-28",
+  "basis": "월별 행 손익 합",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.q_pnl.kr_cash",
+  "label": "공격안 원화 CMA·MMF 분기 손익",
+  "value": 6224,
+  "unit": "원",
+  "display": "+6,224원",
+  "as_of": "2025-11-28",
+  "basis": "월별 행 손익 합",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.q_pnl.cash_usd",
+  "label": "보수안 대기 분배금(달러, 환율 변화) 분기 손익",
+  "value": 208,
+  "unit": "원",
+  "display": "+208원",
+  "as_of": "2025-11-28",
+  "basis": "월별 행 손익 합",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.q_pnl.cash_usd",
+  "label": "중립안 대기 분배금(달러, 환율 변화) 분기 손익",
+  "value": 308,
+  "unit": "원",
+  "display": "+308원",
+  "as_of": "2025-11-28",
+  "basis": "월별 행 손익 합",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.q_pnl.cash_usd",
+  "label": "공격안 대기 분배금(달러, 환율 변화) 분기 손익",
+  "value": 325,
+  "unit": "원",
+  "display": "+325원",
+  "as_of": "2025-11-28",
+  "basis": "월별 행 손익 합",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.q_pnl.fees_taxes",
+  "label": "보수안 비용·세금 분기 손익",
+  "value": -1805,
+  "unit": "원",
+  "display": "-1,805원",
+  "as_of": "2025-11-28",
+  "basis": "월별 행 손익 합",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.q_pnl.fees_taxes",
+  "label": "중립안 비용·세금 분기 손익",
+  "value": -2677,
+  "unit": "원",
+  "display": "-2,677원",
+  "as_of": "2025-11-28",
+  "basis": "월별 행 손익 합",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.q_pnl.fees_taxes",
+  "label": "공격안 비용·세금 분기 손익",
+  "value": -1747,
+  "unit": "원",
+  "display": "-1,747원",
+  "as_of": "2025-11-28",
+  "basis": "월별 행 손익 합",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.target.us_large",
+  "label": "보수안 VOO (S&P 500) 목표 비중",
+  "value": 45.0,
+  "unit": "%",
+  "display": "45.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.actual.us_large",
+  "label": "보수안 VOO (S&P 500) 분기말 비중",
+  "value": 45.2,
+  "unit": "%",
+  "display": "45.2%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 ÷ 총 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.target.us_large",
+  "label": "중립안 VOO (S&P 500) 목표 비중",
+  "value": 45.0,
+  "unit": "%",
+  "display": "45.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.actual.us_large",
+  "label": "중립안 VOO (S&P 500) 분기말 비중",
+  "value": 45.2,
+  "unit": "%",
+  "display": "45.2%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 ÷ 총 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.target.us_large",
+  "label": "공격안 VOO (S&P 500) 목표 비중",
+  "value": 48.0,
+  "unit": "%",
+  "display": "48.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.actual.us_large",
+  "label": "공격안 VOO (S&P 500) 분기말 비중",
+  "value": 47.8,
+  "unit": "%",
+  "display": "47.8%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 ÷ 총 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.target.us_growth",
+  "label": "중립안 QQQM (나스닥100) 목표 비중",
+  "value": 10.0,
+  "unit": "%",
+  "display": "10.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.actual.us_growth",
+  "label": "중립안 QQQM (나스닥100) 분기말 비중",
+  "value": 9.9,
+  "unit": "%",
+  "display": "9.9%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 ÷ 총 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.target.us_growth",
+  "label": "공격안 QQQM (나스닥100) 목표 비중",
+  "value": 12.0,
+  "unit": "%",
+  "display": "12.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.actual.us_growth",
+  "label": "공격안 QQQM (나스닥100) 분기말 비중",
+  "value": 12.1,
+  "unit": "%",
+  "display": "12.1%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 ÷ 총 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.target.us_dividend",
+  "label": "보수안 SCHD 목표 비중",
+  "value": 10.0,
+  "unit": "%",
+  "display": "10.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.actual.us_dividend",
+  "label": "보수안 SCHD 분기말 비중",
+  "value": 10.4,
+  "unit": "%",
+  "display": "10.4%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 ÷ 총 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.target.us_dividend",
+  "label": "중립안 SCHD 목표 비중",
+  "value": 5.0,
+  "unit": "%",
+  "display": "5.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.actual.us_dividend",
+  "label": "중립안 SCHD 분기말 비중",
+  "value": 5.2,
+  "unit": "%",
+  "display": "5.2%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 ÷ 총 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.target.us_dividend",
+  "label": "공격안 SCHD 목표 비중",
+  "value": 5.0,
+  "unit": "%",
+  "display": "5.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.actual.us_dividend",
+  "label": "공격안 SCHD 분기말 비중",
+  "value": 4.9,
+  "unit": "%",
+  "display": "4.9%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 ÷ 총 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.target.intl_equity",
+  "label": "보수안 VXUS (선진+신흥) 목표 비중",
+  "value": 20.0,
+  "unit": "%",
+  "display": "20.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.actual.intl_equity",
+  "label": "보수안 VXUS (선진+신흥) 분기말 비중",
+  "value": 20.1,
+  "unit": "%",
+  "display": "20.1%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 ÷ 총 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.target.intl_equity",
+  "label": "중립안 VXUS (선진+신흥) 목표 비중",
+  "value": 25.0,
+  "unit": "%",
+  "display": "25.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.actual.intl_equity",
+  "label": "중립안 VXUS (선진+신흥) 분기말 비중",
+  "value": 25.2,
+  "unit": "%",
+  "display": "25.2%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 ÷ 총 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.target.intl_equity",
+  "label": "공격안 VXUS (선진+신흥) 목표 비중",
+  "value": 25.0,
+  "unit": "%",
+  "display": "25.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.actual.intl_equity",
+  "label": "공격안 VXUS (선진+신흥) 분기말 비중",
+  "value": 24.7,
+  "unit": "%",
+  "display": "24.7%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 ÷ 총 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.target.kr_equity",
+  "label": "보수안 KODEX 200 (069500) 목표 비중",
+  "value": 5.0,
+  "unit": "%",
+  "display": "5.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.actual.kr_equity",
+  "label": "보수안 KODEX 200 (069500) 분기말 비중",
+  "value": 4.7,
+  "unit": "%",
+  "display": "4.7%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 ÷ 총 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.target.kr_equity",
+  "label": "중립안 KODEX 200 (069500) 목표 비중",
+  "value": 5.0,
+  "unit": "%",
+  "display": "5.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.actual.kr_equity",
+  "label": "중립안 KODEX 200 (069500) 분기말 비중",
+  "value": 4.7,
+  "unit": "%",
+  "display": "4.7%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 ÷ 총 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.target.kr_equity",
+  "label": "공격안 KODEX 200 (069500) 목표 비중",
+  "value": 5.0,
+  "unit": "%",
+  "display": "5.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.actual.kr_equity",
+  "label": "공격안 KODEX 200 (069500) 분기말 비중",
+  "value": 5.7,
+  "unit": "%",
+  "display": "5.7%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 ÷ 총 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.target.kr_retail_bond",
+  "label": "보수안 개인투자용 국채 10년 목표 비중",
+  "value": 6.0,
+  "unit": "%",
+  "display": "6.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.actual.kr_retail_bond",
+  "label": "보수안 개인투자용 국채 10년 분기말 비중",
+  "value": 5.9,
+  "unit": "%",
+  "display": "5.9%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 ÷ 총 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.target.kr_retail_bond",
+  "label": "중립안 개인투자용 국채 10년 목표 비중",
+  "value": 3.0,
+  "unit": "%",
+  "display": "3.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.actual.kr_retail_bond",
+  "label": "중립안 개인투자용 국채 10년 분기말 비중",
+  "value": 2.9,
+  "unit": "%",
+  "display": "2.9%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 ÷ 총 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.target.kr_retail_bond",
+  "label": "공격안 개인투자용 국채 10년 목표 비중",
+  "value": 1.0,
+  "unit": "%",
+  "display": "1.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.actual.kr_retail_bond",
+  "label": "공격안 개인투자용 국채 10년 분기말 비중",
+  "value": 0.9,
+  "unit": "%",
+  "display": "0.9%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 ÷ 총 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.target.kr_treasury_3y",
+  "label": "보수안 TIGER 국채3년 (114820) 목표 비중",
+  "value": 4.0,
+  "unit": "%",
+  "display": "4.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.actual.kr_treasury_3y",
+  "label": "보수안 TIGER 국채3년 (114820) 분기말 비중",
+  "value": 3.9,
+  "unit": "%",
+  "display": "3.9%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 ÷ 총 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.target.kr_treasury_3y",
+  "label": "중립안 TIGER 국채3년 (114820) 목표 비중",
+  "value": 2.0,
+  "unit": "%",
+  "display": "2.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.actual.kr_treasury_3y",
+  "label": "중립안 TIGER 국채3년 (114820) 분기말 비중",
+  "value": 1.9,
+  "unit": "%",
+  "display": "1.9%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 ÷ 총 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.target.kr_treasury_3y",
+  "label": "공격안 TIGER 국채3년 (114820) 목표 비중",
+  "value": 1.0,
+  "unit": "%",
+  "display": "1.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.actual.kr_treasury_3y",
+  "label": "공격안 TIGER 국채3년 (114820) 분기말 비중",
+  "value": 0.9,
+  "unit": "%",
+  "display": "0.9%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 ÷ 총 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.target.us_treasury",
+  "label": "보수안 VGIT (미 중기국채) 목표 비중",
+  "value": 5.0,
+  "unit": "%",
+  "display": "5.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.actual.us_treasury",
+  "label": "보수안 VGIT (미 중기국채) 분기말 비중",
+  "value": 5.0,
+  "unit": "%",
+  "display": "5.0%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 ÷ 총 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.target.us_treasury",
+  "label": "중립안 VGIT (미 중기국채) 목표 비중",
+  "value": 2.0,
+  "unit": "%",
+  "display": "2.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.actual.us_treasury",
+  "label": "중립안 VGIT (미 중기국채) 분기말 비중",
+  "value": 2.0,
+  "unit": "%",
+  "display": "2.0%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 ÷ 총 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.target.us_treasury",
+  "label": "공격안 VGIT (미 중기국채) 목표 비중",
+  "value": 1.0,
+  "unit": "%",
+  "display": "1.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.actual.us_treasury",
+  "label": "공격안 VGIT (미 중기국채) 분기말 비중",
+  "value": 1.0,
+  "unit": "%",
+  "display": "1.0%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 ÷ 총 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.target.kr_cash",
+  "label": "보수안 원화 CMA·MMF 목표 비중",
+  "value": 5.0,
+  "unit": "%",
+  "display": "5.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.actual.kr_cash",
+  "label": "보수안 원화 CMA·MMF 분기말 비중",
+  "value": 4.9,
+  "unit": "%",
+  "display": "4.9%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 ÷ 총 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.target.kr_cash",
+  "label": "중립안 원화 CMA·MMF 목표 비중",
+  "value": 3.0,
+  "unit": "%",
+  "display": "3.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.actual.kr_cash",
+  "label": "중립안 원화 CMA·MMF 분기말 비중",
+  "value": 2.9,
+  "unit": "%",
+  "display": "2.9%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 ÷ 총 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.target.kr_cash",
+  "label": "공격안 원화 CMA·MMF 목표 비중",
+  "value": 2.0,
+  "unit": "%",
+  "display": "2.0%",
+  "as_of": "2025-11-28",
+  "basis": "배분표",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.actual.kr_cash",
+  "label": "공격안 원화 CMA·MMF 분기말 비중",
+  "value": 1.9,
+  "unit": "%",
+  "display": "1.9%",
+  "as_of": "2025-11-28",
+  "basis": "분기말 평가액 ÷ 총 평가액",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.vol",
+  "label": "보수안 변동성(연율)",
+  "value": 12.53,
+  "unit": "%",
+  "display": "12.53%",
+  "as_of": "2025-11-28",
+  "basis": "일별 수익률 표준편차 × √252",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.mdd",
+  "label": "보수안 최대낙폭",
+  "value": -10.47,
+  "unit": "%",
+  "display": "-10.47%",
+  "as_of": "2025-11-28",
+  "basis": "수익률 지수 고점 대비",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.sharpe",
+  "label": "보수안 샤프지수",
+  "value": 1.12,
+  "unit": "배",
+  "display": "1.12",
+  "as_of": "2025-11-28",
+  "basis": "원화 기준선 대비 초과수익 ÷ 변동성",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.beta",
+  "label": "보수안 베타",
+  "value": 0.68,
+  "unit": "배",
+  "display": "0.68",
+  "as_of": "2025-11-28",
+  "basis": "주간 수익률, S&P 500 원화 환산 대비",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.vol",
+  "label": "중립안 변동성(연율)",
+  "value": 14.63,
+  "unit": "%",
+  "display": "14.63%",
+  "as_of": "2025-11-28",
+  "basis": "일별 수익률 표준편차 × √252",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.mdd",
+  "label": "중립안 최대낙폭",
+  "value": -12.61,
+  "unit": "%",
+  "display": "-12.61%",
+  "as_of": "2025-11-28",
+  "basis": "수익률 지수 고점 대비",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.sharpe",
+  "label": "중립안 샤프지수",
+  "value": 1.17,
+  "unit": "배",
+  "display": "1.17",
+  "as_of": "2025-11-28",
+  "basis": "원화 기준선 대비 초과수익 ÷ 변동성",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.beta",
+  "label": "중립안 베타",
+  "value": 0.79,
+  "unit": "배",
+  "display": "0.79",
+  "as_of": "2025-11-28",
+  "basis": "주간 수익률, S&P 500 원화 환산 대비",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.vol",
+  "label": "공격안 변동성(연율)",
+  "value": 15.63,
+  "unit": "%",
+  "display": "15.63%",
+  "as_of": "2025-11-28",
+  "basis": "일별 수익률 표준편차 × √252",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.mdd",
+  "label": "공격안 최대낙폭",
+  "value": -13.56,
+  "unit": "%",
+  "display": "-13.56%",
+  "as_of": "2025-11-28",
+  "basis": "수익률 지수 고점 대비",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.sharpe",
+  "label": "공격안 샤프지수",
+  "value": 1.14,
+  "unit": "배",
+  "display": "1.14",
+  "as_of": "2025-11-28",
+  "basis": "원화 기준선 대비 초과수익 ÷ 변동성",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.beta",
+  "label": "공격안 베타",
+  "value": 0.84,
+  "unit": "배",
+  "display": "0.84",
+  "as_of": "2025-11-28",
+  "basis": "주간 수익률, S&P 500 원화 환산 대비",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.sens.contribution_low.value",
+  "label": "보수안 월 불입 저 평가액",
+  "value": 50914845,
+  "unit": "원",
+  "display": "5,091만원",
+  "as_of": "2025-11-28",
+  "basis": "같은 엔진, 불입만 변경",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.sens.contribution_high.value",
+  "label": "보수안 월 불입 고 평가액",
+  "value": 55916530,
+  "unit": "원",
+  "display": "5,592만원",
+  "as_of": "2025-11-28",
+  "basis": "같은 엔진, 불입만 변경",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.sens.costs_low.twr",
+  "label": "보수안 비용 이벤트 적용 누적 수익률",
+  "value": 18.31,
+  "unit": "%",
+  "display": "+18.31%",
+  "as_of": "2025-11-28",
+  "basis": "같은 엔진, 비용률만 변경",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.conservative.sens.costs_high.twr",
+  "label": "보수안 비용 우대 없음 누적 수익률",
+  "value": 16.99,
+  "unit": "%",
+  "display": "+16.99%",
+  "as_of": "2025-11-28",
+  "basis": "같은 엔진, 비용률만 변경",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.sens.contribution_low.value",
+  "label": "중립안 월 불입 저 평가액",
+  "value": 52215091,
+  "unit": "원",
+  "display": "5,222만원",
+  "as_of": "2025-11-28",
+  "basis": "같은 엔진, 불입만 변경",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.sens.contribution_high.value",
+  "label": "중립안 월 불입 고 평가액",
+  "value": 57308438,
+  "unit": "원",
+  "display": "5,731만원",
+  "as_of": "2025-11-28",
+  "basis": "같은 엔진, 불입만 변경",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.sens.costs_low.twr",
+  "label": "중립안 비용 이벤트 적용 누적 수익률",
+  "value": 21.44,
+  "unit": "%",
+  "display": "+21.44%",
+  "as_of": "2025-11-28",
+  "basis": "같은 엔진, 비용률만 변경",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.moderate.sens.costs_high.twr",
+  "label": "중립안 비용 우대 없음 누적 수익률",
+  "value": 19.95,
+  "unit": "%",
+  "display": "+19.95%",
+  "as_of": "2025-11-28",
+  "basis": "같은 엔진, 비용률만 변경",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.sens.contribution_low.value",
+  "label": "공격안 월 불입 저 평가액",
+  "value": 52568607,
+  "unit": "원",
+  "display": "5,257만원",
+  "as_of": "2025-11-28",
+  "basis": "같은 엔진, 불입만 변경",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.sens.contribution_high.value",
+  "label": "공격안 월 불입 고 평가액",
+  "value": 57697716,
+  "unit": "원",
+  "display": "5,770만원",
+  "as_of": "2025-11-28",
+  "basis": "같은 엔진, 불입만 변경",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.sens.costs_low.twr",
+  "label": "공격안 비용 이벤트 적용 누적 수익률",
+  "value": 22.17,
+  "unit": "%",
+  "display": "+22.17%",
+  "as_of": "2025-11-28",
+  "basis": "같은 엔진, 비용률만 변경",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.aggressive.sens.costs_high.twr",
+  "label": "공격안 비용 우대 없음 누적 수익률",
+  "value": 20.62,
+  "unit": "%",
+  "display": "+20.62%",
+  "as_of": "2025-11-28",
+  "basis": "같은 엔진, 비용률만 변경",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.age20.start_krw",
+  "label": "20대 시작금액",
+  "value": 42000000,
+  "unit": "원",
+  "display": "4,200만원",
+  "as_of": "2025-11-28",
+  "basis": "가정표 §1, 2024년 증권계좌 평균 × 1.2",
+  "verdict": "⚠️"
+ },
+ {
+  "id": "art.age20.monthly_krw",
+  "label": "20대 월 불입(기본)",
+  "value": 300000,
+  "unit": "원",
+  "display": "300,000원",
+  "as_of": "2025-11-28",
+  "basis": "가정표 §1 중 시나리오",
+  "verdict": "⚠️"
+ },
+ {
+  "id": "art.age20.financial_income_ytd_max",
+  "label": "2025년 이자·배당 누계(세전, 3안 중 최대)",
+  "value": 703359,
+  "unit": "원",
+  "display": "703,359원",
+  "as_of": "2025-11-28",
+  "basis": "분배금 세전 + CMA 이자 세전, 개인투자용 국채 제외",
+  "verdict": "✅"
+ }
+]

@@ -87,14 +87,13 @@ def next_paired_session(after: dt.date) -> dt.date:
 
 
 def pending_rebalances(run: Run, end: dt.date) -> list[dict]:
-    """월말까지 판정됐지만 월말까지 실행되지 않은 리밸런싱."""
-    out = [{"decided": e.decided.isoformat(), "reason": e.reason, "executes_on": e.date.isoformat(), "executed": True}
-           for e in run.events if isinstance(e, Rebalance) and e.decided <= end < e.date]
+    """월말까지 판정됐지만 월말까지 실행되지 않은 리밸런싱. 월말에 알 수 있는 것만 싣는다:
+    실행 여부와 실제 실행일은 월말 이후의 일이라 넣지 않고, 실행 예정일은 거래소 캘린더로 정한다."""
+    decided = [(e.reason, e.decided) for e in run.events if isinstance(e, Rebalance) and e.decided <= end < e.date]
     if run.pending and run.pending[1] <= end:
-        reason, decided = run.pending
-        out.append({"decided": decided.isoformat(), "reason": reason,
-                    "executes_on": next_paired_session(decided).isoformat(), "executed": False})
-    return out
+        decided.append(run.pending)
+    return [{"decided": d.isoformat(), "reason": reason, "executes_on": next_paired_session(d).isoformat()}
+            for reason, d in decided]
 
 
 def market_moves(data: MarketData, holdings, y: int, m: int) -> dict:
@@ -125,6 +124,20 @@ def risk_snapshot(run: Run, benches: dict[str, Run], end: dt.date) -> dict:
     return dataclasses.asdict(risk(daily_returns(run.days, end),
                                    daily_returns(benches["bench-kr-baseline"].days, end),
                                    daily_returns(benches["bench-sp500-krw"].days, end)))
+
+
+def drawdown_snapshot(run: Run, end: dt.date, value_krw: float) -> dict:
+    """월말 현재 수익률 지수가 고점에서 얼마나 내려와 있나. 원화 금액은 지금 평가액을 고점 지수로 되돌린 차이다."""
+    rets = daily_returns(run.days, end)
+    g = peak = 1.0
+    peak_date = rets[0][0] if rets else None  # 시작일 수준(1.0)이 첫 고점이다
+    for day, r in rets:
+        g *= 1 + r
+        if g >= peak:
+            peak, peak_date = g, day
+    dd = g / peak - 1
+    return {"current": dd, "peak_date": peak_date.isoformat() if peak_date else None,
+            "won": value_krw - value_krw / (1 + dd)}
 
 
 def financial_income_ytd(run: Run, holdings, y: int, end: dt.date, tax: dict) -> float:
@@ -231,6 +244,7 @@ def portfolio_snapshot(run: Run, allocation, holdings, y: int, m: int, cutoff: d
         },
         "pending_rebalances": pending_rebalances(run, end),
         "risk": risk_snapshot(run, benches, end) if benches else None,
+        "drawdown": drawdown_snapshot(run, end, total),
         "fees_cumulative_krw": sum(getattr(e, "fee_krw", 0.0) for e in run.events if e.date <= end),
         "sensitivity": sensitivity_snapshot(sensitivity or {}, end),
         "financial_income_ytd_krw": financial_income_ytd(run, holdings, y, end, assumptions["tax"]) if assumptions else None,

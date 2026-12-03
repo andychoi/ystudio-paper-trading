@@ -1,0 +1,69 @@
+month: 2026-05
+reviewed: false
+events:
+- id: s1
+  date: 2026-05-06
+  market: kr
+  summary: 인공지능 반도체 열기로 삼성전자 주가가 급등하며 시가총액 기준으로 TSMC에 이어 아시아 초대형 기업 반열에 올랐다.
+  title: Samsung crosses $1 trillion valuation as AI frenzy drives historic rally, lifting shares over 15%
+  url: https://www.cnbc.com/2026/05/06/samsung-electronics-ai-chip-rally-kospi-record-1-trillion.html
+  publisher: CNBC
+  published: 2026-05-05
+  excerpt: Samsung became the second Asian company to cross the $1 trillion mark, after TSMC.
+  verified: true
+  reason: ok
+- id: s2
+  date: 2026-05-12
+  market: us
+  summary: 미국 4월 소비자물가 상승률이 수년 만의 최고 수준으로 높아지며 물가 부담이 커졌다.
+  title: Consumer prices rose 3.8% annually in April, the highest since May 2023
+  url: https://www.cnbc.com/2026/05/12/cpi-inflation-april-2026-.html
+  publisher: CNBC
+  published: 2026-05-12
+  excerpt: The annual headline inflation rate was the highest since May 2023 and was up half a percentage point from March.
+  verified: true
+  reason: ok
+- id: s3
+  date: 2026-05-29
+  market: us
+  summary: 미국 증시가 사상 최고치로 5월을 마감했고 마이크론과 퀄컴 등 반도체주가 이달 상승을 이끌었다.
+  title: Stocks close at record highs with tech leading the way again. Nasdaq gains 8% in May
+  url: https://www.cnbc.com/2026/05/28/stock-market-today-live-updates.html
+  publisher: CNBC
+  published: 2026-05-29
+  excerpt: Micron jumped almost 88% in May, while Qualcomm rose close to 40%.
+  verified: true
+  reason: ok
+calendar:
+- id: c1
+  date: 2026-06-16
+  what: 미국 연방공개시장위원회 6월 회의
+  title: Minutes of the Federal Open Market Committee, April 28-29, 2026
+  url: https://www.federalreserve.gov/monetarypolicy/fomcminutes20260429.htm
+  publisher: Federal Reserve Board
+  published: 2026-05-20
+  excerpt: It was agreed that the next meeting of the Committee would be held on Tuesday–Wednesday, June 16–17, 2026.
+  verified: true
+  reason: ok
+views:
+- id: v1
+  side: risk_on
+  summary: 야데니 리서치는 투기 심리가 아니라 탄탄한 기업 이익 모멘텀이 주가 상승을 이끌고 있다며 강세 논리가 유효하다고 봤다.
+  title: 'Bull Case For US Stocks Intact Despite ''Melt-Up'' Fears: Yardeni Research'
+  url: https://finance.yahoo.com/markets/stocks/articles/bull-case-us-stocks-intact-065033058.html
+  publisher: Stocktwits
+  published: 2026-05-27
+  excerpt: '"Stock prices are rising on FEMO (fabulous earnings momentum) rather than FOMO (fear of missing out)," the firm said.'
+  verified: true
+  reason: ok
+- id: v2
+  side: risk_off
+  summary: 웰링턴의 폴 스키너는 채권 시장과 주식 시장의 괴리가 커졌다며 주식이 조정에 취약하다고 경고했다.
+  title: Stocks under pressure as correction fears grow and record rally defies geopolitical turmoil
+  url: https://www.cnbc.com/2026/05/20/market-correction-equities-stocks-bonds-iran-inflation.html
+  publisher: CNBC
+  published: 2026-05-20
+  excerpt: '"We do think it leaves [equities] vulnerable to a correction," he told CNBC''s "Squawk Box Europe."'
+  verified: true
+  reason: ok
+checked_at: '2026-12-03T02:41:07+00:00'

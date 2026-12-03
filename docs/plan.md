@@ -221,3 +221,19 @@
 - [x] briefing의 예전 위치 2026-11 파일을 지우고 연도 폴더로 로컬 커밋했다(푸시 안 함).
 - [ ] Yahoo와 네이버 환율이 1.5% 넘게 다른 22일의 원인 확인.
 
+
+## 리포트 재편과 리서치 단계 (P8)
+
+**의존.** P7. 운영자 결정 2026-12-02. 연령별 월간 5편을 통합 월간 1편과 분기 연령별 5편으로 바꾸고, 시장 사건을 출처와 함께 자동으로 채운다.
+
+- [x] P8a. 이야기 후보 모델(`paper/story.py`), 통합 월간 템플릿과 빌더(`paper/monthly.py`), 히트맵·경로 차트.
+- [x] P8b. 리서치 단계(`paper/research.py`). 헤드리스 수집, 결정적 검증 게이트, 배치 연결. 리서치가 실패해도 리포트가 나온다(`tests/test_cli.py`).
+- [x] P8c. 분기 연령별 리포트(`paper/quarterly.py`). 옛 연령별 월간 빌더와 템플릿, `inputs/quarterly/` 손 입력을 지웠다. 전제는 `data/rates/` 캐시에서 온다.
+- [x] 기준일 이후 데이터 금지. 게시일·수정일 게이트, 사후 표현 검사, 잘라내기 불변 테스트(`tests/test_lookahead.py`). 스냅샷 `pending_rebalances[].executed` 누출을 고쳤다.
+- [x] P8d. 23개월 리서치 백필(`inputs/monthly/2025-01.yaml` ~ `2026-11.yaml`). 사건 64/69, 일정 33/53, 견해 15/16 통과. 통과한 사건 요약 64건을 사람이 읽어 사후 표현이 없음을 확인했다.
+- [x] P8d. 보관용 월간 23편, 분기 40편, 총정리 1편 생성(`reports/2025/`, `reports/2026/`, `reports/backtest/`). 2026-11 월간을 다시 만들어도 바이트가 같다.
+- [x] `uv run pytest` 147개 통과.
+- [x] briefing `monthly/2025`, `monthly/2026`의 옛 연령별 파일을 새 파일로 교체했다(`70870c5`, 로컬 커밋, 푸시 안 함). 복사본이 `reports/`와 바이트까지 같다.
+- [x] 총정리 리포트를 briefing `monthly/backtest/`에 게시했다(같은 커밋).
+- [x] briefing 스펙(`age-portfolio-monthly-report-script-prompts.md`)에 구성 변경 블록을 넣고 파일 경로 줄을 고쳤다(`daf56bc`, 로컬 커밋).
+- [ ] 2026-11 통합 월간으로 ystudio `/draft new`를 로컬에서 돌려 초안과 `draft.py check` 경고(`visuals:`, `thin:`, `repeat:`)를 본다. import는 하지 않는다.

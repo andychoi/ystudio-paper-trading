@@ -1,0 +1,50 @@
+month: 2025-09
+reviewed: false
+events:
+- id: s1
+  date: 2025-09-05
+  market: us
+  summary: 미국 8월 고용보고서에서 비농업 고용 증가가 예상에 못 미치고 실업률이 올라 고용 둔화 신호가 이어졌다.
+  title: Payrolls rose 22,000 in August, less than expected in further sign of hiring slowdown
+  url: https://www.cnbc.com/2025/09/05/jobs-report-august-2025.html
+  publisher: CNBC
+  published: 2025-09-05
+  excerpt: Nonfarm payrolls increased by just 22,000 for the month, while the unemployment rate rose to 4.3%, according to a Bureau of Labor Statistics report Friday.
+  verified: true
+  reason: ok
+- id: s2
+  date: 2025-09-15
+  market: kr
+  summary: 정부가 주식 투자 세금 인상 계획을 철회하겠다고 밝힌 뒤 코스피가 연속 상승을 이어가며 장중 사상 최고치를 경신했다.
+  title: South Korea's Kospi index hits record high after government scraps tax-hike plan
+  url: https://www.cnbc.com/2025/09/15/asia-markets-today-hang-seng-index-asx-200-nifty-50.html
+  publisher: CNBC
+  published: 2025-09-14
+  excerpt: South Korea's Kospi index rose in early trade to a record high of 3,420.23 on Monday, marking its 10th straight session of gains, after Finance Minister Koo Yun-cheol said that the government
+    will scrap its previous plan to raise taxes on stock investments.
+  verified: true
+  reason: ok
+- id: s3
+  date: 2025-09-17
+  market: us
+  summary: 미 연준이 기준금리를 인하했고, 표결 반대는 월가 예상보다 적었다.
+  title: Fed approves quarter-point interest rate cut and sees two more coming this year
+  url: https://www.cnbc.com/2025/09/17/fed-rate-decision-september-2025.html
+  publisher: CNBC
+  published: 2025-09-17
+  excerpt: In an 11-to-1 vote signaling less dissent than Wall Street had anticipated, the Federal Open Market Committee lowered its benchmark overnight lending rate by a quarter percentage point.
+  verified: true
+  reason: ok
+calendar:
+- id: c1
+  date: 2025-10-03
+  what: 미국 9월 고용보고서 발표 예정
+  title: The next jobs report will be postponed if there's a government shutdown
+  url: https://finance.yahoo.com/news/next-jobs-report-postponed-theres-163237831.html
+  publisher: Yahoo Finance
+  published: 2025-09-29
+  excerpt: The September jobs report scheduled to be published on Oct. 3 will be postponed in the event of a government shutdown, the Department of Labor said in an announcement outlining its latest shutdown
+    plan.
+  verified: true
+  reason: ok
+checked_at: '2026-12-03T02:31:47+00:00'

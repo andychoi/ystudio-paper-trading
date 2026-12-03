@@ -1,0 +1,68 @@
+month: 2025-01
+reviewed: false
+events:
+- id: s1
+  date: 2025-01-15
+  market: us
+  summary: 미국 12월 근원 소비자물가가 예상보다 덜 오르자 주가지수 선물이 급등하고 국채 금리가 떨어졌다.
+  title: Core inflation rate slows to 3.2% in December, less than expected
+  url: https://www.cnbc.com/2025/01/15/cpi-inflation-december-2024-.html
+  publisher: CNBC
+  published: 2025-01-15
+  excerpt: Stock market futures surged following the release while Treasury yields tumbled.
+  verified: true
+  reason: ok
+- id: s2
+  date: 2025-01-20
+  market: us
+  summary: 트럼프 대통령이 취임 첫날 새 관세 부과를 미룬다는 보도가 나오며 달러가 크게 약세를 보였다.
+  title: 'Instant View: Dollar tumbles as Trump team signals no immediate tariffs'
+  url: https://finance.yahoo.com/news/instant-view-dollar-tumbles-trump-152852904.html
+  publisher: Reuters (Yahoo Finance)
+  published: 2025-01-20
+  excerpt: The rise follows reports that President Trump will delay imposing new tariffs on his first day in office.
+  verified: false
+  reason: excerpt not found in the article body
+- id: s3
+  date: 2025-01-27
+  market: us
+  summary: 중국 딥시크의 인공지능 모델이 화제가 되며 대형 기술주가 급락했고 나스닥 종합지수가 크게 떨어졌다.
+  title: How the buzz around Chinese AI model DeepSeek sparked a massive Nasdaq sell-off
+  url: https://www.cnbc.com/2025/01/27/how-the-buzz-around-chinese-ai-model-deepseek-sparked-a-massive-nasdaq-sell-off.html
+  publisher: CNBC
+  published: 2025-01-27
+  excerpt: The tech-heavy Nasdaq Composite was down more than 3% on Monday, dragged down by megacap names.
+  verified: false
+  reason: excerpt not found in the article body
+calendar:
+- id: c1
+  date: 2025-02-07
+  what: 미국 1월 고용보고서 발표
+  title: THE EMPLOYMENT SITUATION -- DECEMBER 2024
+  url: https://www.bls.gov/news.release/archives/empsit_01102025.htm
+  publisher: U.S. Bureau of Labor Statistics
+  published: 2025-01-10
+  excerpt: The Employment Situation for January is scheduled to be released on Friday, February 7, 2025, at 8:30 a.m. (ET).
+  verified: false
+  reason: 'fetch failed: HTTPError'
+- id: c2
+  date: 2025-02-12
+  what: 미국 1월 소비자물가지수 발표
+  title: Consumer Price Index News Release (CPI - December 2024)
+  url: https://www.bls.gov/news.release/archives/cpi_01152025.htm
+  publisher: U.S. Bureau of Labor Statistics
+  published: 2025-01-15
+  excerpt: The Consumer Price Index for January 2025 is scheduled to be released on Wednesday, February 12, 2025, at 8:30 a.m. (ET).
+  verified: false
+  reason: 'fetch failed: HTTPError'
+- id: c3
+  date: 2025-02-28
+  what: 미국 1월 개인소득·지출(PCE) 발표
+  title: Personal Income and Outlays, December 2024
+  url: https://www.bea.gov/news/2025/personal-income-and-outlays-december-2024
+  publisher: U.S. Bureau of Economic Analysis
+  published: 2025-01-31
+  excerpt: 'Next release: February 28, 2025, at 8:30 a.m. EST'
+  verified: true
+  reason: ok
+checked_at: '2026-12-03T02:28:05+00:00'

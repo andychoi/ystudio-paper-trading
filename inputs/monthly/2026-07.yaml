@@ -1,0 +1,68 @@
+month: 2026-07
+reviewed: false
+events:
+- id: s1
+  date: 2026-07-28
+  market: kr
+  summary: SK하이닉스와 삼성전자가 급락하면서 코스피가 크게 떨어졌다.
+  title: Chip stocks fall as South Korea's Kospi plunges 10% before earnings
+  url: https://finance.yahoo.com/markets/stocks/articles/chip-stocks-fall-south-koreas-112701806.html
+  publisher: Quartz (Yahoo Finance)
+  published: 2026-07-28
+  excerpt: South Korea's Kospi tumbled roughly 10%, dragged down by SK Hynix and Samsung Electronics, both of which shed more than 13%.
+  verified: true
+  reason: ok
+- id: s2
+  date: 2026-07-29
+  market: us
+  summary: 연준이 금리를 동결했지만 일부 위원이 인상을 주장했고, 연준이 인플레이션 대응에 뒤처졌다는 우려에 미국 증시가 크게 내렸다.
+  title: 'Dow drops 1,100 points for worst day since April 2025 on fear the Fed is falling behind on inflation: Live updates'
+  url: https://www.cnbc.com/2026/07/28/stock-market-today-live-updates.html
+  publisher: CNBC
+  published: 2026-07-29
+  excerpt: Three officials wanted a hike, but the Fed still stood pat on rates.
+  verified: true
+  reason: ok
+- id: s3
+  date: 2026-07-30
+  market: kr
+  summary: 기업들이 해외 달러를 국내로 들여오면서 원화가 이달 달러 대비 큰 폭으로 강세를 보였다.
+  title: Rare joint currency intervention sends strong message to markets
+  url: https://finance.yahoo.com/markets/currencies/articles/rare-japan-korea-joint-intervention-034804594.html
+  publisher: Reuters (Yahoo Finance)
+  published: 2026-07-31
+  excerpt: It has gained more than 7.5% this month on the back of companies repatriating dollars into South Korea.
+  verified: false
+  reason: excerpt not found in the article body
+calendar:
+- id: c1
+  date: 2026-08-07
+  what: 미국 7월 고용보고서 발표
+  title: Teetering US stock market faces jobs report, big earnings week
+  url: https://finance.yahoo.com/news/teetering-us-stock-market-faces-100238136.html
+  publisher: Reuters (Yahoo Finance)
+  published: 2026-07-31
+  excerpt: The monthly U.S. jobs report, due on August 7
+  verified: true
+  reason: ok
+- id: c2
+  date: 2026-08-26
+  what: 미국 7월 개인소득·지출 발표
+  title: Personal Income and Outlays, June 2026
+  url: https://www.bea.gov/news/2026/personal-income-and-outlays-june-2026
+  publisher: U.S. Bureau of Economic Analysis
+  published: 2026-07-30
+  excerpt: 'Next release: August 26, 2026, at 8:30 a.m. EDT'
+  verified: true
+  reason: ok
+- id: c3
+  date: 2026-08-26
+  what: 미국 국내총생산 잠정치 발표
+  title: GDP (Advance Estimate), 2nd Quarter 2026
+  url: https://www.bea.gov/news/2026/gdp-advance-estimate-2nd-quarter-2026
+  publisher: U.S. Bureau of Economic Analysis
+  published: 2026-07-30
+  excerpt: 'Next release: August 26, 2026, at 8:30 a.m. EDT'
+  verified: true
+  reason: ok
+checked_at: '2026-12-03T02:41:08+00:00'

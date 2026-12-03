@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="t d" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', 'Nanum Gothic', system-ui, sans-serif" font-weight="600">
+<title id="t">누적 수익률, 원화와 달러</title>
+<desc id="d">2025년 1월 ~ 2026년 1월 월말 누적 수익률. 15개 계좌 평균(원화) +21.2%, 15개 계좌 평균(달러) +22.9%, S&amp;P 500 원화 환산 +17.8%. 원화 선과 달러 선의 간격이 시작일부터 환율이 한 일이다.</desc>
+<rect width="960" height="540" fill="#ffffff"/>
+<text x="32.0" y="38.0" font-size="22" fill="#191919" text-anchor="start" font-weight="800">누적 수익률, 원화와 달러</text>
+<text x="32.0" y="62.0" font-size="14" fill="#666666" text-anchor="start">2025년 1월 ~ 2026년 1월 월말, 15개 계좌 단순 평균</text>
+<line x1="76.0" y1="476.0" x2="760.0" y2="476.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="68.0" y="480.0" font-size="12" fill="#666666" text-anchor="end">-10%</text>
+<line x1="76.0" y1="385.0" x2="760.0" y2="385.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="68.0" y="389.0" font-size="12" fill="#666666" text-anchor="end">0%</text>
+<line x1="76.0" y1="294.0" x2="760.0" y2="294.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="68.0" y="298.0" font-size="12" fill="#666666" text-anchor="end">+10%</text>
+<line x1="76.0" y1="203.0" x2="760.0" y2="203.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="68.0" y="207.0" font-size="12" fill="#666666" text-anchor="end">+20%</text>
+<line x1="76.0" y1="112.0" x2="760.0" y2="112.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="68.0" y="116.0" font-size="12" fill="#666666" text-anchor="end">+30%</text>
+<text x="88.0" y="496.0" font-size="12" fill="#666666" text-anchor="middle">2025.1</text>
+<text x="748.0" y="496.0" font-size="12" fill="#666666" text-anchor="middle">2026.1</text>
+<path d="M88.0,371.2 L143.0,368.6 L198.0,384.4 L253.0,398.3 L308.0,388.0 L363.0,367.9 L418.0,337.7 L473.0,321.4 L528.0,288.6 L583.0,249.8 L638.0,228.8 L693.0,231.1 L748.0,191.6" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M88.0,363.2 L143.0,362.6 L198.0,385.9 L253.0,377.1 L308.0,330.4 L363.0,287.4 L418.0,285.2 L473.0,265.5 L528.0,241.7 L583.0,220.4 L638.0,228.0 L693.0,213.1 L748.0,176.8" fill="none" stroke="#257de0" stroke-width="2.5" stroke-dasharray="6 4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M88.0,367.7 L143.0,377.5 L198.0,422.3 L253.0,450.8 L308.0,431.4 L363.0,406.6 L418.0,358.8 L473.0,341.7 L528.0,298.0 L583.0,255.9 L638.0,225.0 L693.0,241.8 L748.0,222.8" fill="none" stroke="#f47230" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="760.0" y="196.8" font-size="12" fill="#191919" text-anchor="start">15개 계좌 평균(원화) +21.2%</text>
+<text x="760.0" y="180.8" font-size="12" fill="#191919" text-anchor="start">15개 계좌 평균(달러) +22.9%</text>
+<text x="760.0" y="226.8" font-size="12" fill="#191919" text-anchor="start">S&amp;P 500 원화 환산 +17.8%</text>
+<line x1="32.0" y1="88.0" x2="54.0" y2="88.0" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<text x="60.0" y="92.0" font-size="13" fill="#191919" text-anchor="start">15개 계좌 평균(원화)</text>
+<line x1="219.8" y1="88.0" x2="241.8" y2="88.0" stroke="#257de0" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 4"/>
+<text x="247.8" y="92.0" font-size="13" fill="#191919" text-anchor="start">15개 계좌 평균(달러)</text>
+<line x1="407.6" y1="88.0" x2="429.6" y2="88.0" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<text x="435.6" y="92.0" font-size="13" fill="#191919" text-anchor="start">S&amp;P 500 원화 환산</text>
+<text x="32.0" y="524.0" font-size="12" fill="#666666" text-anchor="start">가상투자(실제 매매 아님), 전 구간이 배분안을 과거에 적용한 백테스트. 자료: Yahoo 확정 종가와 네이버 원/달러 종가로 계산한 시간가중수익률.</text>
+</svg>

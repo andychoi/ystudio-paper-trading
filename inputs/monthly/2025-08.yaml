@@ -1,0 +1,91 @@
+month: 2025-08
+reviewed: false
+events:
+- id: s1
+  date: 2025-08-01
+  market: kr
+  summary: 한국의 새 법인세·양도소득세 과세안과 미국 관세 부담에 코스피가 급락했고, SK하이닉스 등이 하락을 이끌었다.
+  title: Market Quick Take - 1 August 2025
+  url: https://www.home.saxo/content/articles/macro/market-quick-take---1-august-2025-01082025
+  publisher: Saxo Bank
+  published: 2025-08-01
+  excerpt: South Korea's KOSPI tumbled 3.7% on new corporate and capital gains tax proposals and US tariffs, with SK Hynix (-6%) and Poongsan (-15%) leading declines.
+  verified: true
+  reason: ok
+- id: s2
+  date: 2025-08-01
+  market: us
+  summary: 미국 7월 고용보고서에서 5월과 6월 일자리 증가 수치가 큰 폭으로 하향 수정됐다.
+  title: 'Jobs report July 2025: U.S. added just 73,000 jobs, prior months revised much lower'
+  url: https://www.cnbc.com/2025/08/01/jobs-report-july-2025.html
+  publisher: CNBC
+  published: 2025-08-01
+  excerpt: June and May totals were revised sharply lower, down by a combined 258,000 from previously announced levels.
+  verified: true
+  reason: ok
+- id: s3
+  date: 2025-08-22
+  market: us
+  summary: 파월 연준 의장이 잭슨홀 연설에서 금리 인하 가능성을 내비치자 주가가 급등하고 미국 국채 금리가 크게 떨어졌다.
+  title: Powell indicates conditions 'may warrant' interest rate cuts as Fed proceeds 'carefully'
+  url: https://www.cnbc.com/2025/08/22/powell-indicates-conditions-may-warrant-interest-rate-cuts-as-fed-proceeds-carefully.html
+  publisher: CNBC
+  published: 2025-08-22
+  excerpt: However, the remarks were enough to send stocks soaring and Treasury yields tumbling.
+  verified: true
+  reason: ok
+calendar:
+- id: c1
+  date: 2025-09-05
+  what: 미국 8월 고용보고서 발표
+  title: Employment Situation News Release - 2025 M07 Results
+  url: https://www.bls.gov/news.release/archives/empsit_08012025.htm
+  publisher: U.S. Bureau of Labor Statistics
+  published: 2025-08-01
+  excerpt: The Employment Situation for August is scheduled to be released on Friday, September 5, 2025, at 8:30 a.m. (ET).
+  verified: false
+  reason: 'fetch failed: HTTPError'
+- id: c2
+  date: 2025-09-11
+  what: 미국 8월 소비자물가지수 발표
+  title: Consumer Price Index News Release - 2025 M07 Results
+  url: https://www.bls.gov/news.release/archives/cpi_08122025.htm
+  publisher: U.S. Bureau of Labor Statistics
+  published: 2025-08-12
+  excerpt: The Consumer Price Index for August 2025 is scheduled to be released on Thursday, September 11, 2025, at 8:30 a.m. (ET).
+  verified: false
+  reason: 'fetch failed: HTTPError'
+- id: c3
+  date: 2025-09-17
+  what: 미국 연준 9월 연방공개시장위원회 회의 결과 발표
+  title: Markets see dwindling odds of a September interest rate cut from the Fed
+  url: https://www.cnbc.com/2025/07/31/markets-see-dwindling-odds-of-a-september-interest-rate-cut-from-the-fed.html
+  publisher: CNBC
+  published: 2025-07-31
+  excerpt: Markets interpreted tepid comments from Powell and only modest changes in the Federal Open Market Committee's post-meeting statement as indicating a low chance of a move at the next meeting on
+    Sept. 16-17.
+  verified: true
+  reason: ok
+views:
+- id: v1
+  side: risk_on
+  summary: 씨티그룹은 견조한 기업 이익과 감세 법안 효과를 근거로 미국 대표 지수 전망치를 올리며 증시 상승세가 곧 끝나지 않을 것으로 봤다.
+  title: Citigroup raises S&P 500 forecast thanks to strong earnings, tax bill benefits
+  url: https://www.cnbc.com/2025/08/11/citi-raises-sp-500-forecast-thanks-to-strong-profits-tax-bill-benefits.html
+  publisher: CNBC
+  published: 2025-08-11
+  excerpt: Citigroup doesn't see the stock market's parade ending anytime soon.
+  verified: true
+  reason: ok
+- id: v2
+  side: risk_off
+  summary: 스티펠의 배리 배니스터는 대형 은행들이 연말 목표치를 올리는 와중에도 하반기 주가 조정을 예상하며 약세 견해를 고수했다.
+  title: Why one Wall Street bear says he still sees a 12% correction for stocks in the 2nd half of 2025
+  url: https://finance.yahoo.com/news/why-one-wall-street-bear-172501660.html
+  publisher: Business Insider (via Yahoo Finance)
+  published: 2025-07-09
+  excerpt: While banks including Goldman Sachs and Bank of America raised their S&P 500 year-end targets on Tuesday, Bannister is doubling down on his bearish view and calling for a 12% correction in the
+    second half of 2025.
+  verified: true
+  reason: ok
+checked_at: '2026-12-03T02:32:44+00:00'

@@ -10,6 +10,7 @@ dependencies = [
   "yfinance==1.7.0",
   "finance-datareader",
   "playwright==1.65.3",
+  "trafilatura==2.4.0",
 ]
 
 [dependency-groups]

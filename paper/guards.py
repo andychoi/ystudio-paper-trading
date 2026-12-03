@@ -22,12 +22,13 @@ class GuardError(ValueError):
     pass
 
 
-def problems(text: str, age: str) -> list[str]:
+def problems(text: str, age: str | None) -> list[str]:
+    """age가 None이면 15개 계좌 통합 리포트라 다른 연령 검사를 하지 않는다."""
     out = [f"placeholder: {m}" for m in LEFTOVER.findall(text)]
     out += [f"private: {m.group(0)}" for m in PRIVATE_TERMS.finditer(text)]
     out += [f"account: {m.group(0)}" for m in ACCOUNT_TERMS.finditer(text)]
     out += [f"advice: {m.group(0)}" for m in ADVICE.finditer(text)]
-    for other in AGES:
+    for other in AGES if age else ():
         if other == age:
             continue
         if re.search(rf"\b{other}-(?:conservative|moderate|aggressive)\b", text) or AGE_WORDS[other] in text \
@@ -36,7 +37,7 @@ def problems(text: str, age: str) -> list[str]:
     return out
 
 
-def check(text: str, age: str) -> None:
+def check(text: str, age: str | None) -> None:
     found = problems(text, age)
     if found:
         raise GuardError("; ".join(found))

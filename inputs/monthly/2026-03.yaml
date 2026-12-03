@@ -1,0 +1,48 @@
+month: 2026-03
+reviewed: false
+events:
+- id: s1
+  date: 2026-03-04
+  market: kr
+  summary: 이란 분쟁으로 위험 회피 심리가 번지며 코스피가 사상 최악의 하루를 기록했고, 지수의 절반 가까이를 차지하는 삼성전자와 SK하이닉스에 대한 쏠림이 함께 지적됐다.
+  title: South Korea's Kospi sinks over 12% to clock its worst day as Iran conflict fuels risk-off sentiment
+  url: https://www.cnbc.com/2026/03/04/asia-markets-hang-seng-index-kospi-nikkei-225.html
+  publisher: CNBC
+  published: 2026-03-03
+  excerpt: According to Morningstar data, memory leaders Samsung and SK Hynix constitute almost 50% of the index.
+  verified: true
+  reason: ok
+- id: s2
+  date: 2026-03-12
+  market: us
+  summary: 이란의 새 최고지도자가 호르무즈 해협을 계속 봉쇄해야 한다고 밝히자 국제 기준유인 브렌트유가 급등해 상징적인 가격대 위에서 마감했다.
+  title: Brent oil closes at $100 after Iran's new supreme leader says Strait of Hormuz must remain closed
+  url: https://www.cnbc.com/2026/03/12/oil-prices-jump-iea-record-reserve-release-markets-doubt-relief.html
+  publisher: CNBC
+  published: 2026-03-11
+  excerpt: International benchmark Brent crude gained 9.22%, or $8.48, to close at $100.46 per barrel.
+  verified: true
+  reason: ok
+- id: s3
+  date: 2026-03-18
+  market: us
+  summary: 연준이 이란 전쟁의 영향이 불확실하다고 언급하며 기준금리를 동결했다.
+  title: Fed votes to hold rates steady, notes 'uncertain' impacts from Iran war
+  url: https://www.cnbc.com/2026/03/18/fed-interest-rate-decision-march-2026.html
+  publisher: CNBC
+  published: 2026-03-18
+  excerpt: The Federal Open Market Committee voted 11-1 to keep the benchmark federal funds rate anchored in a range between 3.5%-3.75%.
+  verified: true
+  reason: ok
+calendar:
+- id: c1
+  date: 2026-04-28
+  what: 미국 4월 FOMC 정례회의
+  title: Federal Open Market Committee announces its tentative meeting schedule for 2025 and 2026
+  url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20240809a.htm
+  publisher: Federal Reserve
+  published: 2024-08-09
+  excerpt: Tuesday, April 28, and Wednesday, April 29
+  verified: true
+  reason: ok
+checked_at: '2026-12-03T02:37:17+00:00'
