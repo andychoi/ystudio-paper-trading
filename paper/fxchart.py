@@ -20,7 +20,8 @@ from paper import charts, market
 from paper.charts import AXIS, GRID, W, _doc, _f, _Frame, _legend, _nice, _text
 
 OUT = market.ROOT / "out" / "fxcharts"
-USD_COLOR, KRW_COLOR, FX_COLOR = "#f47230", "#257de0", "#6a4ce2"
+# 3안(청록·보라·주황)과 자산군(파랑 계열) 색을 피한다. 이 차트의 주인공인 환율만 강조색이다.
+USD_COLOR, KRW_COLOR, FX_COLOR = "#8c8c91", "#231f20", "#d6409f"
 SOURCE = "자료: Yahoo 원시 종가와 분배금, 네이버 원/달러 종가"
 
 
@@ -117,7 +118,7 @@ def svg(s: Series, name: str | None = None) -> str:
                         f'stroke="{GRID}" stroke-width="1"/>')
         body.append(_text(xx, bottom.bottom + 20, f"{s.dates[i].year}.{s.dates[i].month}", 12, anchor="middle"))
     body.append(f'<line x1="{_f(top.left)}" y1="{_f(top.y(0))}" x2="{_f(top.right)}" y2="{_f(top.y(0))}" '
-                f'stroke="#999999" stroke-width="1"/>')
+                f'stroke="{AXIS}" stroke-width="1"/>')
 
     for vals, color in ((usd, USD_COLOR), (krw, KRW_COLOR)):
         body.append(f'<path d="{_path(top, vals)}" fill="none" stroke="{color}" stroke-width="1.8" '
@@ -160,7 +161,7 @@ def _stack(parts: list[list[float]]) -> list[tuple[list[float], list[float]]]:
     return out
 
 
-INCOME_COLOR = "#00b894"
+INCOME_COLOR, PRICE_COLOR = "#a3a8ae", "#4a4f55"
 
 
 def parts(s: Series) -> dict[str, list[float]]:
@@ -177,7 +178,7 @@ def decomp_svg(s: Series, name: str | None = None) -> str:
     pt = parts(s)
     krw = [100 * v for v in s.krw]
     n = len(s.dates)
-    order = (("income", INCOME_COLOR, "분배금 재투자 몫" + ("(세후)" if s.withholding else "")), ("price", USD_COLOR, "가격 몫"), ("fx", FX_COLOR, "환율 몫"))
+    order = (("income", INCOME_COLOR, "분배금 재투자 몫" + ("(세후)" if s.withholding else "")), ("price", PRICE_COLOR, "가격 몫"), ("fx", FX_COLOR, "환율 몫"))
     bands = _stack([pt[k] for k, _, _ in order])
     every = [v for lo, hi in bands for v in lo + hi] + krw + [0.0]
     y_lo, y_hi, step = _nice(min(every), max(every), 6)
@@ -191,8 +192,10 @@ def decomp_svg(s: Series, name: str | None = None) -> str:
     for (lo, hi), (_, color, _) in zip(bands, order):
         d = (" ".join(f"{'M' if i == 0 else 'L'}{_f(fr.x(i))},{_f(fr.y(v))}" for i, v in enumerate(hi))
              + " " + " ".join(f"L{_f(fr.x(i))},{_f(fr.y(lo[i]))}" for i in reversed(range(n))) + " Z")
-        body.append(f'<path d="{d}" fill="{color}" fill-opacity="0.55" stroke="none"/>')
-    body.append(f'<line x1="{_f(fr.left)}" y1="{_f(fr.y(0))}" x2="{_f(fr.right)}" y2="{_f(fr.y(0))}" stroke="#999999" stroke-width="1"/>')
+        body.append(f'<path d="{d}" fill="{color}" fill-opacity="0.85" stroke="none"/>')
+    body.append(f'<line x1="{_f(fr.left)}" y1="{_f(fr.y(0))}" x2="{_f(fr.right)}" y2="{_f(fr.y(0))}" stroke="{AXIS}" stroke-width="1"/>')
+    # 원화 선이 짙은 가격 몫 띠 위를 지날 때 묻히지 않게 흰 테두리를 먼저 깐다
+    body.append(f'<path d="{_path(fr, krw)}" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linejoin="round"/>')
     body.append(f'<path d="{_path(fr, krw)}" fill="none" stroke="{KRW_COLOR}" stroke-width="2" stroke-linejoin="round"/>')
     body.append(_box(fr))
     body += _legend([(f"box:{color}", f"{word} ({signed(pt[k][-1])}%p)") for k, color, word in order]
