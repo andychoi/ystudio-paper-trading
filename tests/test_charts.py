@@ -73,16 +73,17 @@ def test_quarterly_report_writes_both_charts_beside_each_report_and_links_them(t
             *(n for _, t in links for n in (t, t.removesuffix(".svg") + ".png"))}
 
 
-def test_each_chart_also_comes_as_a_png_the_size_of_its_svg(tmp_path, snap_dir, chromium):
+def test_each_chart_also_comes_as_a_1920x1080_png_drawn_from_its_960x540_svg(tmp_path, snap_dir, chromium):
     out = tmp_path / "reports"
     paths = quarterly.write("2026-11", out_dir=out, snap_dir=snap_dir)
     for path in paths:
         for k in charts.KINDS:
             svg = ET.parse(path.with_name(f"{path.stem}-{k}.svg")).getroot()
+            assert (svg.get("width"), svg.get("height"), svg.get("viewBox")) == ("960", "540", "0 0 960 540")
             data = path.with_name(f"{path.stem}-{k}.png").read_bytes()
             assert data.startswith(b"\x89PNG\r\n\x1a\n")
             width, height = struct.unpack(">II", data[16:24])  # IHDR
-            assert (width, height) == (int(svg.get("width")), int(svg.get("height")))
+            assert (width, height) == (1920, 1080)
     published = {f for p in paths for f in quarterly.outputs(p)}
     assert set((out / "2026").iterdir()) == published, "임시 .render.html이나 다른 파일이 남지 않는다"
 
