@@ -110,16 +110,6 @@
   "verdict": "✅"
  },
  {
-  "id": "art.pm.story.age_gap",
-  "label": "연령별 중립안 이번 달 수익률 최고 − 최저",
-  "value": 1.43,
-  "unit": "%p",
-  "display": "1.43%p",
-  "as_of": "2025-07-31",
-  "basis": "5개 연령 중립안 비교",
-  "verdict": "✅"
- },
- {
   "id": "art.pm.story.fx.mean",
   "label": "환율 몫 + 교차항 평균(15개 계좌)",
   "value": 2.15,
@@ -207,6 +197,16 @@
   "display": "66%",
   "as_of": "2025-07-31",
   "basis": "환율 몫 평균 ÷ 수익률 평균",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.story.age_gap",
+  "label": "연령별 중립안 이번 달 수익률 최고 − 최저",
+  "value": 1.43,
+  "unit": "%p",
+  "display": "1.43%p",
+  "as_of": "2025-07-31",
+  "basis": "5개 연령 중립안 비교",
   "verdict": "✅"
  },
  {

@@ -250,16 +250,6 @@
   "verdict": "✅"
  },
  {
-  "id": "art.pm.story.age_gap",
-  "label": "연령별 중립안 이번 달 수익률 최고 − 최저",
-  "value": 0.42,
-  "unit": "%p",
-  "display": "0.42%p",
-  "as_of": "2026-09-30",
-  "basis": "5개 연령 중립안 비교",
-  "verdict": "✅"
- },
- {
   "id": "art.pm.story.fx.mean",
   "label": "환율 몫 + 교차항 평균(15개 계좌)",
   "value": -0.65,
@@ -347,6 +337,26 @@
   "display": "49%",
   "as_of": "2026-09-30",
   "basis": "환율 몫 평균 ÷ 수익률 평균",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.fx_change_streak",
+  "label": "원/달러 3개월 누적 변화율",
+  "value": -12.27,
+  "unit": "%",
+  "display": "-12.27%",
+  "as_of": "2026-09-30",
+  "basis": "최근 3개 월말 변화율의 곱 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.story.age_gap",
+  "label": "연령별 중립안 이번 달 수익률 최고 − 최저",
+  "value": 0.42,
+  "unit": "%p",
+  "display": "0.42%p",
+  "as_of": "2026-09-30",
+  "basis": "5개 연령 중립안 비교",
   "verdict": "✅"
  },
  {

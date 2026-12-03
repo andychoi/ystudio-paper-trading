@@ -9,11 +9,11 @@
 
 ## 이번 달의 주장
 
-같은 중립안이라도 20대 중립안 +7.78%, 60대 이상 중립안 +4.40%로 갈렸다. 차이는 연령별 배분표의 비중에서 나온다.
+S&P 500이 한 달 +10.42% 움직였다. 15개 계좌에서도 VOO (S&P 500)이 가장 크게 기여했다. 평균 기여는 +2.66%p다.
 
 ## 핵심 결론
 
-- **같은 중립안도 연령에 따라 3.38%p 갈렸다.** 같은 중립안이라도 20대 중립안 +7.78%, 60대 이상 중립안 +4.40%로 갈렸다. 차이는 연령별 배분표의 비중에서 나온다.
+- **S&P 500이 한 달 +10.42% 움직였다.** S&P 500이 한 달 +10.42% 움직였다. 15개 계좌에서도 VOO (S&P 500)이 가장 크게 기여했다. 평균 기여는 +2.66%p다.
 - **시장은 S&P 500 +10.42%, 나스닥 종합 +15.29%, KOSPI +30.61%, 원/달러 -2.32%.**
 - **이번 달은 공격안이 앞섰다, 성향 차이 평균 +2.21%p.**
 - **원/달러 -2.32%, 환율이 15개 계좌 수익률을 평균 -1.72%p 바꿨다.**
@@ -22,10 +22,10 @@
 
 ## 장면 맵
 
-1. 같은 '중립'인데 왜 연령마다 다를까요?
+1. S&P 500이 크게 움직인 달, 15개 계좌는 얼마나 따라 움직였을까요?
 2. 15개 계좌, 이번 달 원화 수익률
 3. 이번 달 시장을 움직인 것
-4. 같은 중립안도 연령에 따라 3.38%p 갈렸다
+4. S&P 500이 한 달 +10.42% 움직였다
 5. 이번 달은 공격안이 앞섰다, 성향 차이 평균 +2.21%p
 6. 원/달러 -2.32%, 환율이 15개 계좌 수익률을 평균 -1.72%p 바꿨다
 7. 15개 계좌 중 1개가 S&P 500 원화 환산(+7.98%)보다 나았다
@@ -36,13 +36,13 @@
 
 ---
 
-## 장면 1 — 같은 '중립'인데 왜 연령마다 다를까요?
+## 장면 1 — S&P 500이 크게 움직인 달, 15개 계좌는 얼마나 따라 움직였을까요?
 
 라벨: 훅
 
-**같은 중립안도 연령에 따라 3.38%p 갈렸다.**
+**S&P 500이 한 달 +10.42% 움직였다.**
 
-같은 중립안이라도 20대 중립안 +7.78%, 60대 이상 중립안 +4.40%로 갈렸다. 차이는 연령별 배분표의 비중에서 나온다.
+S&P 500이 한 달 +10.42% 움직였다. 15개 계좌에서도 VOO (S&P 500)이 가장 크게 기여했다. 평균 기여는 +2.66%p다.
 
 - 근거 장면: 장면 4.
 
@@ -73,6 +73,7 @@
 그달 시장을 움직인 사건(보도 기준, 출처 id):
 
 - **4월 8일.** 미국과 이란의 휴전 소식에 위험자산 전반에 안도 랠리가 나타나며 코스피와 코스닥이 급등했다. ⚠️ 보도 (출처: s1) KOSPI 그날 +6.87%·다음 거래일 -1.61%.
+- **4월 23일.** SK하이닉스가 AI 메모리 수요에 힘입어 분기 영업이익이 전년보다 크게 늘었다고 발표했다. ⚠️ 보도 (출처: s2) KOSPI 그날 +0.90%·다음 거래일 0.00%.
 - **4월 30일.** 알파벳 등 대기업의 호실적에 미국 대표 지수가 사상 최고치를 넘어서며 수년 만에 가장 좋은 월간 성과로 마감했다. ⚠️ 보도 (출처: s3) S&P 500 그날 +1.02%, 나스닥 종합 그날 +0.89%.
 
 | 지표 | 월말 | 월간 변화 |
@@ -83,23 +84,27 @@
 | 미국 10년물 금리 | 4.39% | +0.08%p |
 | 원/달러 | 1,475.5원 | -2.32% |
 
-## 장면 4 — 같은 중립안도 연령에 따라 3.38%p 갈렸다
+## 장면 4 — S&P 500이 한 달 +10.42% 움직였다
 
-라벨: 연령 차이
+라벨: 시장 충격
 
-**주장.** 같은 중립안이라도 20대 중립안 +7.78%, 60대 이상 중립안 +4.40%로 갈렸다. 차이는 연령별 배분표의 비중에서 나온다.
+**주장.** S&P 500이 한 달 +10.42% 움직였다. 15개 계좌에서도 VOO (S&P 500)이 가장 크게 기여했다. 평균 기여는 +2.66%p다.
 
 **그림.** `diverging-columns-wide`
 
-연령별 중립안의 이번 달 원화 수익률:
+지수와 편입 ETF의 한 달 변화(현지 통화, 분배 제외):
 
-| 계좌 | 이번 달(원화) |
+| 구분 | 월간 변화 |
 |---|---|
-| 20대 중립안 | +7.78% |
-| 30대 중립안 | +6.86% |
-| 40대 중립안 | +5.96% |
-| 50대 중립안 | +5.21% |
-| 60대 이상 중립안 | +4.40% |
+| S&P 500 | +10.42% |
+| 나스닥 종합 | +15.29% |
+| KOSPI | +30.61% |
+| KODEX 200 (069500) | +32.45% |
+| QQQM (나스닥100) | +15.69% |
+| VOO (S&P 500) | +10.55% |
+| QQQI (나스닥100 하이인컴) | +8.98% |
+
+- 행 기여는 15개 계좌의 이번 달 기여 평균이다. 그 행을 편입하지 않은 계좌는 0으로 넣었다.
 
 ## 장면 5 — 이번 달은 공격안이 앞섰다, 성향 차이 평균 +2.21%p
 
@@ -451,7 +456,14 @@
 | `art.pm.age40.moderate.return_month_krw` | 40대 중립안 이번 달 수익률(원화) | 5.96 | % | +5.96% | 2026-04-30 | 일별 TWR 연결 | ✅ |
 | `art.pm.age50.moderate.return_month_krw` | 50대 중립안 이번 달 수익률(원화) | 5.21 | % | +5.21% | 2026-04-30 | 일별 TWR 연결 | ✅ |
 | `art.pm.age60.moderate.return_month_krw` | 60대 이상 중립안 이번 달 수익률(원화) | 4.4 | % | +4.40% | 2026-04-30 | 일별 TWR 연결 | ✅ |
-| `art.pm.story.age_gap` | 연령별 중립안 이번 달 수익률 최고 − 최저 | 3.38 | %p | 3.38%p | 2026-04-30 | 5개 연령 중립안 비교 | ✅ |
+| `art.pm.mkt.gspc.change` | S&P 500 월간 변화 | 10.42 | % | +10.42% | 2026-04-30 | Yahoo ^GSPC 월말 ÷ 전월말 − 1 | ✅ |
+| `art.pm.mkt.ixic.change` | 나스닥 종합 월간 변화 | 15.29 | % | +15.29% | 2026-04-30 | Yahoo ^IXIC 월말 ÷ 전월말 − 1 | ✅ |
+| `art.pm.mkt.ks11.change` | KOSPI 월간 변화 | 30.61 | % | +30.61% | 2026-04-30 | Yahoo ^KS11 월말 ÷ 전월말 − 1 | ✅ |
+| `art.pm.move.kr_equity` | KODEX 200 (069500) 월간 현지 종가 변화 | 32.45 | % | +32.45% | 2026-04-30 | 069500.KS 월말 ÷ 전월말 종가 − 1(분배 제외) | ✅ |
+| `art.pm.move.us_growth` | QQQM (나스닥100) 월간 현지 종가 변화 | 15.69 | % | +15.69% | 2026-04-30 | QQQM 월말 ÷ 전월말 종가 − 1(분배 제외) | ✅ |
+| `art.pm.move.us_large` | VOO (S&P 500) 월간 현지 종가 변화 | 10.55 | % | +10.55% | 2026-04-30 | VOO 월말 ÷ 전월말 종가 − 1(분배 제외) | ✅ |
+| `art.pm.move.us_income` | QQQI (나스닥100 하이인컴) 월간 현지 종가 변화 | 8.98 | % | +8.98% | 2026-04-30 | QQQI 월말 ÷ 전월말 종가 − 1(분배 제외) | ✅ |
+| `art.pm.story.contrib_avg.us_large` | VOO (S&P 500) 기여 평균(15개 계좌) | 2.66 | %p | +2.66%p | 2026-04-30 | 계좌별 행 기여 합 ÷ 15 | ✅ |
 | `art.pm.age20.conservative.return_month_krw` | 20대 보수안 이번 달 수익률(원화) | 6.26 | % | +6.26% | 2026-04-30 | 일별 TWR 연결 | ✅ |
 | `art.pm.age20.aggressive.return_month_krw` | 20대 공격안 이번 달 수익률(원화) | 8.3 | % | +8.30% | 2026-04-30 | 일별 TWR 연결 | ✅ |
 | `art.pm.age20.spread` | 20대 공격안 − 보수안 | 2.05 | %p | +2.05%p | 2026-04-30 | 이번 달 원화 수익률 차이 | ✅ |
@@ -475,13 +487,12 @@
 | `art.pm.age20.aggressive.attr_cross` | 20대 공격안 교차항 | -0.06 | %p | -0.06%p | 2026-04-30 | 가격 변화 × 환율 변화 | ✅ |
 | `art.pm.age20.aggressive.return_cum_krw` | 20대 공격안 누적 수익률(원화) | 36.3 | % | +36.30% | 2026-04-30 | 시작일부터 일별 TWR 연결 | ✅ |
 | `art.pm.age20.aggressive.return_cum_usd` | 20대 공격안 누적 수익률(달러) | 35.93 | % | +35.93% | 2026-04-30 | 시작일부터 달러 TWR | ✅ |
-| `art.pm.mkt.gspc.change` | S&P 500 월간 변화 | 10.42 | % | +10.42% | 2026-04-30 | Yahoo ^GSPC 월말 ÷ 전월말 − 1 | ✅ |
-| `art.pm.mkt.ixic.change` | 나스닥 종합 월간 변화 | 15.29 | % | +15.29% | 2026-04-30 | Yahoo ^IXIC 월말 ÷ 전월말 − 1 | ✅ |
-| `art.pm.mkt.ks11.change` | KOSPI 월간 변화 | 30.61 | % | +30.61% | 2026-04-30 | Yahoo ^KS11 월말 ÷ 전월말 − 1 | ✅ |
 | `art.pm.mkt.tnx.close` | 미국 10년물 금리 월말 | 4.39 | % | 4.39% | 2026-04-30 | Yahoo ^TNX | ✅ |
 | `art.pm.mkt.tnx.change` | 미국 10년물 금리 월간 변화 | 0.08 | %p | +0.08%p | 2026-04-30 | Yahoo ^TNX 월말 − 전월말 | ✅ |
 | `art.pm.event.s1.ks11.day` | 2026-04-08 KOSPI 하루 변화 | 6.87 | % | +6.87% | 2026-04-30 | Yahoo ^KS11 그날 종가 ÷ 전 거래일 종가 − 1 | ✅ |
 | `art.pm.event.s1.ks11.next` | 2026-04-08 다음 거래일 KOSPI 변화 | -1.61 | % | -1.61% | 2026-04-30 | Yahoo ^KS11 2026-04-09 종가 ÷ 전 거래일 종가 − 1 | ✅ |
+| `art.pm.event.s2.ks11.day` | 2026-04-23 KOSPI 하루 변화 | 0.9 | % | +0.90% | 2026-04-30 | Yahoo ^KS11 그날 종가 ÷ 전 거래일 종가 − 1 | ✅ |
+| `art.pm.event.s2.ks11.next` | 2026-04-23 다음 거래일 KOSPI 변화 | 0.0 | % | 0.00% | 2026-04-30 | Yahoo ^KS11 2026-04-24 종가 ÷ 전 거래일 종가 − 1 | ✅ |
 | `art.pm.event.s3.gspc.day` | 2026-04-30 S&P 500 하루 변화 | 1.02 | % | +1.02% | 2026-04-30 | Yahoo ^GSPC 그날 종가 ÷ 전 거래일 종가 − 1 | ✅ |
 | `art.pm.event.s3.ixic.day` | 2026-04-30 나스닥 종합 하루 변화 | 0.89 | % | +0.89% | 2026-04-30 | Yahoo ^IXIC 그날 종가 ÷ 전 거래일 종가 − 1 | ✅ |
 | `art.pm.rules.executed` | 이번 달 실행된 리밸런싱(15개 계좌 합) | 0 | count | 0회 | 2026-04-30 | 실행 이벤트 수 | ✅ |
@@ -1098,6 +1109,7 @@
 | id | 발행처 | 제목 | URL | 게시일 | 발췌 |
 |---|---|---|---|---|---|
 | s1 | CNBC | U.S.-Iran ceasefire relief rally lifts global assets as oil plunges below $100 | https://www.cnbc.com/2026/04/08/us-iran-ceasefire-gold-oil-stocks-treasuries.html | 2026-04-07 | South Korea's Kospi surged over 5%, while the small-cap Kosdaq was up 3.4%. |
+| s2 | Reuters (Yahoo Finance) | SK Hynix sets record as quarterly profit jumps five-fold, says AI chip demand exceeds capacity | https://finance.yahoo.com/markets/stocks/articles/nvidia-supplier-sk-hynix-q1-224846348.html | 2026-04-22 | SK Hynix reported a 37.6 trillion won operating profit for January-March, from 7.4 trillion won a year earlier. |
 | s3 | Associated Press (Yahoo Finance) | How major US stock indexes fared Thursday 4/30/2026 | https://finance.yahoo.com/markets/stocks/articles/major-us-stock-indexes-fared-201719608.html | 2026-04-30 | The S&P 500 rallied 1% Thursday and topped its prior all-time high to finish its best month in more than five years. |
 | c1 | U.S. Bureau of Economic Analysis | Personal Income and Outlays, March 2026 | https://www.bea.gov/news/2026/personal-income-and-outlays-march-2026 | 2026-04-30 | Next release: May 28, 2026, at 8:30 a.m. EDT |
 | c2 | U.S. Bureau of Economic Analysis | GDP (Advance Estimate), 1st Quarter 2026 | https://www.bea.gov/news/2026/gdp-advance-estimate-1st-quarter-2026 | 2026-04-30 | Next release: May 28, 2026, at 8:30 a.m. EDT |

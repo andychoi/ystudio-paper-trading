@@ -110,13 +110,93 @@
   "verdict": "✅"
  },
  {
-  "id": "art.pm.story.age_gap",
-  "label": "연령별 중립안 이번 달 수익률 최고 − 최저",
-  "value": 0.77,
-  "unit": "%p",
-  "display": "0.77%p",
+  "id": "art.pm.mkt.gspc.change",
+  "label": "S&P 500 월간 변화",
+  "value": 1.91,
+  "unit": "%",
+  "display": "+1.91%",
   "as_of": "2025-08-29",
-  "basis": "5개 연령 중립안 비교",
+  "basis": "Yahoo ^GSPC 월말 ÷ 전월말 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.mkt.ixic.change",
+  "label": "나스닥 종합 월간 변화",
+  "value": 1.58,
+  "unit": "%",
+  "display": "+1.58%",
+  "as_of": "2025-08-29",
+  "basis": "Yahoo ^IXIC 월말 ÷ 전월말 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.mkt.ks11.change",
+  "label": "KOSPI 월간 변화",
+  "value": -1.83,
+  "unit": "%",
+  "display": "-1.83%",
+  "as_of": "2025-08-29",
+  "basis": "Yahoo ^KS11 월말 ÷ 전월말 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.move.us_dividend",
+  "label": "SCHD 월간 현지 종가 변화",
+  "value": 5.36,
+  "unit": "%",
+  "display": "+5.36%",
+  "as_of": "2025-08-29",
+  "basis": "SCHD 월말 ÷ 전월말 종가 − 1(분배 제외)",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.move.intl_equity",
+  "label": "VXUS (선진+신흥) 월간 현지 종가 변화",
+  "value": 4.24,
+  "unit": "%",
+  "display": "+4.24%",
+  "as_of": "2025-08-29",
+  "basis": "VXUS 월말 ÷ 전월말 종가 − 1(분배 제외)",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.move.us_large",
+  "label": "VOO (S&P 500) 월간 현지 종가 변화",
+  "value": 2.08,
+  "unit": "%",
+  "display": "+2.08%",
+  "as_of": "2025-08-29",
+  "basis": "VOO 월말 ÷ 전월말 종가 − 1(분배 제외)",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.move.kr_equity",
+  "label": "KODEX 200 (069500) 월간 현지 종가 변화",
+  "value": -1.65,
+  "unit": "%",
+  "display": "-1.65%",
+  "as_of": "2025-08-29",
+  "basis": "069500.KS 월말 ÷ 전월말 종가 − 1(분배 제외)",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.story.contrib_avg.us_large",
+  "label": "VOO (S&P 500) 기여 평균(15개 계좌)",
+  "value": 0.6,
+  "unit": "%p",
+  "display": "+0.60%p",
+  "as_of": "2025-08-29",
+  "basis": "계좌별 행 기여 합 ÷ 15",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.story.contrib_avg.intl_equity",
+  "label": "VXUS (선진+신흥) 기여 평균(15개 계좌)",
+  "value": 0.74,
+  "unit": "%p",
+  "display": "+0.74%p",
+  "as_of": "2025-08-29",
+  "basis": "계좌별 행 기여 합 ÷ 15",
   "verdict": "✅"
  },
  {
@@ -387,36 +467,6 @@
   "display": "0.11%p",
   "as_of": "2025-08-29",
   "basis": "시작일부터 순수익률 차이, 부호 뺌",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.mkt.gspc.change",
-  "label": "S&P 500 월간 변화",
-  "value": 1.91,
-  "unit": "%",
-  "display": "+1.91%",
-  "as_of": "2025-08-29",
-  "basis": "Yahoo ^GSPC 월말 ÷ 전월말 − 1",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.mkt.ixic.change",
-  "label": "나스닥 종합 월간 변화",
-  "value": 1.58,
-  "unit": "%",
-  "display": "+1.58%",
-  "as_of": "2025-08-29",
-  "basis": "Yahoo ^IXIC 월말 ÷ 전월말 − 1",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.mkt.ks11.change",
-  "label": "KOSPI 월간 변화",
-  "value": -1.83,
-  "unit": "%",
-  "display": "-1.83%",
-  "as_of": "2025-08-29",
-  "basis": "Yahoo ^KS11 월말 ÷ 전월말 − 1",
   "verdict": "✅"
  },
  {

@@ -200,6 +200,16 @@
   "verdict": "✅"
  },
  {
+  "id": "art.pm.fx_change_streak",
+  "label": "원/달러 3개월 누적 변화율",
+  "value": 5.68,
+  "unit": "%",
+  "display": "+5.68%",
+  "as_of": "2025-11-28",
+  "basis": "최근 3개 월말 변화율의 곱 − 1",
+  "verdict": "✅"
+ },
+ {
   "id": "art.pm.story.age_gap",
   "label": "연령별 중립안 이번 달 수익률 최고 − 최저",
   "value": 0.83,

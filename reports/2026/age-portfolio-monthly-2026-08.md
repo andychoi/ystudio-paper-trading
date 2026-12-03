@@ -9,24 +9,24 @@
 
 ## 이번 달의 주장
 
-40대 중립안의 시작일부터 순수익률은 매일 5/25 규칙이 월 1회 ±5%p 규칙보다 3.67%p 낮았다. 이 구간의 경로에서 나온 차이라 일반적인 우위로 읽지 않는다.
+원/달러가 2개월째 같은 방향으로 움직여 누적 -11.53%다. 주가만 보면 15개 계좌는 평균 +1.94%p였다. 그런데 환율 몫 -3.51%p가 더해져 원화 수익률은 평균 -1.56%가 됐다.
 
 ## 핵심 결론
 
-- **규칙을 자주 지킨 쪽이 뒤졌다, 차이는 최대 3.67%p.** 40대 중립안의 시작일부터 순수익률은 매일 5/25 규칙이 월 1회 ±5%p 규칙보다 3.67%p 낮았다. 이 구간의 경로에서 나온 차이라 일반적인 우위로 읽지 않는다.
+- **원/달러 2개월 연속 하락(누적 -11.53%), 이번 달 환율 몫은 평균 -3.51%p.** 원/달러가 2개월째 같은 방향으로 움직여 누적 -11.53%다. 주가만 보면 15개 계좌는 평균 +1.94%p였다. 그런데 환율 몫 -3.51%p가 더해져 원화 수익률은 평균 -1.56%가 됐다.
 - **시장은 S&P 500 +2.62%, 나스닥 종합 +3.93%, KOSPI +3.40%, 원/달러 -4.90%.**
-- **원/달러 -4.90%, 환율이 15개 계좌 수익률을 평균 -3.51%p 바꿨다.**
+- **규칙을 자주 지킨 쪽이 뒤졌다, 차이는 최대 3.67%p.**
 - **20대 공격안은 고점보다 10.05% 낮은 곳에 있다.**
 - **15개 계좌 중 15개가 S&P 500 원화 환산(-2.37%)보다 나았다.**
 - **매도 없이 불입금으로만 비중을 맞췄다.**
 
 ## 장면 맵
 
-1. 리밸런싱을 자주 하면 정말 좋을까요?
+1. 내 계좌 손익에서 환율 몫은 얼마일까요?
 2. 15개 계좌, 이번 달 원화 수익률
 3. 이번 달 시장을 움직인 것
-4. 규칙을 자주 지킨 쪽이 뒤졌다, 차이는 최대 3.67%p
-5. 원/달러 -4.90%, 환율이 15개 계좌 수익률을 평균 -3.51%p 바꿨다
+4. 원/달러 2개월 연속 하락(누적 -11.53%), 이번 달 환율 몫은 평균 -3.51%p
+5. 규칙을 자주 지킨 쪽이 뒤졌다, 차이는 최대 3.67%p
 6. 20대 공격안은 고점보다 10.05% 낮은 곳에 있다
 7. 15개 계좌 중 15개가 S&P 500 원화 환산(-2.37%)보다 나았다
 8. 매도 없이 불입금으로만 비중을 맞췄다
@@ -36,13 +36,13 @@
 
 ---
 
-## 장면 1 — 리밸런싱을 자주 하면 정말 좋을까요?
+## 장면 1 — 내 계좌 손익에서 환율 몫은 얼마일까요?
 
 라벨: 훅
 
-**규칙을 자주 지킨 쪽이 뒤졌다, 차이는 최대 3.67%p.**
+**원/달러 2개월 연속 하락(누적 -11.53%), 이번 달 환율 몫은 평균 -3.51%p.**
 
-40대 중립안의 시작일부터 순수익률은 매일 5/25 규칙이 월 1회 ±5%p 규칙보다 3.67%p 낮았다. 이 구간의 경로에서 나온 차이라 일반적인 우위로 읽지 않는다.
+원/달러가 2개월째 같은 방향으로 움직여 누적 -11.53%다. 주가만 보면 15개 계좌는 평균 +1.94%p였다. 그런데 환율 몫 -3.51%p가 더해져 원화 수익률은 평균 -1.56%가 됐다.
 
 - 근거 장면: 장면 4.
 
@@ -84,7 +84,26 @@
 | 미국 10년물 금리 | 4.76% | +0.01%p |
 | 원/달러 | 1,369.5원 | -4.90% |
 
-## 장면 4 — 규칙을 자주 지킨 쪽이 뒤졌다, 차이는 최대 3.67%p
+## 장면 4 — 원/달러 2개월 연속 하락(누적 -11.53%), 이번 달 환율 몫은 평균 -3.51%p
+
+라벨: 환율 효과
+
+**주장.** 원/달러가 2개월째 같은 방향으로 움직여 누적 -11.53%다. 주가만 보면 15개 계좌는 평균 +1.94%p였다. 그런데 환율 몫 -3.51%p가 더해져 원화 수익률은 평균 -1.56%가 됐다.
+
+**그림.** `waterfall-wide`
+
+환율 영향이 가장 컸던 20대 공격안의 이번 달 원화 수익률을 나눴다(합이 원화 수익률).
+
+| 구성 | 20대 공격안 |
+|---|---|
+| 현지 가격 몫 | +2.70%p |
+| 환율 몫 | -4.52%p |
+| 교차항 | -0.02%p |
+| 원화 수익률 | -1.83% |
+
+- 같은 계좌의 누적 수익률은 원화 +36.52%, 달러 +46.69%다. 둘의 차이가 시작일부터 환율이 한 일이다.
+
+## 장면 5 — 규칙을 자주 지킨 쪽이 뒤졌다, 차이는 최대 3.67%p
 
 라벨: 규칙 비교
 
@@ -101,25 +120,6 @@
 | 40대 중립안 | +29.32% | +32.99% |
 | 50대 중립안 | +26.33% | +29.06% |
 | 60대 이상 중립안 | +23.22% | +26.01% |
-
-## 장면 5 — 원/달러 -4.90%, 환율이 15개 계좌 수익률을 평균 -3.51%p 바꿨다
-
-라벨: 환율 효과
-
-**주장.** 주가만 보면 15개 계좌는 평균 +1.94%p였다. 그런데 환율 몫 -3.51%p가 더해져 원화 수익률은 평균 -1.56%가 됐다.
-
-**그림.** `waterfall-wide`
-
-환율 영향이 가장 컸던 20대 공격안의 이번 달 원화 수익률을 나눴다(합이 원화 수익률).
-
-| 구성 | 20대 공격안 |
-|---|---|
-| 현지 가격 몫 | +2.70%p |
-| 환율 몫 | -4.52%p |
-| 교차항 | -0.02%p |
-| 원화 수익률 | -1.83% |
-
-- 같은 계좌의 누적 수익률은 원화 +36.52%, 달러 +46.69%다. 둘의 차이가 시작일부터 환율이 한 일이다.
 
 ## 장면 6 — 20대 공격안은 고점보다 10.05% 낮은 곳에 있다
 
@@ -191,6 +191,8 @@
 
 **그림.** `watch-board-wide`
 
+- **9월 4일.** 미국 8월 고용보고서 발표 ⚠️ 일정 보도 (출처: c1)
+- **9월 11일.** 미국 8월 소비자물가지수 발표 ⚠️ 일정 보도 (출처: c2)
 - **9월 16일.** 미국 연준 9월 연방공개시장위원회 금리 결정 발표 ⚠️ 일정 보도 (출처: c3)
 - **2026년 11월 30일.** 다음 분기 점검. 모든 계좌를 목표 비중으로 되돌린다.
 - **매일.** 15개 계좌 모든 행의 5/25 밴드 이탈.
@@ -452,6 +454,17 @@
 | `art.pm.age40.moderate.return_month_krw` | 40대 중립안 이번 달 수익률(원화) | -1.66 | % | -1.66% | 2026-08-31 | 일별 TWR 연결 | ✅ |
 | `art.pm.age50.moderate.return_month_krw` | 50대 중립안 이번 달 수익률(원화) | -1.51 | % | -1.51% | 2026-08-31 | 일별 TWR 연결 | ✅ |
 | `art.pm.age60.moderate.return_month_krw` | 60대 이상 중립안 이번 달 수익률(원화) | -1.33 | % | -1.33% | 2026-08-31 | 일별 TWR 연결 | ✅ |
+| `art.pm.story.fx.mean` | 환율 몫 + 교차항 평균(15개 계좌) | -3.51 | %p | -3.51%p | 2026-08-31 | 계좌별 attr_fx + attr_cross 평균 | ✅ |
+| `art.pm.fx_change` | 원/달러 월간 변화율 | -4.9 | % | -4.90% | 2026-08-31 | 월말 ÷ 전월말 − 1 | ✅ |
+| `art.pm.age20.aggressive.attr_local` | 20대 공격안 현지 가격 몫 | 2.7 | %p | +2.70%p | 2026-08-31 | 일별 기여 연결, 환율 고정 | ✅ |
+| `art.pm.age20.aggressive.attr_fx` | 20대 공격안 환율 몫 | -4.52 | %p | -4.52%p | 2026-08-31 | 보유 단위 × 전일 가격 × 환율 변화 | ✅ |
+| `art.pm.age20.aggressive.attr_cross` | 20대 공격안 교차항 | -0.02 | %p | -0.02%p | 2026-08-31 | 가격 변화 × 환율 변화 | ✅ |
+| `art.pm.age20.aggressive.return_month_krw` | 20대 공격안 이번 달 수익률(원화) | -1.83 | % | -1.83% | 2026-08-31 | 일별 TWR 연결 | ✅ |
+| `art.pm.age20.aggressive.return_cum_krw` | 20대 공격안 누적 수익률(원화) | 36.52 | % | +36.52% | 2026-08-31 | 시작일부터 일별 TWR 연결 | ✅ |
+| `art.pm.age20.aggressive.return_cum_usd` | 20대 공격안 누적 수익률(달러) | 46.69 | % | +46.69% | 2026-08-31 | 시작일부터 달러 TWR | ✅ |
+| `art.pm.story.ret.mean` | 이번 달 원화 수익률 평균(15개 계좌) | -1.56 | % | -1.56% | 2026-08-31 | 계좌별 이번 달 원화 수익률 평균 | ✅ |
+| `art.pm.story.local.mean` | 현지 가격 몫 평균(15개 계좌) | 1.94 | %p | +1.94%p | 2026-08-31 | 원화 수익률 평균 − 환율 몫 평균 | ✅ |
+| `art.pm.fx_change_streak` | 원/달러 2개월 누적 변화율 | -11.53 | % | -11.53% | 2026-08-31 | 최근 2개 월말 변화율의 곱 − 1 | ✅ |
 | `art.pm.age20.moderate.policy.default.twr` | 20대 중립안 기본 규칙 순수익률 | 35.37 | % | +35.37% | 2026-08-31 | 같은 구간·같은 엔진, 비용·세금 차감 후 | ✅ |
 | `art.pm.age20.moderate.policy.monthly.twr` | 20대 중립안 월간 일괄 ±5%p 순수익률 | 36.18 | % | +36.18% | 2026-08-31 | 같은 구간·같은 엔진, 비용·세금 차감 후 | ✅ |
 | `art.pm.age30.moderate.policy.default.twr` | 30대 중립안 기본 규칙 순수익률 | 32.48 | % | +32.48% | 2026-08-31 | 같은 구간·같은 엔진, 비용·세금 차감 후 | ✅ |
@@ -463,16 +476,6 @@
 | `art.pm.age60.moderate.policy.default.twr` | 60대 이상 중립안 기본 규칙 순수익률 | 23.22 | % | +23.22% | 2026-08-31 | 같은 구간·같은 엔진, 비용·세금 차감 후 | ✅ |
 | `art.pm.age60.moderate.policy.monthly.twr` | 60대 이상 중립안 월간 일괄 ±5%p 순수익률 | 26.01 | % | +26.01% | 2026-08-31 | 같은 구간·같은 엔진, 비용·세금 차감 후 | ✅ |
 | `art.pm.age40.moderate.policy.gap` | 40대 중립안 기본 규칙과 월간 일괄 규칙의 순수익률 차이 크기 | 3.67 | %p | 3.67%p | 2026-08-31 | 시작일부터 순수익률 차이, 부호 뺌 | ✅ |
-| `art.pm.story.fx.mean` | 환율 몫 + 교차항 평균(15개 계좌) | -3.51 | %p | -3.51%p | 2026-08-31 | 계좌별 attr_fx + attr_cross 평균 | ✅ |
-| `art.pm.fx_change` | 원/달러 월간 변화율 | -4.9 | % | -4.90% | 2026-08-31 | 월말 ÷ 전월말 − 1 | ✅ |
-| `art.pm.age20.aggressive.attr_local` | 20대 공격안 현지 가격 몫 | 2.7 | %p | +2.70%p | 2026-08-31 | 일별 기여 연결, 환율 고정 | ✅ |
-| `art.pm.age20.aggressive.attr_fx` | 20대 공격안 환율 몫 | -4.52 | %p | -4.52%p | 2026-08-31 | 보유 단위 × 전일 가격 × 환율 변화 | ✅ |
-| `art.pm.age20.aggressive.attr_cross` | 20대 공격안 교차항 | -0.02 | %p | -0.02%p | 2026-08-31 | 가격 변화 × 환율 변화 | ✅ |
-| `art.pm.age20.aggressive.return_month_krw` | 20대 공격안 이번 달 수익률(원화) | -1.83 | % | -1.83% | 2026-08-31 | 일별 TWR 연결 | ✅ |
-| `art.pm.age20.aggressive.return_cum_krw` | 20대 공격안 누적 수익률(원화) | 36.52 | % | +36.52% | 2026-08-31 | 시작일부터 일별 TWR 연결 | ✅ |
-| `art.pm.age20.aggressive.return_cum_usd` | 20대 공격안 누적 수익률(달러) | 46.69 | % | +46.69% | 2026-08-31 | 시작일부터 달러 TWR | ✅ |
-| `art.pm.story.ret.mean` | 이번 달 원화 수익률 평균(15개 계좌) | -1.56 | % | -1.56% | 2026-08-31 | 계좌별 이번 달 원화 수익률 평균 | ✅ |
-| `art.pm.story.local.mean` | 현지 가격 몫 평균(15개 계좌) | 1.94 | %p | +1.94%p | 2026-08-31 | 원화 수익률 평균 − 환율 몫 평균 | ✅ |
 | `art.pm.age20.conservative.dd_now` | 20대 보수안 고점 대비 현재 낙폭 | -8.06 | % | -8.06% | 2026-08-31 | 수익률 지수 고점 대비 월말 | ✅ |
 | `art.pm.age20.aggressive.dd_now` | 20대 공격안 고점 대비 현재 낙폭 | -10.05 | % | -10.05% | 2026-08-31 | 수익률 지수 고점 대비 월말 | ✅ |
 | `art.pm.age30.conservative.dd_now` | 30대 보수안 고점 대비 현재 낙폭 | -7.26 | % | -7.26% | 2026-08-31 | 수익률 지수 고점 대비 월말 | ✅ |
@@ -1109,6 +1112,8 @@
 | s1 | CNBC | Tepid CPI report gives the Fed more breathing room | https://www.cnbc.com/2026/08/12/tepid-cpi-report-gives-the-fed-more-breathing-room.html | 2026-08-12 | It also gave the Fed some room to keep interest rates unchanged at their next policy meeting in September. |
 | s2 | CNBC | South Korea's Kospi swings from bear to bull-market territory in just over a month on AI trade | https://www.cnbc.com/2026/08/13/south-korea-kospi-bull-market-sk-hynix-samsung-ai-trade.html | 2026-08-13 | The Kospi jumped over 4% in early trade, taking its rebound from its July 30 low to roughly 23%, data from LSEG showed. |
 | s3 | Yahoo Finance | Stock market today: Dow, S&P 500, Nasdaq rally as Nvidia earnings revive AI optimism, software stocks roar back | https://finance.yahoo.com/markets/live/stock-market-today-thursday-august-27-dow-sp-500-nasdaq-082144520.html | 2026-08-27 | Stocks rose at the open as a strong outlook from Nvidia (NVDA) increased optimism about the artificial intelligence industry. |
+| c1 | Investopedia (via Yahoo Finance) | Markets News, Aug. 31, 2026: Major Stock Indexes Post Gains for August Despite Falling Monday Amid Rising Oil Prices | https://finance.yahoo.com/markets/stocks/articles/stock-market-today-stocks-decline-104718745.html | 2026-08-31 | We'll get a fresh look at the labor market on Friday when the August jobs report lands. |
+| c2 | The Motley Fool (via Yahoo Finance) | The Federal Reserve Just Released Its August Inflation Forecast, and It Could Put the FOMC on a Collision Course for Its September Meeting | https://finance.yahoo.com/economy/policy/articles/federal-just-released-august-inflation-232824554.html | 2026-08-09 | The FOMC's September meeting is Sept. 15-16, meaning the committee will receive all of the July data and the August CPI, which is expected to be published on Sept. 11. |
 | c3 | CNBC | September Fed decision is now a coin flip as rate hike odds increase post Warsh | https://www.cnbc.com/2026/08/28/-september-fed-decision-now-a-coin-flip-as-rate-hike-odds-increase.html | 2026-08-28 | The Fed's rate decision is Sept. 16. |
 
 ---

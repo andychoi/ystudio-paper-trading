@@ -180,16 +180,6 @@
   "verdict": "✅"
  },
  {
-  "id": "art.pm.story.contrib_avg.kr_equity",
-  "label": "KODEX 200 (069500) 기여 평균(15개 계좌)",
-  "value": 0.24,
-  "unit": "%p",
-  "display": "+0.24%p",
-  "as_of": "2025-01-31",
-  "basis": "계좌별 행 기여 합 ÷ 15",
-  "verdict": "✅"
- },
- {
   "id": "art.pm.story.contrib_avg.us_large",
   "label": "VOO (S&P 500) 기여 평균(15개 계좌)",
   "value": 0.69,
@@ -487,6 +477,26 @@
   "display": "-0.89%",
   "as_of": "2025-01-31",
   "basis": "Yahoo ^IXIC 2025-01-16 종가 ÷ 전 거래일 종가 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.event.s2.usdkrw.day",
+  "label": "2025-01-20 원/달러 하루 변화",
+  "value": -1.27,
+  "unit": "%",
+  "display": "-1.27%",
+  "as_of": "2025-01-31",
+  "basis": "네이버 원/달러 그날 종가 ÷ 전 거래일 종가 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.event.s2.usdkrw.next",
+  "label": "2025-01-20 다음 거래일 원/달러 변화",
+  "value": -0.31,
+  "unit": "%",
+  "display": "-0.31%",
+  "as_of": "2025-01-31",
+  "basis": "네이버 원/달러 2025-01-21 종가 ÷ 전 거래일 종가 − 1",
   "verdict": "✅"
  },
  {

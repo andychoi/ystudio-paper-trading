@@ -260,6 +260,26 @@
   "verdict": "✅"
  },
  {
+  "id": "art.recap.month_fx.2026-05",
+  "label": "2026-05 15개 계좌 평균 환율 몫",
+  "value": 1.61,
+  "unit": "%p",
+  "display": "+1.61%p",
+  "as_of": "2026-11-30",
+  "basis": "계좌별 attr_fx + attr_cross 평균",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.recap.fx_change.2026-05",
+  "label": "2026-05 원/달러 월간 변화율",
+  "value": 2.17,
+  "unit": "%",
+  "display": "+2.17%",
+  "as_of": "2026-11-30",
+  "basis": "월말 ÷ 전월말 − 1",
+  "verdict": "✅"
+ },
+ {
   "id": "art.recap.month_avg.2026-04",
   "label": "2026-04 15개 계좌 평균 월간 수익률(원화)",
   "value": 5.89,
@@ -267,6 +287,26 @@
   "display": "+5.89%",
   "as_of": "2026-11-30",
   "basis": "계좌별 월간 TWR 평균",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.recap.month_fx.2026-04",
+  "label": "2026-04 15개 계좌 평균 환율 몫",
+  "value": -1.72,
+  "unit": "%p",
+  "display": "-1.72%p",
+  "as_of": "2026-11-30",
+  "basis": "계좌별 attr_fx + attr_cross 평균",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.recap.fx_change.2026-04",
+  "label": "2026-04 원/달러 월간 변화율",
+  "value": -2.32,
+  "unit": "%",
+  "display": "-2.32%",
+  "as_of": "2026-11-30",
+  "basis": "월말 ÷ 전월말 − 1",
   "verdict": "✅"
  },
  {
@@ -280,6 +320,26 @@
   "verdict": "✅"
  },
  {
+  "id": "art.recap.month_fx.2026-07",
+  "label": "2026-07 15개 계좌 평균 환율 몫",
+  "value": -4.89,
+  "unit": "%p",
+  "display": "-4.89%p",
+  "as_of": "2026-11-30",
+  "basis": "계좌별 attr_fx + attr_cross 평균",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.recap.fx_change.2026-07",
+  "label": "2026-07 원/달러 월간 변화율",
+  "value": -6.98,
+  "unit": "%",
+  "display": "-6.98%",
+  "as_of": "2026-11-30",
+  "basis": "월말 ÷ 전월말 − 1",
+  "verdict": "✅"
+ },
+ {
   "id": "art.recap.month_avg.2026-03",
   "label": "2026-03 15개 계좌 평균 월간 수익률(원화)",
   "value": -2.77,
@@ -287,6 +347,26 @@
   "display": "-2.77%",
   "as_of": "2026-11-30",
   "basis": "계좌별 월간 TWR 평균",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.recap.month_fx.2026-03",
+  "label": "2026-03 15개 계좌 평균 환율 몫",
+  "value": 2.01,
+  "unit": "%p",
+  "display": "+2.01%p",
+  "as_of": "2026-11-30",
+  "basis": "계좌별 attr_fx + attr_cross 평균",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.recap.fx_change.2026-03",
+  "label": "2026-03 원/달러 월간 변화율",
+  "value": 3.0,
+  "unit": "%",
+  "display": "+3.00%",
+  "as_of": "2026-11-30",
+  "basis": "월말 ÷ 전월말 − 1",
   "verdict": "✅"
  },
  {

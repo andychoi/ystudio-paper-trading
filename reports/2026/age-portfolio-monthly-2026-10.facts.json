@@ -110,96 +110,6 @@
   "verdict": "✅"
  },
  {
-  "id": "art.pm.mkt.gspc.change",
-  "label": "S&P 500 월간 변화",
-  "value": -0.93,
-  "unit": "%",
-  "display": "-0.93%",
-  "as_of": "2026-10-30",
-  "basis": "Yahoo ^GSPC 월말 ÷ 전월말 − 1",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.mkt.ixic.change",
-  "label": "나스닥 종합 월간 변화",
-  "value": -5.3,
-  "unit": "%",
-  "display": "-5.30%",
-  "as_of": "2026-10-30",
-  "basis": "Yahoo ^IXIC 월말 ÷ 전월말 − 1",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.mkt.ks11.change",
-  "label": "KOSPI 월간 변화",
-  "value": -16.19,
-  "unit": "%",
-  "display": "-16.19%",
-  "as_of": "2026-10-30",
-  "basis": "Yahoo ^KS11 월말 ÷ 전월말 − 1",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.move.kr_equity",
-  "label": "KODEX 200 (069500) 월간 현지 종가 변화",
-  "value": -17.11,
-  "unit": "%",
-  "display": "-17.11%",
-  "as_of": "2026-10-30",
-  "basis": "069500.KS 월말 ÷ 전월말 종가 − 1(분배 제외)",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.move.us_dividend",
-  "label": "SCHD 월간 현지 종가 변화",
-  "value": 9.99,
-  "unit": "%",
-  "display": "+9.99%",
-  "as_of": "2026-10-30",
-  "basis": "SCHD 월말 ÷ 전월말 종가 − 1(분배 제외)",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.move.us_income",
-  "label": "QQQI (나스닥100 하이인컴) 월간 현지 종가 변화",
-  "value": -7.0,
-  "unit": "%",
-  "display": "-7.00%",
-  "as_of": "2026-10-30",
-  "basis": "QQQI 월말 ÷ 전월말 종가 − 1(분배 제외)",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.move.us_growth",
-  "label": "QQQM (나스닥100) 월간 현지 종가 변화",
-  "value": -6.66,
-  "unit": "%",
-  "display": "-6.66%",
-  "as_of": "2026-10-30",
-  "basis": "QQQM 월말 ÷ 전월말 종가 − 1(분배 제외)",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.story.contrib_avg.kr_equity",
-  "label": "KODEX 200 (069500) 기여 평균(15개 계좌)",
-  "value": -0.86,
-  "unit": "%p",
-  "display": "-0.86%p",
-  "as_of": "2026-10-30",
-  "basis": "계좌별 행 기여 합 ÷ 15",
-  "verdict": "✅"
- },
- {
-  "id": "art.pm.story.contrib_avg.intl_equity",
-  "label": "VXUS (선진+신흥) 기여 평균(15개 계좌)",
-  "value": -0.86,
-  "unit": "%p",
-  "display": "-0.86%p",
-  "as_of": "2026-10-30",
-  "basis": "계좌별 행 기여 합 ÷ 15",
-  "verdict": "✅"
- },
- {
   "id": "art.pm.age20.conservative.dd_now",
   "label": "20대 보수안 고점 대비 현재 낙폭",
   "value": -11.64,
@@ -340,6 +250,16 @@
   "verdict": "✅"
  },
  {
+  "id": "art.pm.story.age_gap",
+  "label": "연령별 중립안 이번 달 수익률 최고 − 최저",
+  "value": 1.6,
+  "unit": "%p",
+  "display": "1.60%p",
+  "as_of": "2026-10-30",
+  "basis": "5개 연령 중립안 비교",
+  "verdict": "✅"
+ },
+ {
   "id": "art.pm.story.fx.mean",
   "label": "환율 몫 + 교차항 평균(15개 계좌)",
   "value": -1.15,
@@ -430,6 +350,16 @@
   "verdict": "✅"
  },
  {
+  "id": "art.pm.fx_change_streak",
+  "label": "원/달러 4개월 누적 변화율",
+  "value": -13.71,
+  "unit": "%",
+  "display": "-13.71%",
+  "as_of": "2026-10-30",
+  "basis": "최근 4개 월말 변화율의 곱 − 1",
+  "verdict": "✅"
+ },
+ {
   "id": "art.pm.age20.conservative.return_month_krw",
   "label": "20대 보수안 이번 달 수익률(원화)",
   "value": -2.0,
@@ -517,6 +447,36 @@
   "display": "-2.33%",
   "as_of": "2026-10-30",
   "basis": "일별 TWR 연결",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.mkt.gspc.change",
+  "label": "S&P 500 월간 변화",
+  "value": -0.93,
+  "unit": "%",
+  "display": "-0.93%",
+  "as_of": "2026-10-30",
+  "basis": "Yahoo ^GSPC 월말 ÷ 전월말 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.mkt.ixic.change",
+  "label": "나스닥 종합 월간 변화",
+  "value": -5.3,
+  "unit": "%",
+  "display": "-5.30%",
+  "as_of": "2026-10-30",
+  "basis": "Yahoo ^IXIC 월말 ÷ 전월말 − 1",
+  "verdict": "✅"
+ },
+ {
+  "id": "art.pm.mkt.ks11.change",
+  "label": "KOSPI 월간 변화",
+  "value": -16.19,
+  "unit": "%",
+  "display": "-16.19%",
+  "as_of": "2026-10-30",
+  "basis": "Yahoo ^KS11 월말 ÷ 전월말 − 1",
   "verdict": "✅"
  },
  {

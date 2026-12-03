@@ -73,10 +73,10 @@
 
 15개 계좌 평균 월간 수익률이 가장 높았던 달과 낮았던 달, 그달 검증된 사건:
 
-- **2026년 5월 +6.56%.** 인공지능 반도체 열기로 삼성전자 주가가 급등하며 시가총액 기준으로 TSMC에 이어 아시아 초대형 기업 반열에 올랐다. ⚠️ 보도 (출처: 2026-05.s1) 미국 4월 소비자물가 상승률이 수년 만의 최고 수준으로 높아지며 물가 부담이 커졌다. ⚠️ 보도 (출처: 2026-05.s2)
-- **2026년 4월 +5.89%.** 미국과 이란의 휴전 소식에 위험자산 전반에 안도 랠리가 나타나며 코스피와 코스닥이 급등했다. ⚠️ 보도 (출처: 2026-04.s1) 알파벳 등 대기업의 호실적에 미국 대표 지수가 사상 최고치를 넘어서며 수년 만에 가장 좋은 월간 성과로 마감했다. ⚠️ 보도 (출처: 2026-04.s3)
-- **2026년 7월 -6.01%.** SK하이닉스와 삼성전자가 급락하면서 코스피가 크게 떨어졌다. ⚠️ 보도 (출처: 2026-07.s1) 연준이 금리를 동결했지만 일부 위원이 인상을 주장했고, 연준이 인플레이션 대응에 뒤처졌다는 우려에 미국 증시가 크게 내렸다. ⚠️ 보도 (출처: 2026-07.s2)
-- **2026년 3월 -2.77%.** 이란 분쟁으로 위험 회피 심리가 번지며 코스피가 사상 최악의 하루를 기록했고, 지수의 절반 가까이를 차지하는 삼성전자와 SK하이닉스에 대한 쏠림이 함께 지적됐다. ⚠️ 보도 (출처: 2026-03.s1) 이란의 새 최고지도자가 호르무즈 해협을 계속 봉쇄해야 한다고 밝히자 국제 기준유인 브렌트유가 급등해 상징적인 가격대 위에서 마감했다. ⚠️ 보도 (출처: 2026-03.s2)
+- **2026년 5월 +6.56%.** 환율 몫 평균 +1.61%p(원/달러 +2.17%). 인공지능 반도체 열기로 삼성전자 주가가 급등하며 시가총액 기준으로 TSMC에 이어 아시아 초대형 기업 반열에 올랐다. ⚠️ 보도 (출처: 2026-05.s1) 미국 4월 소비자물가 상승률이 수년 만의 최고 수준으로 높아지며 물가 부담이 커졌다. ⚠️ 보도 (출처: 2026-05.s2)
+- **2026년 4월 +5.89%.** 환율 몫 평균 -1.72%p(원/달러 -2.32%). 미국과 이란의 휴전 소식에 위험자산 전반에 안도 랠리가 나타나며 코스피와 코스닥이 급등했다. ⚠️ 보도 (출처: 2026-04.s1) SK하이닉스가 AI 메모리 수요에 힘입어 분기 영업이익이 전년보다 크게 늘었다고 발표했다. ⚠️ 보도 (출처: 2026-04.s2)
+- **2026년 7월 -6.01%.** 환율 몫 평균 -4.89%p(원/달러 -6.98%). SK하이닉스와 삼성전자가 급락하면서 코스피가 크게 떨어졌다. ⚠️ 보도 (출처: 2026-07.s1) 연준이 금리를 동결했지만 일부 위원이 인상을 주장했고, 연준이 인플레이션 대응에 뒤처졌다는 우려에 미국 증시가 크게 내렸다. ⚠️ 보도 (출처: 2026-07.s2)
+- **2026년 3월 -2.77%.** 환율 몫 평균 +2.01%p(원/달러 +3.00%). 이란 분쟁으로 위험 회피 심리가 번지며 코스피가 사상 최악의 하루를 기록했고, 지수의 절반 가까이를 차지하는 삼성전자와 SK하이닉스에 대한 쏠림이 함께 지적됐다. ⚠️ 보도 (출처: 2026-03.s1) 이란의 새 최고지도자가 호르무즈 해협을 계속 봉쇄해야 한다고 밝히자 국제 기준유인 브렌트유가 급등해 상징적인 가격대 위에서 마감했다. ⚠️ 보도 (출처: 2026-03.s2)
 
 ## 장면 5 — 환율이 누적으로 한 일
 
@@ -287,9 +287,17 @@
 | `art.recap.age60.moderate.cum_krw` | 60대 이상 중립안 누적 수익률(원화) | 17.18 | % | +17.18% | 2026-11-30 | 시작일부터 일별 TWR 연결 | ✅ |
 | `art.recap.age60.aggressive.cum_krw` | 60대 이상 공격안 누적 수익률(원화) | 18.95 | % | +18.95% | 2026-11-30 | 시작일부터 일별 TWR 연결 | ✅ |
 | `art.recap.month_avg.2026-05` | 2026-05 15개 계좌 평균 월간 수익률(원화) | 6.56 | % | +6.56% | 2026-11-30 | 계좌별 월간 TWR 평균 | ✅ |
+| `art.recap.month_fx.2026-05` | 2026-05 15개 계좌 평균 환율 몫 | 1.61 | %p | +1.61%p | 2026-11-30 | 계좌별 attr_fx + attr_cross 평균 | ✅ |
+| `art.recap.fx_change.2026-05` | 2026-05 원/달러 월간 변화율 | 2.17 | % | +2.17% | 2026-11-30 | 월말 ÷ 전월말 − 1 | ✅ |
 | `art.recap.month_avg.2026-04` | 2026-04 15개 계좌 평균 월간 수익률(원화) | 5.89 | % | +5.89% | 2026-11-30 | 계좌별 월간 TWR 평균 | ✅ |
+| `art.recap.month_fx.2026-04` | 2026-04 15개 계좌 평균 환율 몫 | -1.72 | %p | -1.72%p | 2026-11-30 | 계좌별 attr_fx + attr_cross 평균 | ✅ |
+| `art.recap.fx_change.2026-04` | 2026-04 원/달러 월간 변화율 | -2.32 | % | -2.32% | 2026-11-30 | 월말 ÷ 전월말 − 1 | ✅ |
 | `art.recap.month_avg.2026-07` | 2026-07 15개 계좌 평균 월간 수익률(원화) | -6.01 | % | -6.01% | 2026-11-30 | 계좌별 월간 TWR 평균 | ✅ |
+| `art.recap.month_fx.2026-07` | 2026-07 15개 계좌 평균 환율 몫 | -4.89 | %p | -4.89%p | 2026-11-30 | 계좌별 attr_fx + attr_cross 평균 | ✅ |
+| `art.recap.fx_change.2026-07` | 2026-07 원/달러 월간 변화율 | -6.98 | % | -6.98% | 2026-11-30 | 월말 ÷ 전월말 − 1 | ✅ |
 | `art.recap.month_avg.2026-03` | 2026-03 15개 계좌 평균 월간 수익률(원화) | -2.77 | % | -2.77% | 2026-11-30 | 계좌별 월간 TWR 평균 | ✅ |
+| `art.recap.month_fx.2026-03` | 2026-03 15개 계좌 평균 환율 몫 | 2.01 | %p | +2.01%p | 2026-11-30 | 계좌별 attr_fx + attr_cross 평균 | ✅ |
+| `art.recap.fx_change.2026-03` | 2026-03 원/달러 월간 변화율 | 3.0 | % | +3.00% | 2026-11-30 | 월말 ÷ 전월말 − 1 | ✅ |
 | `art.recap.age20.moderate.cum_usd` | 20대 중립안 누적 수익률(달러) | 37.59 | % | +37.59% | 2026-11-30 | 시작일부터 달러 TWR | ✅ |
 | `art.recap.age20.moderate.fx_gap` | 20대 중립안 누적 원화 − 달러 | -13.51 | %p | -13.51%p | 2026-11-30 | 원화 TWR − 달러 TWR | ✅ |
 | `art.recap.age30.moderate.cum_usd` | 30대 중립안 누적 수익률(달러) | 36.0 | % | +36.00% | 2026-11-30 | 시작일부터 달러 TWR | ✅ |
@@ -495,7 +503,7 @@
 | 2026-05.s1 | CNBC | Samsung crosses $1 trillion valuation as AI frenzy drives historic rally, lifting shares over 15% | https://www.cnbc.com/2026/05/06/samsung-electronics-ai-chip-rally-kospi-record-1-trillion.html | 2026-05-05 | Samsung became the second Asian company to cross the $1 trillion mark, after TSMC. |
 | 2026-05.s2 | CNBC | Consumer prices rose 3.8% annually in April, the highest since May 2023 | https://www.cnbc.com/2026/05/12/cpi-inflation-april-2026-.html | 2026-05-12 | The annual headline inflation rate was the highest since May 2023 and was up half a percentage point from March. |
 | 2026-04.s1 | CNBC | U.S.-Iran ceasefire relief rally lifts global assets as oil plunges below $100 | https://www.cnbc.com/2026/04/08/us-iran-ceasefire-gold-oil-stocks-treasuries.html | 2026-04-07 | South Korea's Kospi surged over 5%, while the small-cap Kosdaq was up 3.4%. |
-| 2026-04.s3 | Associated Press (Yahoo Finance) | How major US stock indexes fared Thursday 4/30/2026 | https://finance.yahoo.com/markets/stocks/articles/major-us-stock-indexes-fared-201719608.html | 2026-04-30 | The S&P 500 rallied 1% Thursday and topped its prior all-time high to finish its best month in more than five years. |
+| 2026-04.s2 | Reuters (Yahoo Finance) | SK Hynix sets record as quarterly profit jumps five-fold, says AI chip demand exceeds capacity | https://finance.yahoo.com/markets/stocks/articles/nvidia-supplier-sk-hynix-q1-224846348.html | 2026-04-22 | SK Hynix reported a 37.6 trillion won operating profit for January-March, from 7.4 trillion won a year earlier. |
 | 2026-07.s1 | Quartz (Yahoo Finance) | Chip stocks fall as South Korea's Kospi plunges 10% before earnings | https://finance.yahoo.com/markets/stocks/articles/chip-stocks-fall-south-koreas-112701806.html | 2026-07-28 | South Korea's Kospi tumbled roughly 10%, dragged down by SK Hynix and Samsung Electronics, both of which shed more than 13%. |
 | 2026-07.s2 | CNBC | Dow drops 1,100 points for worst day since April 2025 on fear the Fed is falling behind on inflation: Live updates | https://www.cnbc.com/2026/07/28/stock-market-today-live-updates.html | 2026-07-29 | Three officials wanted a hike, but the Fed still stood pat on rates. |
 | 2026-03.s1 | CNBC | South Korea's Kospi sinks over 12% to clock its worst day as Iran conflict fuels risk-off sentiment | https://www.cnbc.com/2026/03/04/asia-markets-hang-seng-index-kospi-nikkei-225.html | 2026-03-03 | According to Morningstar data, memory leaders Samsung and SK Hynix constitute almost 50% of the index. |
