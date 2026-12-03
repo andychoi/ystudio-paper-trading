@@ -46,7 +46,9 @@
 
 라벨: 석 달 성적표
 
-![20대 보수·중립·공격안 월말 평가액과 누적 불입액 추이(2025년 1월 ~ 2026년 8월)](age-portfolio-quarterly-20s-2026-08-value.svg)
+![20대 보수·중립·공격안 월말 평가액과 누적 불입액 추이(전체 기간, 2025년 1월 ~ 2026년 8월)](age-portfolio-quarterly-20s-2026-08-value.svg)
+
+![20대 보수·중립·공격안 월말 평가액과 누적 불입액 추이(최근 1년, 2025년 8월 ~ 2026년 8월)](age-portfolio-quarterly-20s-2026-08-value-1y.svg)
 
 **그림.** `level-columns-wide`
 
@@ -102,7 +104,9 @@
 
 라벨: 비중 점검
 
-![20대 보수·중립·공격안 자산군별(주식·채권·현금) 평가액 구성 추이(2025년 1월 ~ 2026년 8월)](age-portfolio-quarterly-20s-2026-08-composition.svg)
+![20대 보수·중립·공격안 자산군별(주식·채권·현금) 평가액 구성 추이(전체 기간, 2025년 1월 ~ 2026년 8월)](age-portfolio-quarterly-20s-2026-08-composition.svg)
+
+![20대 보수·중립·공격안 자산군별(주식·채권·현금) 평가액 구성 추이(최근 1년, 2025년 8월 ~ 2026년 8월)](age-portfolio-quarterly-20s-2026-08-composition-1y.svg)
 
 **그림.** `paired-columns-wide`
 
