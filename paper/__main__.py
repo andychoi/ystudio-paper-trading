@@ -2,6 +2,7 @@ import argparse
 import datetime as dt
 import sys
 import warnings
+from pathlib import Path
 
 from paper import market
 
@@ -28,6 +29,15 @@ def main(argv=None) -> int:
     res.add_argument("--verify", action="store_true", help="수집 없이 inputs/monthly/YYYY-MM.yaml만 다시 검증한다")
     res.add_argument("--source", default="live", help="스냅샷 폴더(live 또는 backtest-YYYY-MM-DD)")
     sub.add_parser("run", help="월 배치: fetch, 재생, 전월 리포트, briefing 게시")
+    fxc = sub.add_parser("fxchart", help="미국 상장 종목의 누적 총수익률을 달러와 원화로 비교하는 차트(SVG, PNG)")
+    fxc.add_argument("symbol", help="Yahoo 티커, 예 BRHY")
+    fxc.add_argument("--from", dest="start", type=dt.date.fromisoformat, help="시작일(기본: 끝 날짜 2년 전)")
+    fxc.add_argument("--to", dest="end", type=dt.date.fromisoformat, default=None, help="끝 날짜(기본: 오늘)")
+    fxc.add_argument("--name", help="제목에 쓸 이름(기본: 티커)")
+    fxc.add_argument("--out", type=Path, default=None, help="출력 폴더(기본: out/fxcharts)")
+    fxc.add_argument("--no-png", action="store_true", help="SVG만 쓴다")
+    fxc.add_argument("--after-tax", action="store_true",
+                     help="분배금에서 미국 원천징수(assumptions.yaml tax.us_dividend_withholding_rate)를 떼고 재투자한다")
     args = ap.parse_args(argv)
     warnings.filterwarnings("ignore", module="yfinance")
     if args.cmd == "fetch":
@@ -90,6 +100,24 @@ def main(argv=None) -> int:
         for key, _, _ in research.SECTIONS:
             for item in research.load(args.month).get(key) or []:
                 print(f"{item.get('id')} {item.get('date')} {'ok ' if item.get('verified') else 'REJ'} {item.get('url')} {item.get('reason')}")
+    if args.cmd == "fxchart":
+        from paper import fxchart
+
+        end = args.end or dt.date.today()
+        start = args.start or end.replace(year=end.year - 2)
+        rate = 0.0
+        if args.after_tax:
+            from paper import snapshot
+
+            rate = snapshot.load_assumptions()["tax"]["us_dividend_withholding_rate"]
+        s, paths = fxchart.write(args.symbol, start, end, args.out or fxchart.OUT, args.name,
+                                 png=not args.no_png, withholding=rate)
+        print(f"{s.symbol} {s.dates[0]} ~ {s.dates[-1]}, 거래일 {len(s.dates)}일, 분배금 {s.basis}")
+        print(f"달러 {fxchart.signed(100 * s.usd[-1], 2)}%, 원화 {fxchart.signed(100 * s.krw[-1], 2)}%, "
+              f"환율 몫 {fxchart.signed(s.fx_effect_pp, 2)}%p, 원/달러 {fxchart.won(s.fx[0])} → {fxchart.won(s.fx[-1])}")
+        for path in paths:
+            print(path)
+        return 0
     if args.cmd == "report":
         from paper import monthly, recap, report
 
