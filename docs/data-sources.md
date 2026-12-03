@@ -14,6 +14,9 @@
 | 미국 거래일 | `pandas_market_calendars` XNYS (ystudio `sessions.py`) | | |
 | 한국 거래일 | `pandas_market_calendars` XKRX (ystudio `sessions.py`) | 실제 바 유무 | 임시공휴일 대비 |
 | 개인투자용 국채, CMA | 소스 없음, 설정값 이자율로 일할 발생 | | |
+| 한국 국채 3년 금리 | 네이버 `marketIndex/prices?category=bond&reutersCode=KR3YT=RR` | 없음 | 분기 전제 점검에만 쓴다. 확정 규칙은 네이버 환율과 같다 |
+| 한국은행·연준 정책금리 | 네이버 `marketIndex/majors?category=standardInterest` | 없음 | 현재 값과 결정일만 준다. 이력 없음 |
+| 시장 사건·일정·견해 | 리서치 단계(헤드리스 Claude WebSearch) | 원문 발췌 대조 | ystudio `research.news.allow` 호스트만. 아래 리서치 절 |
 
 ## 국고채 3년 슬리브는 114260 대신 114820을 쓴다
 
@@ -126,3 +129,26 @@ KRX 데이터는 지금 로그인을 요구한다. 계정을 배치에 넣으면
 - `KRW=X`의 D일 바는 D+1일 22:00 UTC(다음 날 뉴욕 장 마감 뒤) 이후에만 확정으로 본다. 2026-12-02 20:25 UTC에도 12-02 바가 움직였다.
 - 네이버 D일 종가는 서울 D+1일 09시 이후에만 확정으로 본다. D+1일 새벽 시세와 맞기 때문이다. 정확한 고시 마감 시각은 확인하지 못했다(Unverified).
 - 확정 바는 캐시에 추가만 한다. 나중에 받은 값이 다르면 덮어쓰지 않고 경고를 남긴다. 원시 종가는 분배로 다시 쓰이지 않으므로 이 규칙이 성립한다.
+
+## 금리
+
+분기 리포트 전망 장면의 전제 점검에만 쓴다. 매매와 평가에는 쓰지 않는다.
+
+- 한국 국채 3년은 `https://m.stock.naver.com/front-api/marketIndex/prices?category=bond&reutersCode=KR3YT=RR&page=N&pageSize=M`의 일별 값이다. 2024-11-29부터 쌓였다.
+- 정책금리는 `.../marketIndex/majors?category=standardInterest`의 `KROCRT=ECIX`, `USFOMC=ECIX`다. 현재 값, 결정일, 직전 대비 변동폭만 준다. 그래서 받을 때마다 결정일 값을 쌓고, 변동폭이 있으면 직전 값을 결정일 전날로 남긴다. 2026-12-02 기준 기록은 한국은행 2건(2026-11-26 결정 3.25%와 그 직전 값), 연준 1건(2026-10-29 결정 4.00%)이다.
+- 백테스트 분기에는 정책금리 기록이 거의 없다. 리포트는 "기록 없음"으로 쓰고 변화를 판단하지 않는다. 미국 10년물은 이미 쓰는 Yahoo `^TNX`다.
+- 받지 못하면 `rates_unavailable` 점검을 남기고 캐시로 계속한다.
+
+## 리서치
+
+`paper/research.py`. 두 단계다.
+
+1. **수집.** `claude -p ... --permission-mode dontAsk --settings .claude/settings.research.json --output-format json`. 허용 도구는 WebSearch, WebFetch, `inputs/monthly/` 읽기·쓰기뿐이다. Bash, Agent, 코드와 데이터 편집은 막는다. 프롬프트는 기준일(월말) 시점으로 쓰라고 하고, 자기 전망이나 매매 의견을 넣지 말라고 한다.
+2. **검증(결정적).** 항목마다 아래를 보고 `verified`, `reason`을 단다.
+   - 호스트가 ystudio `channel.yaml`의 `research.news.allow` 안에 있다(`research.news_scan.allow_list`를 import).
+   - 게시일이 기준일 이하다. 사건은 그달(앞쪽 3일 여유), 일정은 다음 달 날짜다.
+   - 페이지 수정일이 기준일 이하다. `<meta>`의 `article:modified_time`, `og:updated_time`, `itemprop=dateModified`를 먼저 보고, 없을 때만 첫 JSON `dateModified`를 본다. 관련 기사 목록의 JSON이 수정일로 잡히는 일을 막기 위해서다.
+   - robots를 따르고, trafilatura로 뽑은 본문에 발췌가 그대로 있다. `deduplicate=False`로 뽑는다. trafilatura 중복 제거는 프로세스 전체 캐시라 같은 문장을 두 번째부터 지운다.
+   - 요약에 사후 표현(결국, 나중에, 이듬해, 다음 달 등)이 없다.
+- 2025-01 ~ 2026-11 백필에서 탈락은 발췌 불일치 10건, 받기 실패 16건이다. 받기 실패는 모두 bls.gov로, 자동 접근을 거부한다. 프롬프트에 다른 허용 호스트로 인용하라고 적었다.
+- 허용 목록에 한국 매체가 없다. 그래서 국내 사건도 영문 기사로 실린다.

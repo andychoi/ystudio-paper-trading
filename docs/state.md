@@ -6,8 +6,12 @@
 |---|---|---|
 | 라이브 | `uv run python -m paper simulate [--through YYYY-MM-DD]` | `out/live/` |
 | 백테스트 | `uv run python -m paper backtest --from YYYY-MM-DD [--through ...]` | `out/backtest-<시작일>/` |
-| 월간 리포트 | `uv run python -m paper report --month YYYY-MM` | `reports/<연도>/age-portfolio-monthly-<연령>-YYYY-MM.md`, `.facts.json`, `-value.svg/.png`, `-composition.svg/.png` |
-| 백테스트 리포트 | `uv run python -m paper report --backtest backtest-<시작일>` | `reports/backtest/` |
+| 리서치 | `uv run python -m paper research --month YYYY-MM [--verify]` | `inputs/monthly/YYYY-MM.yaml` |
+| 월간 리포트 | `uv run python -m paper report --month YYYY-MM` | `reports/<연도>/age-portfolio-monthly-YYYY-MM.md`, `.facts.json`, `-heatmap.svg/.png`, `-paths.svg/.png` |
+| 분기 리포트 | 위와 같음(분기 점검월에만) | `reports/<연도>/age-portfolio-quarterly-<연령>-YYYY-MM.md`, `.facts.json`, `-value.svg/.png`, `-composition.svg/.png` |
+| 백테스트 총정리 | `uv run python -m paper report --recap` | `reports/backtest/age-portfolio-recap-<첫 달>-<끝 달>.md`, `.facts.json`, `-paths.svg/.png` |
+
+`inputs/monthly/`는 출력이 아니라 커밋하는 입력이다. 리서치를 다시 돌리면 검색 결과가 달라질 수 있어서다.
 
 ## 계산 범위
 
@@ -65,7 +69,8 @@ portfolios.<age>-<profile>:
                                         case는 contribution_low/high, costs_low/high. 나머지 조건은 기본값
   risk.{sample_days, sample_weeks, volatility, max_drawdown, sharpe, beta, tracking_error}
                                         시작일부터 그달 말까지. 표본 부족이면 null. benchmarks.<id>.risk도 같다
-  pending_rebalances[]                  월말까지 판정됐지만 월말 뒤에 실행되는 리밸런싱. {decided, reason, executes_on, executed}
+  pending_rebalances[]                  월말까지 판정됐지만 월말 뒤에 실행되는 리밸런싱. {decided, reason, executes_on}
+                                        실행 여부는 월말 뒤 사실이라 담지 않는다(P8에서 executed 삭제)
   foreign_gain_ytd_krw                  올해 해외 ETF 실현 손익. 세금은 새해 첫 거래일에 낸다
 markets.<holding>.{ticker, close, prev_close, change}   그달 현지 종가 변화(분배 제외). markets.fx는 USDKRW(네이버)
 markets.indices.<^GSPC|^IXIC|^KS11|^TNX>.{close, prev_close, change, change_pp, as_of}   시장 리뷰용
@@ -86,3 +91,20 @@ policy_comparison                       분기 점검월에만. <portfolio>.<정
 ## 벤치마크
 
 S&P 500 원화 환산(`bench-sp500-krw`, VOO 100%, 분배 원천징수 후 재투자)과 원화 기준선(`bench-kr-baseline`, 개인투자용 국채 100%)을 같은 엔진으로 돌린다. 시작금액 1억원, 월 불입 없음이다. TWR은 불입 크기와 무관하므로 포트폴리오와 같은 기간이면 바로 비교할 수 있다.
+
+## inputs/monthly/YYYY-MM.yaml
+
+리서치 단계가 쓰고 `research --verify`가 항목마다 `verified`, `reason`을 단다. 리포트는 `verified: true`만 읽는다.
+
+```
+month, reviewed(false, 사람 검토는 /draft 승인에서), checked_at
+events[]    id(s1..), date, market(us|kr), summary, title, url, publisher, published, excerpt, verified, reason
+calendar[]  id(c1..), date(다음 달), what, title, url, publisher, published, excerpt, verified, reason
+views[]     분기 점검월에만. id(v1..), side(risk_on|risk_off), summary, title, url, publisher, published, excerpt, verified, reason
+```
+
+숫자는 담지 않는다. 사건 옆 지수 변화는 리포트가 가격 캐시에서 계산한다.
+
+## data/rates/<코드>.csv
+
+`KR3YT=RR`(한국 국채 3년, 일별), `KROCRT=ECIX`(한국은행 기준금리), `USFOMC=ECIX`(연준 정책금리). 정책금리는 이력이 없어 받을 때마다 결정일 값과, 변동폭으로 거꾸로 계산한 직전 값(결정일 전날)을 남긴다. 리포트는 기준일 이하의 마지막 관측값만 쓴다(`market.rate_on`).
