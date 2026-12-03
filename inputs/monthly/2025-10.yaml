@@ -1,0 +1,59 @@
+month: 2025-10
+reviewed: false
+events:
+- id: s1
+  date: 2025-10-02
+  market: kr
+  summary: 삼성전자와 SK하이닉스가 오픈AI와 메모리 반도체 공급 협력을 발표하자 두 종목이 급등했고 코스피가 사상 최고치를 기록했다.
+  title: Samsung, SK Hynix shares leap after OpenAI chip deal
+  url: https://finance.yahoo.com/news/samsung-sk-hynix-shares-rally-002150717.html
+  publisher: Reuters
+  published: 2025-10-01
+  excerpt: Their rally also propelled the benchmark KOSPI index more than 3% to a record.
+  verified: true
+  reason: ok
+- id: s2
+  date: 2025-10-29
+  market: us
+  summary: 연준이 기준금리를 다시 인하했지만 파월 의장은 다음 회의에서 추가 인하가 확실하지 않다고 경고했다.
+  title: Fed cuts rates again, but Powell raises doubts about easing at next meeting
+  url: https://www.cnbc.com/2025/10/29/fed-rate-decision-october-2025.html
+  publisher: CNBC
+  published: 2025-10-29
+  excerpt: Powell, however, cautioned against assuming that a rate cut is a sure thing at the next meeting.
+  verified: true
+  reason: ok
+- id: s3
+  date: 2025-10-29
+  market: kr
+  summary: 한미 정상회담에서 무역 협상이 진전돼 미국이 한국산 제품에 대한 관세를 낮추기로 했다고 한국 측 참모들이 밝혔다.
+  title: Trump touts progress in US-South Korean trade talks
+  url: https://finance.yahoo.com/news/trump-says-south-korea-trade-150509116.html
+  publisher: Politico
+  published: 2025-10-29
+  excerpt: In exchange, the U.S. will lower the tariffs on South Korean goods to 15 percent, Lee's aides said.
+  verified: true
+  reason: ok
+calendar:
+- id: c1
+  date: 2025-11-05
+  what: 미국 연방대법원 관세 소송 구두변론
+  title: Trump says he might attend Supreme Court tariff case arguments next month
+  url: https://www.cnbc.com/2025/10/15/trump-supreme-court-tariffs-trade.html
+  publisher: CNBC
+  published: 2025-10-15
+  excerpt: The Supreme Court is scheduled to hear arguments on Nov. 5 on Trump's request that it overturn lower-court rulings, which found that a president does not have authority under the International
+    Emergency Economic Powers Act to impose the country-specific tariffs he implemented earlier this year.
+  verified: true
+  reason: ok
+- id: c2
+  date: 2025-11-19
+  what: 엔비디아 분기 실적 발표
+  title: NVIDIA Sets Conference Call for Third-Quarter Financial Results
+  url: https://finance.yahoo.com/news/nvidia-sets-conference-call-third-210000317.html
+  publisher: NVIDIA (GlobeNewswire)
+  published: 2025-10-29
+  excerpt: NVIDIA will host a conference call on Wednesday, November 19, at 2 p.m. PT (5 p.m. ET) to discuss its financial results for the third quarter of fiscal year 2026, which ended October 26, 2025.
+  verified: true
+  reason: ok
+checked_at: '2026-12-03T02:33:23+00:00'

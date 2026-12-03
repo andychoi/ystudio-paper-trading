@@ -1,0 +1,58 @@
+month: 2025-03
+reviewed: false
+events:
+- id: s1
+  date: 2025-03-04
+  market: us
+  summary: 미국의 캐나다·멕시코·중국 관세가 발효되자 경제에 미칠 영향을 우려한 투자자들이 미국 주식을 팔았다.
+  title: 'CNBC Daily Open: As tariffs come into force, stocks sell-off and prices might rise'
+  url: https://www.cnbc.com/2025/03/05/cnbc-daily-open-tariffs-trigger-stock-sell-off-possible-price-hikes.html
+  publisher: CNBC
+  published: 2025-03-04
+  excerpt: Investors sold off U.S. stocks Tuesday, spooked by the tariffs' effects on the economy.
+  verified: true
+  reason: ok
+- id: s2
+  date: 2025-03-10
+  market: us
+  summary: 경기침체 우려와 무역전쟁 걱정이 겹치며 대형 기술주 중심의 매도세로 나스닥이 크게 떨어졌다.
+  title: Tech megacaps lose over $750 billion in market cap in worst day for Nasdaq since 2022
+  url: https://www.cnbc.com/2025/03/10/nvidia-down-30percent-from-high-as-tech-led-sell-off-hits-magnificent-seven.html
+  publisher: CNBC
+  published: 2025-03-10
+  excerpt: Recession fears and concerns about a trade war drove the selloff.
+  verified: true
+  reason: ok
+- id: s3
+  date: 2025-03-31
+  market: kr
+  summary: 미중 무역 긴장 고조와 관세 확대 우려로 월요일 아시아 증시가 큰 폭으로 떨어졌다.
+  title: Market Quick Take - 31 March 2025
+  url: https://www.home.saxo/en-hk/content/articles/macro/market-quick-take---31-march-2025-31032025
+  publisher: Saxo
+  published: 2025-03-31
+  excerpt: Asian markets saw steep declines on Monday amid escalating US-China trade tensions and fears of broader tariffs.
+  verified: true
+  reason: ok
+calendar:
+- id: c1
+  date: 2025-04-04
+  what: 미국 3월 고용보고서 발표
+  title: The Employment Situation -- February 2025
+  url: https://www.bls.gov/news.release/archives/empsit_03072025.htm
+  publisher: U.S. Bureau of Labor Statistics
+  published: 2025-03-07
+  excerpt: The Employment Situation for March is scheduled to be released on Friday, April 4, 2025, at 8:30 a.m. (ET).
+  verified: false
+  reason: 'fetch failed: HTTPError'
+- id: c2
+  date: 2025-04-10
+  what: 미국 3월 소비자물가지수 발표
+  title: Consumer Price Index - February 2025
+  url: https://www.bls.gov/news.release/archives/cpi_03122025.htm
+  publisher: U.S. Bureau of Labor Statistics
+  published: 2025-03-12
+  excerpt: The Consumer Price Index for March 2025 is scheduled to be released on Thursday, April 10, 2025, at 8:30 a.m. (ET).
+  verified: false
+  reason: 'fetch failed: HTTPError'
+checked_at: '2026-12-03T02:27:52+00:00'

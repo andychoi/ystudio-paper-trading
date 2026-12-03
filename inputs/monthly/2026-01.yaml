@@ -1,0 +1,38 @@
+month: 2026-01
+reviewed: false
+events:
+- id: s1
+  date: 2026-01-20
+  market: us
+  summary: 트럼프 대통령이 그린란드 문제로 유럽 동맹국에 관세를 위협하자 미국 증시가 급락해 나스닥과 주요 지수의 연초 이후 상승분이 모두 사라졌다.
+  title: 'Stock market today: Dow plummets 800 points, S&P 500, Nasdaq sink over 2% as Trump''s Greenland threats clobber stocks'
+  url: https://finance.yahoo.com/news/live/stock-market-today-dow-sp-500-nasdaq-futures-sink-as-trump-targets-allies-with-tariff-threat-over-greenland-235748383.html
+  publisher: Yahoo Finance
+  published: 2026-01-20
+  excerpt: Tuesday's decline has fully wiped out year-to-date gains for the Nasdaq and S&P 500.
+  verified: true
+  reason: ok
+- id: s2
+  date: 2026-01-22
+  market: kr
+  summary: 코스피가 사상 처음 상징적인 지수 고지를 넘어선 가운데 이를 이끈 삼성전자와 SK하이닉스 주가는 그동안 크게 올랐다.
+  title: South Korea's benchmark KOSPI tops 5,000 points
+  url: https://finance.yahoo.com/news/south-korea-benchmark-kospi-tops-134912254.html
+  publisher: UPI (Yahoo Finance)
+  published: 2026-01-22
+  excerpt: The share price of Samsung Electronics has more than doubled over the past year, while SK hynix has tripled during the span.
+  verified: true
+  reason: ok
+- id: s3
+  date: 2026-01-28
+  market: us
+  summary: 연준이 기준금리를 동결했으며 일부 이사는 추가 인하를 주장하며 반대표를 던졌다.
+  title: Fed holds key interest rate steady as economic view improves
+  url: https://www.cnbc.com/2026/01/28/fed-rate-decision-january-2026.html
+  publisher: CNBC
+  published: 2026-01-28
+  excerpt: Governors Stephen Miran and Christopher Waller voted against the hold, with both advocating another quarter-point cut.
+  verified: true
+  reason: ok
+calendar: []
+checked_at: '2026-12-03T02:36:11+00:00'

@@ -1,0 +1,68 @@
+month: 2025-12
+reviewed: false
+events:
+- id: s1
+  date: 2025-12-10
+  market: us
+  summary: 미국 연준이 의견이 갈린 가운데 기준금리를 또 내렸고, 발표 뒤 미국 증시가 올랐다.
+  title: Divided Fed approves third rate cut this year, sees slower pace ahead
+  url: https://www.cnbc.com/2025/12/10/fed-interest-rate-decision-december-2025-.html
+  publisher: CNBC
+  published: 2025-12-10
+  excerpt: Stocks rose following the decision, with the Dow Jones Industrial Average adding 500 points.
+  verified: true
+  reason: ok
+- id: s2
+  date: 2025-12-17
+  market: us
+  summary: 마이크론이 AI용 메모리 수요 덕분에 매출이 크게 늘 것이라고 전망했고, 시간외 거래에서 주가가 뛰었다.
+  title: Micron forecasts surging revenue as computer memory demand for AI remains high
+  url: https://www.cnbc.com/2025/12/17/micron-q1-earnings-forecast-memory-demand-ai.html
+  publisher: CNBC
+  published: 2025-12-17
+  excerpt: Micron shares rose over 7% in extended trading.
+  verified: true
+  reason: ok
+- id: s3
+  date: 2025-12-24
+  market: kr
+  summary: 한국은행과 기획재정부가 원화 약세에 강하게 대응하겠다는 뜻을 밝히자 원화 가치가 크게 올랐다.
+  title: Won jumps after Korea vows ‘strong determination’ over currency
+  url: https://sg.finance.yahoo.com/news/won-jumps-korea-vows-strong-192203119.html
+  publisher: Bloomberg
+  published: 2025-12-23
+  excerpt: The won jumped as much as 1.4% to 1,460.00 per dollar following the text message.
+  verified: true
+  reason: ok
+calendar:
+- id: c1
+  date: 2026-01-09
+  what: 미국 12월 고용보고서 발표
+  title: 'CPI: Inflation pressures ease in November as consumer prices clock 2.7% annual rise'
+  url: https://finance.yahoo.com/news/cpi-inflation-pressures-ease-in-november-as-consumer-prices-clock-27-annual-rise-133224849.html
+  publisher: Yahoo Finance
+  published: 2025-12-18
+  excerpt: The December jobs report is set for release on Jan. 9, 2026, returning to its typical spot on a Friday morning.
+  verified: true
+  reason: ok
+- id: c2
+  date: 2026-01-13
+  what: 미국 12월 소비자물가지수 발표
+  title: 'CPI inflation print draws caution from economists: ''It''s hard to take this data seriously'''
+  url: https://finance.yahoo.com/news/cpi-inflation-print-draws-caution-from-economists-its-hard-to-take-this-data-seriously-164227700.html
+  publisher: Yahoo Finance
+  published: 2025-12-18
+  excerpt: That’s currently scheduled to be released on Jan. 13, as the government’s data collection starts to revert to a normal schedule in the wake of the shutdown.
+  verified: false
+  reason: excerpt not found in the article body
+- id: c3
+  date: 2026-01-28
+  what: 미국 연방공개시장위원회 1월 회의 결과 발표
+  title: Federal Open Market Committee announces its tentative meeting schedule for 2025 and 2026
+  url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20240809a.htm
+  publisher: Federal Reserve
+  published: 2024-08-09
+  excerpt: Tuesday, January 27, and Wednesday, January 28
+  verified: true
+  reason: ok
+checked_at: '2026-12-03T02:34:15+00:00'

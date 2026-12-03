@@ -1,0 +1,89 @@
+month: 2025-02
+reviewed: false
+events:
+- id: s1
+  date: 2025-02-21
+  market: us
+  summary: 경기 둔화 우려를 키우는 경제 지표가 잇따르자 투자자들이 채권으로 몰려 국채 금리가 급락했고 다우 지수는 올해 들어 가장 큰 하루 낙폭을 기록했다.
+  title: 'Dow drops 700 points for worst day of 2025 so far on new fears about economic growth: Live updates'
+  url: https://www.cnbc.com/2025/02/20/stock-market-today-live-updates.html
+  publisher: CNBC
+  published: 2025-02-21
+  excerpt: A volley of data raised new concerns about the economy and sent investors into bonds, which caused yields to tumble.
+  verified: true
+  reason: ok
+- id: s2
+  date: 2025-02-27
+  market: us
+  summary: 관세 불안과 엔비디아 주가 급락이 겹치면서 미국 증시가 흔들렸고 기술주 중심의 나스닥 하락폭이 컸다.
+  title: 'CNBC Daily Open: Nvidia''s slump and Trump''s renewed tariffs rocked markets'
+  url: https://www.cnbc.com/2025/02/28/cnbc-daily-open-nvidias-slump-and-trumps-tariffs-rocked-markets-.html
+  publisher: CNBC
+  published: 2025-02-27
+  excerpt: U.S. markets were jolted on Thursday by tariff jitters and a plunge in Nvidia shares.
+  verified: true
+  reason: ok
+- id: s3
+  date: 2025-02-25
+  market: kr
+  summary: 한국은행이 경기 우려 속에 시장 예상대로 기준금리를 다시 인하했다.
+  title: Bank of Korea slashes rates to lowest since August 2022 on economic worries, cuts growth forecast
+  url: https://www.cnbc.com/2025/02/25/bank-of-korea-cuts-rates-to-lowest-since-august-2022.html
+  publisher: CNBC
+  published: 2025-02-24
+  excerpt: The Bank of Korea reduced rates to 2.75% from 3%, in line with expectations from economists polled by Reuters, trimming them for the third time in four meetings.
+  verified: true
+  reason: ok
+calendar:
+- id: c1
+  date: 2025-03-07
+  what: 미국 2월 고용보고서 발표
+  title: The Employment Situation - January 2025
+  url: https://www.bls.gov/news.release/archives/empsit_02072025.htm
+  publisher: U.S. Bureau of Labor Statistics
+  published: 2025-02-07
+  excerpt: The Employment Situation for February is scheduled to be released on Friday, March 7, 2025, at 8:30 a.m. (ET).
+  verified: false
+  reason: 'fetch failed: HTTPError'
+- id: c2
+  date: 2025-03-12
+  what: 미국 2월 소비자물가지수 발표
+  title: Consumer Price Index - January 2025
+  url: https://www.bls.gov/news.release/archives/cpi_02122025.htm
+  publisher: U.S. Bureau of Labor Statistics
+  published: 2025-02-12
+  excerpt: The Consumer Price Index for February 2025 is scheduled to be released on Wednesday, March 12, 2025, at 8:30 a.m. (ET).
+  verified: false
+  reason: 'fetch failed: HTTPError'
+- id: c3
+  date: 2025-03-19
+  what: 미국 연준 FOMC 금리 결정 발표
+  title: Minutes of the Federal Open Market Committee, January 28-29, 2025
+  url: https://www.federalreserve.gov/monetarypolicy/fomcminutes20250129.htm
+  publisher: Federal Reserve Board
+  published: 2025-02-19
+  excerpt: It was agreed that the next meeting of the Committee would be held on Tuesday–Wednesday, March 18–19, 2025.
+  verified: true
+  reason: ok
+views:
+- id: v1
+  side: risk_on
+  summary: 펀드스트랫의 톰 리는 최근 하락을 가벼운 조정으로 보고 투자자들이 저가 매수에 나서며 주가가 반등할 것이라는 견해를 밝혔다.
+  title: Fundstrat bull Tom Lee sees stocks rebounding after 'flesh wound' pullback
+  url: https://www.cnbc.com/2025/02/25/fundstrat-bull-tom-lee-sees-stocks-rebounding-after-flesh-wound-pullback.html
+  publisher: CNBC
+  published: 2025-02-25
+  excerpt: But the bigger message is that we expect investors to buy the dip.
+  verified: true
+  reason: ok
+- id: v2
+  side: risk_off
+  summary: 트라이베리엇 리서치의 애덤 파커는 그동안의 증시 상승을 근거로 올해 상반기 중 시장이 조정을 받을 가능성이 높다고 봤다.
+  title: Watch for market correction in first half of this year, says Trivariate Research
+  url: https://www.cnbc.com/2025/02/24/watch-for-market-correction-in-first-half-of-this-year-says-trivariate-research.html
+  publisher: CNBC
+  published: 2025-02-24
+  excerpt: Given the market run, we think it is likely the market will correct in the first half of 2025.
+  verified: true
+  reason: ok
+checked_at: '2026-12-03T02:29:10+00:00'

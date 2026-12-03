@@ -1,0 +1,58 @@
+month: 2026-04
+reviewed: false
+events:
+- id: s1
+  date: 2026-04-08
+  market: kr
+  summary: 미국과 이란의 휴전 소식에 위험자산 전반에 안도 랠리가 나타나며 코스피와 코스닥이 급등했다.
+  title: U.S.-Iran ceasefire relief rally lifts global assets as oil plunges below $100
+  url: https://www.cnbc.com/2026/04/08/us-iran-ceasefire-gold-oil-stocks-treasuries.html
+  publisher: CNBC
+  published: 2026-04-07
+  excerpt: South Korea's Kospi surged over 5%, while the small-cap Kosdaq was up 3.4%.
+  verified: true
+  reason: ok
+- id: s2
+  date: 2026-04-23
+  market: kr
+  summary: SK하이닉스가 AI 메모리 수요에 힘입어 분기 영업이익이 전년보다 크게 늘었다고 발표했다.
+  title: SK Hynix sets record as quarterly profit jumps five-fold, says AI chip demand exceeds capacity
+  url: https://finance.yahoo.com/markets/stocks/articles/nvidia-supplier-sk-hynix-q1-224846348.html
+  publisher: Reuters (Yahoo Finance)
+  published: 2026-04-22
+  excerpt: SK Hynix reported a 37.6 trillion won operating profit for January-March, from 7.4 trillion won a year earlier.
+  verified: false
+  reason: excerpt not found in the article body
+- id: s3
+  date: 2026-04-30
+  market: us
+  summary: 알파벳 등 대기업의 호실적에 미국 대표 지수가 사상 최고치를 넘어서며 수년 만에 가장 좋은 월간 성과로 마감했다.
+  title: How major US stock indexes fared Thursday 4/30/2026
+  url: https://finance.yahoo.com/markets/stocks/articles/major-us-stock-indexes-fared-201719608.html
+  publisher: Associated Press (Yahoo Finance)
+  published: 2026-04-30
+  excerpt: The S&P 500 rallied 1% Thursday and topped its prior all-time high to finish its best month in more than five years.
+  verified: true
+  reason: ok
+calendar:
+- id: c1
+  date: 2026-05-28
+  what: 미국 4월 개인소득·지출 발표
+  title: Personal Income and Outlays, March 2026
+  url: https://www.bea.gov/news/2026/personal-income-and-outlays-march-2026
+  publisher: U.S. Bureau of Economic Analysis
+  published: 2026-04-30
+  excerpt: 'Next release: May 28, 2026, at 8:30 a.m. EDT'
+  verified: true
+  reason: ok
+- id: c2
+  date: 2026-05-28
+  what: 미국 GDP 수정 추정치 발표
+  title: GDP (Advance Estimate), 1st Quarter 2026
+  url: https://www.bea.gov/news/2026/gdp-advance-estimate-1st-quarter-2026
+  publisher: U.S. Bureau of Economic Analysis
+  published: 2026-04-30
+  excerpt: 'Next release: May 28, 2026, at 8:30 a.m. EDT'
+  verified: true
+  reason: ok
+checked_at: '2026-12-03T02:36:34+00:00'

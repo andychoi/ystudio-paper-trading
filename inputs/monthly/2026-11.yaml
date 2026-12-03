@@ -1,0 +1,82 @@
+month: 2026-11
+reviewed: false
+events:
+- id: s1
+  date: 2026-11-06
+  market: kr
+  summary: 미국 중간선거에서 민주당이 압승해 AI 규제 우려가 커지며 월가 기술주가 급락하자, 코스피가 일시 거래 정지가 걸릴 만큼 급락했다.
+  title: Asian stock markets plunge as Japan Nikkei, South Korea KOSPI and Taiwan stocks fall
+  url: https://finance.yahoo.com/markets/world-indices/articles/asian-stock-markets-plunge-japan-095134783.html
+  publisher: Fox Business (Yahoo Finance)
+  published: 2026-11-06
+  excerpt: South Korea's benchmark KOSPI index plunged more than 8%, triggering a temporary trading halt designed to prevent further market volatility, according to Reuters.
+  verified: true
+  reason: ok
+- id: s2
+  date: 2026-11-20
+  market: us
+  summary: AI 관련주 매도가 확산되고 연준의 추가 금리 인상 우려가 겹치면서 S&P 지수와 다우가 조정 국면에 들어섰고 나스닥은 연초 대비 상승분을 모두 반납했다.
+  title: S&P 500 and Dow close in correction; Nasdaq erases 2026 gain as AI rout picks up steam
+  url: https://www.cnbc.com/2026/11/19/stock-market-today-live-updates.html
+  publisher: CNBC
+  published: 2026-11-20
+  excerpt: On top of that, the potential for more interest rate hikes from the Federal Reserve is spooking traders as well.
+  verified: true
+  reason: ok
+- id: s3
+  date: 2026-11-23
+  market: kr
+  summary: AI 투자와 기술주 전반에 대한 우려로 코스피가 다시 급락했고, 정부가 증시 안정 자금을 즉시 투입할 수 있다고 밝혔지만 하락을 막지 못했다.
+  title: South Korea vows to stabilise stock market after KOSPI drops 5%
+  url: https://finance.yahoo.com/economy/articles/south-koreas-finance-minister-sees-024346169.html
+  publisher: Reuters (Yahoo Finance)
+  published: 2026-11-22
+  excerpt: The benchmark index extended declines as concerns over the AI trade and a broader technology selloff overwhelmed the government's assurances that stabilisation funds would be deployed immediately
+    if conditions worsened.
+  verified: true
+  reason: ok
+calendar:
+- id: c1
+  date: 2026-12-04
+  what: 미국 11월 고용보고서 발표
+  title: 4 big things we're watching in the stock market in the week ahead
+  url: https://www.cnbc.com/investingclub/2026/11/29/4-big-things-were-watching-in-the-stock-market-in-the-week-ahead.html
+  publisher: CNBC
+  published: 2026-11-29
+  excerpt: The main economic event will be Friday's November jobs report.
+  verified: true
+  reason: ok
+- id: c2
+  date: 2026-12-09
+  what: 미국 연준 FOMC 금리 결정 발표
+  title: 'Odds Fed will hike benchmark rate on Dec. 9 are 100%: Futures traders'
+  url: https://finance.yahoo.com/economy/policy/articles/odds-fed-hike-benchmark-rate-205043128.html
+  publisher: CFO Dive (Yahoo Finance)
+  published: 2026-11-30
+  excerpt: The odds are 100% that the Federal Reserve will hike the benchmark interest rate on Dec. 9 after a two-day policy meeting, according to prices of futures contracts, underscoring how rising inflation
+    in recent months has intensified pressure on Fed officials to restore price stability.
+  verified: true
+  reason: ok
+views:
+- id: v1
+  side: risk_on
+  summary: 모건스탠리의 마이크 윌슨은 견조한 이익 증가, 유가 하락, 금리 변동성 안정, 지속적인 AI 투자를 근거로 강세장이 이어질 수 있다고 봤다.
+  title: Morgan Stanley is out with its 2027 outlook for equities. Here's what the bank expects
+  url: https://www.cnbc.com/2026/11/16/morgan-stanley-sp-500-target-2027.html
+  publisher: CNBC
+  published: 2026-11-16
+  excerpt: Mike Wilson thinks the bull market has enough momentum to continue for a fifth year in 2027.
+  verified: true
+  reason: ok
+- id: v2
+  side: risk_off
+  summary: 팬뮤어 리버럼의 요아힘 클레멘트는 AI 인프라 투자에 드는 막대한 자금 부담으로 AI 붐이 무너지며 미국 증시가 크게 떨어질 수 있다고 경고했다.
+  title: Analyst Sets Stark S&P 500 Target For 2027
+  url: https://finance.yahoo.com/markets/stocks/articles/analyst-sets-stark-p-500-204818520.html
+  publisher: GuruFocus (Yahoo Finance)
+  published: 2026-10-08
+  excerpt: A prominent market strategist is warning that the AI boom could unravel within the next two years and drag the S&P 500 sharply lower, with his base case calling for the index to fall to 5,000
+    by the end of 2027.
+  verified: true
+  reason: ok
+checked_at: '2026-12-03T02:18:49+00:00'

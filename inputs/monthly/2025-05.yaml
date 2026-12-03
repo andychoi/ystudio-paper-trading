@@ -1,0 +1,90 @@
+month: 2025-05
+reviewed: false
+events:
+- id: s1
+  date: 2025-05-12
+  market: us
+  summary: 미국과 중국이 서로 부과한 관세를 대폭 낮추기로 합의하자 기술주와 유통주를 중심으로 주가가 폭넓게 상승했다.
+  title: Stock market surges after bombshell China tariff announcement
+  url: https://finance.yahoo.com/news/stock-market-surges-bombshell-china-001840253.html
+  publisher: TheStreet
+  published: 2025-05-12
+  excerpt: The news prompted a widespread rally in stocks, particularly within hard-hit sectors like technology and retail.
+  verified: false
+  reason: excerpt not found in the article body
+- id: s2
+  date: 2025-05-14
+  market: kr
+  summary: 한국 기획재정부 차관이 미국 재무부 당국자와 만나 외환시장을 논의했다는 소식에 달러가 원화 대비 약세를 보였다.
+  title: Dollar rebounds to edge higher, gains in Korea's won ease
+  url: https://www.cnbc.com/2025/05/14/dollar-extends-losses-koreas-won-in-focus.html
+  publisher: CNBC
+  published: 2025-05-14
+  excerpt: Investors were also digesting news South Korea's Deputy Finance Minister Choi Ji-young met with Robert Kaproth of the U.S. Treasury on May 5 to discuss forex markets, which helped send the dollar
+    to its lowest in a week against Korea's won.
+  verified: true
+  reason: ok
+- id: s3
+  date: 2025-05-19
+  market: us
+  summary: 무디스가 미국 국가신용등급을 낮춘 뒤 미국 장기 국채금리가 급등했다.
+  title: 30-year Treasury yield tops 5% briefly after Moody's downgrades U.S. credit rating
+  url: https://www.cnbc.com/2025/05/19/us-treasury-yields-moodys-downgrades-us-credit-rating.html
+  publisher: CNBC
+  published: 2025-05-19
+  excerpt: The 30-year Treasury yield hit a high around 5.03%, reaching levels not seen since November 2023.
+  verified: true
+  reason: ok
+calendar:
+- id: c1
+  date: 2025-06-06
+  what: 미국 5월 고용보고서 발표
+  title: Employment Situation News Release - 2025 M04 Results
+  url: https://www.bls.gov/news.release/archives/empsit_05022025.htm
+  publisher: U.S. Bureau of Labor Statistics
+  published: 2025-05-02
+  excerpt: The Employment Situation for May is scheduled to be released on Friday, June 6, 2025, at 8:30 a.m. (ET).
+  verified: false
+  reason: 'fetch failed: HTTPError'
+- id: c2
+  date: 2025-06-11
+  what: 미국 5월 소비자물가지수 발표
+  title: Consumer Price Index News Release - 2025 M04 Results
+  url: https://www.bls.gov/news.release/archives/cpi_05132025.htm
+  publisher: U.S. Bureau of Labor Statistics
+  published: 2025-05-13
+  excerpt: The Consumer Price Index for May 2025 is scheduled to be released on Wednesday, June 11, 2025, at 8:30 a.m. (ET).
+  verified: false
+  reason: 'fetch failed: HTTPError'
+- id: c3
+  date: 2025-06-18
+  what: 미국 연방공개시장위원회 회의 결과 발표
+  title: Federal Open Market Committee announces its tentative meeting schedule for 2025 and 2026
+  url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20240809a.htm
+  publisher: Federal Reserve Board
+  published: 2024-08-09
+  excerpt: Tuesday, June 17, and Wednesday, June 18
+  verified: true
+  reason: ok
+views:
+- id: v1
+  side: risk_on
+  summary: 골드만삭스의 데이비드 코스틴은 관세율 하락과 경제 성장 개선, 경기침체 위험 감소를 반영해 미국 주식 수익률과 이익 전망을 높였다.
+  title: Goldman changes tack again, raises 2025 S&P 500 target to account for easier tariffs
+  url: https://www.cnbc.com/2025/05/13/goldman-raises-2025-sp-500-target-to-account-for-easier-tariffs.html
+  publisher: CNBC
+  published: 2025-05-13
+  excerpt: We raise our S & P 500 return and earnings forecasts to incorporate lower tariff rates, better economic growth, and less recession risk than we previously expected
+  verified: true
+  reason: ok
+- id: v2
+  side: risk_off
+  summary: EY의 그레고리 다코 수석 이코노미스트는 높은 관세가 경제에 지속적인 부담을 주는데도 주식시장이 근거 없는 낙관으로 반응했다고 경고했다.
+  title: Stock market rally driven by 'unwarranted optimism' as tariff risk looms over $9 trillion rebound
+  url: https://finance.yahoo.com/news/stock-market-rally-driven-by-unwarranted-optimism-as-tariff-risk-looms-over-9-trillion-rebound-194916316.html
+  publisher: Yahoo Finance
+  published: 2025-05-20
+  excerpt: Equity markets have reacted with unwarranted optimism, overlooking the persistent economic drag posed by elevated tariffs
+  verified: true
+  reason: ok
+checked_at: '2026-12-03T02:30:16+00:00'

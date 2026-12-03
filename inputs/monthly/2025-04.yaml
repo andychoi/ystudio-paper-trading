@@ -1,0 +1,68 @@
+month: 2025-04
+reviewed: false
+events:
+- id: s1
+  date: 2025-04-02
+  market: us
+  summary: 트럼프 대통령이 모든 교역 상대국에 대한 대규모 관세를 발표하자 세계 증시가 급락했다.
+  title: Markets react to Trump's 'Liberation Day' tariffs as stocks plunge globally
+  url: https://finance.yahoo.com/news/markets-react-trumps-liberation-day-005850710.html
+  publisher: Business Insider
+  published: 2025-04-02
+  excerpt: Global markets plummeted after Trump announced sweeping tariffs on all trading partners.
+  verified: true
+  reason: ok
+- id: s2
+  date: 2025-04-09
+  market: us
+  summary: 트럼프 대통령이 일부 상호관세를 유예하며 관세 방침을 뒤집자 미국 증시가 역사적인 하루 상승폭을 기록했다.
+  title: Stock market posts third biggest gain in post-WWII history on Trump's tariff about-face
+  url: https://www.cnbc.com/2025/04/09/stock-market-posts-third-biggest-gain-in-post-wwii-history-on-trumps-tariff-about-face.html
+  publisher: CNBC
+  published: 2025-04-09
+  excerpt: The one-day gain ranks as the third biggest since World War II for the main stock market benchmark, according to FactSet.
+  verified: true
+  reason: ok
+- id: s3
+  date: 2025-04-24
+  market: kr
+  summary: 한국과 미국이 관세 유예 기간이 끝나기 전 통상 패키지를 마련하기로 하고 협의를 열었으며 미국 재무장관은 회의가 매우 성공적이었다고 밝혔다.
+  title: South Korea, US aim for trade package before tariff pause ends in July
+  url: https://finance.yahoo.com/news/south-korea-u-aim-package-222234920.html
+  publisher: Reuters
+  published: 2025-04-24
+  excerpt: The U.S. and South Korea had a "very successful" meeting on Thursday, U.S. Treasury Secretary Scott Bessent said afterwards.
+  verified: true
+  reason: ok
+calendar:
+- id: c1
+  date: 2025-05-02
+  what: 미국 4월 고용보고서 발표
+  title: THE EMPLOYMENT SITUATION -- MARCH 2025
+  url: https://www.bls.gov/news.release/archives/empsit_04042025.htm
+  publisher: U.S. Bureau of Labor Statistics
+  published: 2025-04-04
+  excerpt: The Employment Situation for April is scheduled to be released on Friday, May 2, 2025, at 8:30 a.m. (ET).
+  verified: false
+  reason: 'fetch failed: HTTPError'
+- id: c2
+  date: 2025-05-07
+  what: 미국 연방공개시장위원회 회의 결과 발표
+  title: Federal Open Market Committee announces its tentative meeting schedule for 2025 and 2026
+  url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20240809a.htm
+  publisher: Federal Reserve Board
+  published: 2024-08-09
+  excerpt: Tuesday, May 6, and Wednesday, May 7
+  verified: true
+  reason: ok
+- id: c3
+  date: 2025-05-13
+  what: 미국 4월 소비자물가지수 발표
+  title: Consumer Price Index News Release - 2025 M03 Results
+  url: https://www.bls.gov/news.release/archives/cpi_04102025.htm
+  publisher: U.S. Bureau of Labor Statistics
+  published: 2025-04-10
+  excerpt: The Consumer Price Index for April 2025 is scheduled to be released on Tuesday, May 13, 2025, at 8:30 a.m. (ET).
+  verified: false
+  reason: 'fetch failed: HTTPError'
+checked_at: '2026-12-03T02:27:14+00:00'

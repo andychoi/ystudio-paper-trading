@@ -1,0 +1,68 @@
+month: 2025-07
+reviewed: false
+events:
+- id: s1
+  date: 2025-07-03
+  market: us
+  summary: 미국 6월 고용보고서에서 일자리 증가가 예상보다 많았고 실업률은 상승 전망과 달리 내려갔다.
+  title: U.S. payrolls increased by 147,000 in June, more than expected
+  url: https://www.cnbc.com/2025/07/03/jobs-report-june-2025.html
+  publisher: CNBC
+  published: 2025-07-03
+  excerpt: The unemployment rate fell to 4.1%, the lowest since February and against a forecast for a slight increase to 4.3%.
+  verified: true
+  reason: ok
+- id: s2
+  date: 2025-07-30
+  market: us
+  summary: 연준이 트럼프 대통령의 인하 압박에도 기준금리를 동결했고 이사 두 명이 반대표를 던졌다.
+  title: Divided Fed holds key interest rate steady, defying Trump's demands for aggressive cuts
+  url: https://www.cnbc.com/2025/07/30/fed-leaves-interest-rates-unchanged-as-expected.html
+  publisher: CNBC
+  published: 2025-07-30
+  excerpt: A divided Federal Reserve on Wednesday voted to keep its benchmark interest rate steady, despite a barrage of criticism from President Donald Trump and dissents from two top officials.
+  verified: true
+  reason: ok
+- id: s3
+  date: 2025-07-30
+  market: kr
+  summary: 미국과 한국이 무역 합의를 타결해 한국산 자동차에 매기던 관세가 낮아지게 됐다.
+  title: U.S. and South Korea strike a trade deal with tariffs on Seoul set at 15%
+  url: https://www.cnbc.com/2025/07/31/trump-announces-trade-deal-with-south-korea-setting-tariffs-at-15percent.html
+  publisher: CNBC
+  published: 2025-07-30
+  excerpt: Tariffs on the country's auto exports set at 25% will also be cut to 15%.
+  verified: true
+  reason: ok
+calendar:
+- id: c1
+  date: 2025-08-01
+  what: 미국 7월 고용보고서 발표
+  title: The Employment Situation - June 2025
+  url: https://www.bls.gov/news.release/archives/empsit_07032025.htm
+  publisher: U.S. Bureau of Labor Statistics
+  published: 2025-07-03
+  excerpt: The Employment Situation for July is scheduled to be released on Friday, August 1, 2025, at 8:30 a.m. (ET).
+  verified: false
+  reason: 'fetch failed: HTTPError'
+- id: c2
+  date: 2025-08-12
+  what: 미국 7월 소비자물가지수 발표
+  title: Consumer Price Index - June 2025
+  url: https://www.bls.gov/news.release/archives/cpi_07152025.htm
+  publisher: U.S. Bureau of Labor Statistics
+  published: 2025-07-15
+  excerpt: The Consumer Price Index for July 2025 is scheduled to be released on Tuesday, August 12, 2025, at 8:30 a.m. (ET).
+  verified: false
+  reason: 'fetch failed: HTTPError'
+- id: c3
+  date: 2025-08-29
+  what: 미국 7월 개인소득·지출 발표
+  title: Personal Income and Outlays, June 2025
+  url: https://www.bea.gov/news/2025/personal-income-and-outlays-june-2025
+  publisher: U.S. Bureau of Economic Analysis
+  published: 2025-07-31
+  excerpt: 'Next release: August 29, 2025, at 8:30 a.m. EDT'
+  verified: true
+  reason: ok
+checked_at: '2026-12-03T02:30:28+00:00'
