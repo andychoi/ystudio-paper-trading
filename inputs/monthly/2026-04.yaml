@@ -21,8 +21,8 @@ events:
   publisher: Reuters (Yahoo Finance)
   published: 2026-04-22
   excerpt: SK Hynix reported a 37.6 trillion won operating profit for January-March, from 7.4 trillion won a year earlier.
-  verified: false
-  reason: excerpt not found in the article body
+  verified: true
+  reason: ok
 - id: s3
   date: 2026-04-30
   market: us
@@ -55,4 +55,4 @@ calendar:
   excerpt: 'Next release: May 28, 2026, at 8:30 a.m. EDT'
   verified: true
   reason: ok
-checked_at: '2026-12-03T02:36:34+00:00'
+checked_at: '2026-12-03T04:42:02+00:00'

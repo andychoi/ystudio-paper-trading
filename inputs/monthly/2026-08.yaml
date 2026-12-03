@@ -43,8 +43,8 @@ calendar:
   publisher: Investopedia (via Yahoo Finance)
   published: 2026-08-31
   excerpt: We'll get a fresh look at the labor market on Friday when the August jobs report lands.
-  verified: false
-  reason: excerpt not found in the article body
+  verified: true
+  reason: ok
 - id: c2
   date: 2026-09-11
   what: 미국 8월 소비자물가지수 발표
@@ -53,8 +53,8 @@ calendar:
   publisher: The Motley Fool (via Yahoo Finance)
   published: 2026-08-09
   excerpt: The FOMC's September meeting is Sept. 15-16, meaning the committee will receive all of the July data and the August CPI, which is expected to be published on Sept. 11.
-  verified: false
-  reason: excerpt not found in the article body
+  verified: true
+  reason: ok
 - id: c3
   date: 2026-09-16
   what: 미국 연준 9월 연방공개시장위원회 금리 결정 발표
@@ -84,6 +84,6 @@ views:
   publisher: Yahoo Finance
   published: 2026-08-31
   excerpt: The stock market and the bond market have been relying on artificial stimulus and policy support for much too long.
-  verified: false
-  reason: excerpt not found in the article body
-checked_at: '2026-12-03T02:42:37+00:00'
+  verified: true
+  reason: ok
+checked_at: '2026-12-03T04:42:13+00:00'

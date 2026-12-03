@@ -25,7 +25,7 @@ events:
   reason: ok
 - id: s3
   date: 2025-12-24
-  market: kr
+  market: fx
   summary: 한국은행과 기획재정부가 원화 약세에 강하게 대응하겠다는 뜻을 밝히자 원화 가치가 크게 올랐다.
   title: Won jumps after Korea vows ‘strong determination’ over currency
   url: https://sg.finance.yahoo.com/news/won-jumps-korea-vows-strong-192203119.html
@@ -53,8 +53,8 @@ calendar:
   publisher: Yahoo Finance
   published: 2025-12-18
   excerpt: That’s currently scheduled to be released on Jan. 13, as the government’s data collection starts to revert to a normal schedule in the wake of the shutdown.
-  verified: false
-  reason: excerpt not found in the article body
+  verified: true
+  reason: ok
 - id: c3
   date: 2026-01-28
   what: 미국 연방공개시장위원회 1월 회의 결과 발표
@@ -65,4 +65,4 @@ calendar:
   excerpt: Tuesday, January 27, and Wednesday, January 28
   verified: true
   reason: ok
-checked_at: '2026-12-03T02:34:15+00:00'
+checked_at: '2026-12-03T04:52:41+00:00'

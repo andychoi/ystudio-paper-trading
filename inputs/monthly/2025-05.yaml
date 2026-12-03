@@ -10,11 +10,11 @@ events:
   publisher: TheStreet
   published: 2025-05-12
   excerpt: The news prompted a widespread rally in stocks, particularly within hard-hit sectors like technology and retail.
-  verified: false
-  reason: excerpt not found in the article body
+  verified: true
+  reason: ok
 - id: s2
   date: 2025-05-14
-  market: kr
+  market: fx
   summary: 한국 기획재정부 차관이 미국 재무부 당국자와 만나 외환시장을 논의했다는 소식에 달러가 원화 대비 약세를 보였다.
   title: Dollar rebounds to edge higher, gains in Korea's won ease
   url: https://www.cnbc.com/2025/05/14/dollar-extends-losses-koreas-won-in-focus.html
@@ -87,4 +87,4 @@ views:
   excerpt: Equity markets have reacted with unwarranted optimism, overlooking the persistent economic drag posed by elevated tariffs
   verified: true
   reason: ok
-checked_at: '2026-12-03T02:30:16+00:00'
+checked_at: '2026-12-03T04:52:35+00:00'
